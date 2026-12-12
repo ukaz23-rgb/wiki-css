@@ -1,8 +1,8 @@
 # jdkManiacs Wiki CSS
 
-Custom stylesheets for Falcom Sound Team jdk Maniacs@Wiki.
+Custom stylesheets for jdkManiacs@Wiki.
 
-Falcom Sound Team jdk Maniacs@Wiki のデザインを
+jdkManiacs@Wiki のデザインを
 カスタマイズするためのCSSを管理するリポジトリです。
 
 ## Features
