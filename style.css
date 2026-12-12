@@ -1483,74 +1483,101 @@
    14  サイドメニュー｜基本設定と初期化
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu {
-  --jm-ink: #20282c;
-  --jm-muted: #637279;
-  --jm-rule: #dde5e6;
-  --jm-teal: #006d70;
-  --jm-pad: 10px;
-  --jm-row: 35px;
-  box-sizing: border-box;
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0 clamp(12px,1vw,20px) 26px;
-  color: var(--jm-ink);
-  background: #fff;
-  text-align: left;
-  font: 15px/1.5 Arial,"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,sans-serif;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-  letter-spacing: normal;
+/* 基本設定 */
+:is(body,#wikibody,#menu) .jmMenu{
+ --jm-ink:#20282c;--jm-muted:#637279;--jm-rule:#dde5e6;--jm-teal:#006d70;
+ --jm-pad:10px;--jm-row:35px;
+ box-sizing:border-box;min-width:0;width:100%;margin:0;padding:0 clamp(12px,1vw,20px) 26px;
+ color:var(--jm-ink);background:white;text-align:left;
+ font:15px/1.5 Arial,"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,sans-serif;
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:normal
+}
+:is(body,#wikibody,#menu) .jmMenu *{box-sizing:border-box}
+:is(body,#wikibody,#menu) .jmMenu :is(p,ul,ol,li,div){margin:0;padding:0;min-width:0;border:0;box-shadow:none;background:none;text-indent:0;text-align:left;font:inherit;color:inherit;list-style:none}
+:is(body,#wikibody,#menu) .jmMenu :is(li,p)::before,:is(body,#wikibody,#menu) .jmMenu :is(li,p)::after{content:none}
+:is(body,#wikibody,#menu) .jmMenu >br,:is(body,#wikibody,#menu) .jmMenu :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu p:empty,:is(body,#wikibody,#menu) .jmMenu p:has(>br:only-child):not(.jmStats p){display:none}
+:is(body,#wikibody,#menu) .jmMenu :is(.jmHead,.jmSub,.jmFoot,li)>p{display:contents}
+:is(body,#wikibody,#menu) .jmMenu a:any-link{color:inherit;font:inherit;text-decoration:none;text-shadow:none;min-width:0;overflow-wrap:anywhere;white-space:normal;background:none;border:0;padding:0}
+:is(body,#wikibody,#menu) .jmMenu :is(a,button,[tabindex]):focus-visible{outline:2px solid #008487;outline-offset:2px}
+
+/* ロゴの領域を画像の取得前から確保。上30px＋画像48px＋下26px */
+:is(body,#wikibody,#menu) .jmMenu .jmLogo{
+  box-sizing:border-box;display:block;width:100%;height:104px!important;
+  margin:0!important;padding:30px 0 26px!important;border:0;
+  text-align:left!important;line-height:0;transition:none!important;animation:none!important
+}
+:is(body,#wikibody,#menu) .jmMenu .jmLogo :is(a,p,span,div,figure,picture,img){
+  box-sizing:border-box;display:block!important;float:none!important;
+  width:217px!important;max-width:100%!important;height:48px!important;
+  margin:0!important;padding:0!important;border:0!important;
+  text-align:left!important;line-height:0;vertical-align:top;
+  transition:none!important;animation:none!important;transform:none!important
+}
+:is(body,#wikibody,#menu) .jmMenu .jmLogo img{
+  object-fit:contain;object-position:left center;box-shadow:none;border-radius:0
+}
+:is(body,#wikibody,#menu) .jmMenu .jmLogo br{display:none}
+
+/* 基本リンク・見出し */
+:is(body,#wikibody,#menu) .jmMenu .jmQuick{border-top:1px solid var(--jm-rule);padding-top:11px}
+:is(body,#wikibody,#menu) .jmMenu li{position:relative;display:flex;align-items:center;gap:9px;min-height:var(--jm-row);margin-inline:calc(-1 * var(--jm-pad));padding:6px var(--jm-pad);line-height:1.5;float:none}
+:is(body,#wikibody,#menu) .jmMenu li>a[href]::after{content:"";position:absolute;inset:0}
+:is(body,#wikibody,#menu) .jmMenu li:has(a[href]):is(:hover,:focus-within),:is(body,#wikibody,#menu) .jmMenu .jmFoot a:hover{color:#006a6c;background:#f1f7f7}
+:is(body,#wikibody,#menu) .jmMenu li :is(.fa-solid,.fa){color:var(--jm-muted);font-size:14px;flex:none}
+:is(body,#wikibody,#menu) .jmMenu .jmQuick li :is(.fa-solid,.fa){width:17px;text-align:center}
+:is(body,#wikibody,#menu) .jmMenu li a[href*="/contact"]~i{font-size:11px;color:var(--jm-teal)}
+:is(body,#wikibody,#menu) .jmMenu .jmHead{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:700;line-height:1.5;letter-spacing:.035em;color:#151a1d;margin:25px 0 10px}
+:is(body,#wikibody,#menu) .jmMenu .jmHead::after{content:"";height:1px;background:#c8d3d6;flex:1}
+:is(body,#wikibody,#menu) .jmMenu .jmSub{color:var(--jm-muted);font-size:12px;font-weight:600;letter-spacing:.055em;margin:13px 0 5px}
+:is(body,#wikibody,#menu) .jmMenu .jmLatest{display:flex;align-items:center;gap:7px;margin:12px 0 8px}
+:is(body,#wikibody,#menu) .jmMenu .jmLatest::before{content:"";width:6px;height:6px;border-radius:50%;background:#ef9218}
+:is(body,#wikibody,#menu) .jmMenu .jmOst{margin-top:6px;padding-top:6px;border-top:1px solid #e8eded}
+:is(body,#wikibody,#menu) .jmMenu .jmOld{margin-top:8px}
+
+/* 折りたたみの寸法 */
+:is(body,#wikibody,#menu) .jmMenu .jmFold{
+  position:relative;
+  --jm-h:var(--jm-row,35px);
+  --jm-inset:0px;
+  --jm-weight:400;
+  min-height:calc(var(--jm-h) + var(--jm-inset));
+}
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmOst{--jm-inset:6px}
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmHistory{--jm-inset:11px;--jm-n:""}
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmTags{--jm-n:""}
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmPopular{--jm-n:"10"}
+:is(body,#wikibody,#menu) .jmMenu .jmFold:is(.jmHistory,.jmPopular,.jmTags){
+  --jm-h:max(39px,var(--jm-row,35px));--jm-weight:700;
 }
 
-:is(body,#wikibody,#menu) .jmMenu * {
-  box-sizing: border-box;
+/* タイトル行のみ。展開したリストとタグのリンクは除外 */
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role="button"],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *){
+  display:flex!important;align-items:center;box-sizing:border-box;
+  width:calc(100% + 2 * var(--jm-pad,10px))!important;max-width:none!important;
+  min-height:var(--jm-h);height:auto;
+  margin:0 calc(-1 * var(--jm-pad,10px))!important;
+  padding:5px calc(54px + var(--jm-pad,10px)) 5px var(--jm-pad,10px)!important;
+  font-family:inherit;font-size:15px!important;font-weight:var(--jm-weight)!important;
+  line-height:1.5;white-space:normal;text-align:left;
+  border:0!important;background:transparent!important;box-shadow:none;
+  color:var(--jm-ink,#20282c);text-decoration:none;cursor:pointer;
+}
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role="button"],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *):is(:hover,:focus-visible){
+  background:#f1f7f7!important;color:#006d70!important;
 }
 
-:is(body,#wikibody,#menu) .jmMenu :is(p,ul,ol,li,div) {
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-  border: 0;
-  box-shadow: none;
-  background: 0 0;
-  text-indent: 0;
-  text-align: left;
-  font: inherit;
-  color: inherit;
-  list-style: none;
+/* 展開部分の外枠を除去し、リストの縦線を残す */
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(div,section,fieldset,blockquote,span[style*="border" i]):not(.plugin_openclose_b,[role="button"],li *,a *){
+  border:0 !important;
+  box-shadow:none !important;
+  margin:0 !important;
+  padding:0 !important;
 }
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(ul,ol){padding-left:14px;border-left:1px solid #c7dadb;margin:3px 0 10px 3px;font-size:14px}
+:is(body,#wikibody,#menu) .jmMenu .jmFold li{min-height:33px;line-height:1.55}
+:is(body,#wikibody,#menu) .jmMenu .jmOst li{min-height:37px}
 
-:is(body,#wikibody,#menu) .jmMenu :is(li,p)::after,:is(body,#wikibody,#menu) .jmMenu :is(li,p)::before {
-  content: none;
-}
-
-:is(body,#wikibody,#menu) .jmMenu :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu p:empty,:is(body,#wikibody,#menu) .jmMenu p:has(>br:only-child):not(.jmStats p),:is(body,#wikibody,#menu) .jmMenu>br {
-  display: none;
-}
-
-:is(body,#wikibody,#menu) .jmMenu :is(.jmHead,.jmSub,.jmFoot,li)>p {
-  display: contents;
-}
-
-:is(body,#wikibody,#menu) .jmMenu a:any-link {
-  color: inherit;
-  font: inherit;
-  text-decoration: none;
-  text-shadow: none;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  background: 0 0;
-  border: 0;
-  padding: 0;
-}
-
-:is(body,#wikibody,#menu) .jmMenu :is(a,button,[tabindex]):focus-visible {
-  outline: 2px solid #008487;
-  outline-offset: 2px;
-}
+/* 件数の初期値と自動集計（1〜40件） */
 
 /* ============================================================
    15  ロゴ・主要リンク・アイコン
