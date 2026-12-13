@@ -1441,11 +1441,18 @@
   outline-offset: 2px;
 }
 
+/* 新メニューは本文に .kx5page または .jmRenewed があるページで有効。
+   旧・新の記法を併用する場合のみ、旧版を .jmLegacyMenu、新版を .jmModernMenu で囲む。
+   判定に非対応の環境では旧版を表示。 */
+.jmModernMenu { display: none !important; }
+html:has(.kx5page,.jmRenewed) .jmLegacyMenu { display: none !important; }
+html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
+
 /* ============================================================
    14  サイドメニュー｜基本設定と初期化
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) {
   --jm-ink: #20282c;
   --jm-muted: #637279;
   --jm-rule: #dde5e6;
@@ -1466,11 +1473,11 @@
   letter-spacing: normal;
 }
 
-:is(body,#wikibody,#menu) .jmMenu * {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) * {
   box-sizing: border-box;
 }
 
-:is(body,#wikibody,#menu) .jmMenu :is(p,ul,ol,li,div) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(p,ul,ol,li,div) {
   margin: 0;
   padding: 0;
   min-width: 0;
@@ -1484,19 +1491,19 @@
   list-style: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu :is(li,p)::after,:is(body,#wikibody,#menu) .jmMenu :is(li,p)::before {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(li,p)::after,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(li,p)::before {
   content: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu p:empty,:is(body,#wikibody,#menu) .jmMenu p:has(>br:only-child):not(.jmStats p),:is(body,#wikibody,#menu) .jmMenu>br {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) p:empty,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) p:has(>br:only-child):not(.jmStats p),:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *)>br {
   display: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu :is(.jmHead,.jmSub,.jmFoot,li)>p {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(.jmHead,.jmSub,.jmFoot,li)>p {
   display: contents;
 }
 
-:is(body,#wikibody,#menu) .jmMenu a:any-link {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) a:any-link {
   color: inherit;
   font: inherit;
   text-decoration: none;
@@ -1509,7 +1516,7 @@
   padding: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu :is(a,button,[tabindex]):focus-visible {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(a,button,[tabindex]):focus-visible {
   outline: 2px solid #008487;
   outline-offset: 2px;
 }
@@ -1518,17 +1525,17 @@
    15  ロゴ・主要リンク・アイコン
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu .jmLogo {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLogo {
   padding: 30px 0 26px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmLogo :is(a,p,span) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLogo :is(a,p,span) {
   display: block;
   text-align: center;
   line-height: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmLogo img {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLogo img {
   display: block;
   width: 217px;
   max-width: 100%;
@@ -1539,12 +1546,12 @@
   border-radius: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmQuick {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmQuick {
   border-top: 1px solid var(--jm-rule);
   padding-top: 11px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu li {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li {
   position: relative;
   display: flex;
   align-items: center;
@@ -1556,29 +1563,29 @@
   float: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu li>a[href]::after {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li>a[href]::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFoot a:hover,:is(body,#wikibody,#menu) .jmMenu li:has(a[href]):is(:hover,:focus-within) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFoot a:hover,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href]):is(:hover,:focus-within) {
   color: #006a6c;
   background: #f1f7f7;
 }
 
-:is(body,#wikibody,#menu) .jmMenu li :is(.fa-solid,.fa) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li :is(.fa-solid,.fa) {
   color: var(--jm-muted);
   font-size: 14px;
   flex: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmQuick li :is(.fa-solid,.fa) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmQuick li :is(.fa-solid,.fa) {
   width: 17px;
   text-align: center;
 }
 
-:is(body,#wikibody,#menu) .jmMenu li a[href*="/contact"]~i {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li a[href*="/contact"]~i {
   font-size: 11px;
   color: var(--jm-teal);
 }
@@ -1587,7 +1594,7 @@
    16  メニュー見出し・最新の推測・折りたたみ項目
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu .jmHead {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHead {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1599,14 +1606,14 @@
   margin: 25px 0 10px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmHead::after {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHead::after {
   content: "";
   height: 1px;
   background: #c8d3d6;
   flex: 1;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmSub {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmSub {
   color: var(--jm-muted);
   font-size: 12px;
   font-weight: 600;
@@ -1614,14 +1621,14 @@
   margin: 13px 0 5px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmLatest {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLatest {
   display: flex;
   align-items: center;
   gap: 7px;
   margin: 12px 0 8px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmLatest::before {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLatest::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -1629,17 +1636,17 @@
   background: #ef9218;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmOst {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOst {
   margin-top: 6px;
   padding-top: 6px;
   border-top: 1px solid #e8eded;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmOld {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOld {
   margin-top: 8px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold {
   position: relative;
   --jm-h: var(--jm-row,35px);
   --jm-inset: 0px;
@@ -1647,29 +1654,29 @@
   min-height: calc(var(--jm-h) + var(--jm-inset));
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmOst {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmOst {
   --jm-inset: 6px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmHistory {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmHistory {
   --jm-inset: 11px;
   --jm-n: "";
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmTags {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmTags {
   --jm-n: "";
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmPopular {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmPopular {
   --jm-n: "10";
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold:is(.jmHistory,.jmPopular,.jmTags) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:is(.jmHistory,.jmPopular,.jmTags) {
   --jm-h: max(39px,var(--jm-row,35px));
   --jm-weight: 700;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *) {
   display: flex !important;
   align-items: center;
   box-sizing: border-box;
@@ -1693,51 +1700,51 @@
   cursor: pointer;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *):is(:hover,:focus-visible) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *):is(:hover,:focus-visible) {
   background: #f1f7f7 !important;
   color: #006d70 !important;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(div,section,fieldset,blockquote,span[style*=border i]):not(.plugin_openclose_b,[role=button],li *,a *) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(div,section,fieldset,blockquote,span[style*=border i]):not(.plugin_openclose_b,[role=button],li *,a *) {
   border: 0 !important;
   box-shadow: none !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(ul,ol) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(ul,ol) {
   padding-left: 14px;
   border-left: 1px solid #c7dadb;
   margin: 3px 0 10px 3px;
   font-size: 14px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold li {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold li {
   min-height: 33px;
   line-height: 1.55;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmOst li {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOst li {
   min-height: 37px;
 }
 
-:where(.jmMenu .jmOst) {
+:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOst) {
   --jm-n: "24";
 }
 
-:where(.jmMenu .jmArr,.jmMenu .jmNo) {
+:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmArr,.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmNo) {
   --jm-n: "3";
 }
 
-:where(.jmMenu .jmIndex) {
+:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmIndex) {
   --jm-n: "2";
 }
 
-:where(.jmMenu .jmRead) {
+:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmRead) {
   --jm-n: "4";
 }
 
-:where(.jmMenu .jmOld) {
+:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOld) {
   --jm-n: "18";
 }
 
@@ -1745,163 +1752,163 @@
    17  折りたたみ｜項目数の表示（1〜40件）
    ============================================================ */
 
-.jmMenu .jmFold:has(li:nth-child(1):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(1):last-child) {
   --jm-n: "1";
 }
 
-.jmMenu .jmFold:has(li:nth-child(2):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(2):last-child) {
   --jm-n: "2";
 }
 
-.jmMenu .jmFold:has(li:nth-child(3):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(3):last-child) {
   --jm-n: "3";
 }
 
-.jmMenu .jmFold:has(li:nth-child(4):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(4):last-child) {
   --jm-n: "4";
 }
 
-.jmMenu .jmFold:has(li:nth-child(5):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(5):last-child) {
   --jm-n: "5";
 }
 
-.jmMenu .jmFold:has(li:nth-child(6):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(6):last-child) {
   --jm-n: "6";
 }
 
-.jmMenu .jmFold:has(li:nth-child(7):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(7):last-child) {
   --jm-n: "7";
 }
 
-.jmMenu .jmFold:has(li:nth-child(8):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(8):last-child) {
   --jm-n: "8";
 }
 
-.jmMenu .jmFold:has(li:nth-child(9):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(9):last-child) {
   --jm-n: "9";
 }
 
-.jmMenu .jmFold:has(li:nth-child(10):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(10):last-child) {
   --jm-n: "10";
 }
 
-.jmMenu .jmFold:has(li:nth-child(11):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(11):last-child) {
   --jm-n: "11";
 }
 
-.jmMenu .jmFold:has(li:nth-child(12):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(12):last-child) {
   --jm-n: "12";
 }
 
-.jmMenu .jmFold:has(li:nth-child(13):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(13):last-child) {
   --jm-n: "13";
 }
 
-.jmMenu .jmFold:has(li:nth-child(14):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(14):last-child) {
   --jm-n: "14";
 }
 
-.jmMenu .jmFold:has(li:nth-child(15):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(15):last-child) {
   --jm-n: "15";
 }
 
-.jmMenu .jmFold:has(li:nth-child(16):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(16):last-child) {
   --jm-n: "16";
 }
 
-.jmMenu .jmFold:has(li:nth-child(17):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(17):last-child) {
   --jm-n: "17";
 }
 
-.jmMenu .jmFold:has(li:nth-child(18):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(18):last-child) {
   --jm-n: "18";
 }
 
-.jmMenu .jmFold:has(li:nth-child(19):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(19):last-child) {
   --jm-n: "19";
 }
 
-.jmMenu .jmFold:has(li:nth-child(20):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(20):last-child) {
   --jm-n: "20";
 }
 
-.jmMenu .jmFold:has(li:nth-child(21):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(21):last-child) {
   --jm-n: "21";
 }
 
-.jmMenu .jmFold:has(li:nth-child(22):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(22):last-child) {
   --jm-n: "22";
 }
 
-.jmMenu .jmFold:has(li:nth-child(23):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(23):last-child) {
   --jm-n: "23";
 }
 
-.jmMenu .jmFold:has(li:nth-child(24):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(24):last-child) {
   --jm-n: "24";
 }
 
-.jmMenu .jmFold:has(li:nth-child(25):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(25):last-child) {
   --jm-n: "25";
 }
 
-.jmMenu .jmFold:has(li:nth-child(26):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(26):last-child) {
   --jm-n: "26";
 }
 
-.jmMenu .jmFold:has(li:nth-child(27):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(27):last-child) {
   --jm-n: "27";
 }
 
-.jmMenu .jmFold:has(li:nth-child(28):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(28):last-child) {
   --jm-n: "28";
 }
 
-.jmMenu .jmFold:has(li:nth-child(29):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(29):last-child) {
   --jm-n: "29";
 }
 
-.jmMenu .jmFold:has(li:nth-child(30):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(30):last-child) {
   --jm-n: "30";
 }
 
-.jmMenu .jmFold:has(li:nth-child(31):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(31):last-child) {
   --jm-n: "31";
 }
 
-.jmMenu .jmFold:has(li:nth-child(32):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(32):last-child) {
   --jm-n: "32";
 }
 
-.jmMenu .jmFold:has(li:nth-child(33):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(33):last-child) {
   --jm-n: "33";
 }
 
-.jmMenu .jmFold:has(li:nth-child(34):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(34):last-child) {
   --jm-n: "34";
 }
 
-.jmMenu .jmFold:has(li:nth-child(35):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(35):last-child) {
   --jm-n: "35";
 }
 
-.jmMenu .jmFold:has(li:nth-child(36):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(36):last-child) {
   --jm-n: "36";
 }
 
-.jmMenu .jmFold:has(li:nth-child(37):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(37):last-child) {
   --jm-n: "37";
 }
 
-.jmMenu .jmFold:has(li:nth-child(38):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(38):last-child) {
   --jm-n: "38";
 }
 
-.jmMenu .jmFold:has(li:nth-child(39):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(39):last-child) {
   --jm-n: "39";
 }
 
-.jmMenu .jmFold:has(li:nth-child(40):last-child) {
+.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(40):last-child) {
   --jm-n: "40";
 }
 
@@ -1909,7 +1916,7 @@
    18  折りたたみ｜件数と開閉矢印の配置・向き
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold::after,:is(body,#wikibody,#menu) .jmMenu .jmFold::before {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::after,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::before {
   position: absolute;
   display: block;
   z-index: 2;
@@ -1922,7 +1929,7 @@
   user-select: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold::before {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::before {
   content: var(--jm-n,"");
   right: 24px;
   top: calc(var(--jm-inset) + var(--jm-h)/2);
@@ -1933,7 +1940,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold::after {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::after {
   content: "";
   inset: 0 2px 0 auto;
   width: 11px;
@@ -1947,7 +1954,7 @@
   clip-path: polygon(0 var(--jm-edge),50% var(--jm-tip),100% var(--jm-edge),100% calc(var(--jm-edge) + 2px),50% calc(var(--jm-tip) + 2px),0 calc(var(--jm-edge) + 2px));
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFold:has([aria-expanded=true],details[open]) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has([aria-expanded=true],details[open]) {
   --jm-open: 2.5px;
   --jm-weight: 700;
 }
@@ -1956,11 +1963,11 @@
    19  音楽スタッフ｜個人別の色と在籍年
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu .jmPeople li {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li {
   min-height: 33px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPeople li::before {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li::before {
   content: "";
   width: 8px;
   height: 8px;
@@ -1968,27 +1975,27 @@
   background: var(--jm-mark,#829099);
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/24.html"]) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/24.html"]) {
   --jm-mark: #3eb179;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/25.html"]) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/25.html"]) {
   --jm-mark: #438ee4;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/78.html"]) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/78.html"]) {
   --jm-mark: #946aca;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/64.html"]) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/64.html"]) {
   --jm-mark: #e54a57;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/65.html"]) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/65.html"]) {
   --jm-mark: #edb800;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmYear {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmYear {
   margin-left: auto;
   flex: none;
   font: 12px/1.5 Arial,"Noto Sans JP",sans-serif;
@@ -2000,65 +2007,65 @@
    20  更新履歴・人気ページ・タグ・統計
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu .jmHistory {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory {
   margin-top: 21px;
   padding-top: 11px;
   border-top: 1px solid var(--jm-rule);
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmTags {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags {
   padding-bottom: 11px;
   border-bottom: 1px solid var(--jm-rule);
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmHistory .plugin_openclose>div:not(.plugin_openclose_b) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory .plugin_openclose>div:not(.plugin_openclose_b) {
   font-size: 12px;
   color: var(--jm-muted);
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmHistory li {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory li {
   font-size: 12px;
   gap: 5px;
   flex-wrap: wrap;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmHistory li a {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory li a {
   font-size: 14px;
   color: var(--jm-ink);
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPopular :is(ol,ul) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular :is(ol,ul) {
   counter-reset: jmrank;
   padding: 0;
   margin-left: 0;
   border: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPopular li {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular li {
   counter-increment: jmrank;
   align-items: baseline;
   font-size: 0;
   gap: 8px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPopular li::before {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular li::before {
   content: counter(jmrank,decimal-leading-zero);
   color: #00777a;
   flex: none;
   font: 700 12px/1.5 Arial,sans-serif;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmPopular li a {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular li a {
   font-size: 13px;
   line-height: 1.55;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmTags .plugin_openclose>div:not(.plugin_openclose_b) {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags .plugin_openclose>div:not(.plugin_openclose_b) {
   line-height: 1.7;
   font-size: 12px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmTags a[href] {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags a[href] {
   display: inline-block;
   background: #f1f6f6;
   color: #34575b;
@@ -2069,33 +2076,33 @@
   max-width: 100%;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmTags a span {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags a span {
   font-size: inherit !important;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmTags a:hover {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags a:hover {
   color: var(--jm-teal);
   background: #dcf0ef;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmMail img {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmMail img {
   max-width: 100%;
   height: auto;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFoot,:is(body,#wikibody,#menu) .jmMenu .jmStats {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFoot,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmStats {
   font-size: 12px;
   line-height: 2;
   color: var(--jm-muted);
   margin-top: 16px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmStats {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmStats {
   border-top: 1px solid var(--jm-rule);
   padding-top: 14px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu .jmFoot {
+:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFoot {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -2107,12 +2114,12 @@
    ============================================================ */
 
 @media (max-width:760px) {
-  :is(body,#wikibody,#menu) .jmMenu {
+  :is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) {
     --jm-row: 42px;
     padding-inline: 14px;
   }
 
-  :is(body,#wikibody,#menu) .jmMenu .jmFold li,:is(body,#wikibody,#menu) .jmMenu .jmPeople li {
+  :is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold li,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li {
     min-height: 42px;
   }
 }
@@ -2121,26 +2128,7 @@
    22  閲覧中のページに対応するリンクの強調
    ============================================================ */
 
-html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="/1.html"],link[rel=canonical][href$="/jdkmaniacs/"],meta[property="og:url"][content$="/jdkmaniacs/"]) .jmMenu li:has(a[href$="/1.html"]),html:has(link[rel=canonical][href$="/10.html"],meta[property="og:url"][content$="/10.html"]) .jmMenu li:has(a[href$="/10.html"]),html:has(link[rel=canonical][href$="/13.html"],meta[property="og:url"][content$="/13.html"]) .jmMenu li:has(a[href$="/13.html"]) {
+html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="/1.html"],link[rel=canonical][href$="/jdkmaniacs/"],meta[property="og:url"][content$="/jdkmaniacs/"]) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href$="/1.html"]),html:has(link[rel=canonical][href$="/10.html"],meta[property="og:url"][content$="/10.html"]) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href$="/10.html"]),html:has(link[rel=canonical][href$="/13.html"],meta[property="og:url"][content$="/13.html"]) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href$="/13.html"]) {
   --jm-here: 1;
 }
 
-/* B | 背景の #image をジャケットに変更して使用 */
-:is(body,#wikibody) .kx5page .kx5hero:has(.kx5wave img[src*="Kyoto-Xanadu-OST-01"]) {background:#fff}
-:is(body,#wikibody) .kx5page .kx5hero:has(.kx5wave img[src*="Kyoto-Xanadu-OST-01"]) .kx5wave {
-  inset:0;
-  height:100%;
-  overflow:hidden;
-  opacity:.26;
-  mask-image:linear-gradient(90deg,transparent 40%,#000 57%,#000 64%,transparent 68%);
-}
-:is(body,#wikibody) .kx5page .kx5hero:has(.kx5wave img[src*="Kyoto-Xanadu-OST-01"]) .kx5wave img {
-  position:absolute;left:26%;top:-25.8cqw;
-  width:92cqw!important;height:92cqw!important;max-width:none;max-height:none;
-  object-fit:contain;
-  filter:saturate(.72);
-  mask-image:linear-gradient(168deg,transparent 34%,#000 38%,#000 44%,transparent 51%);
-}
-@container (max-width:855px){
-  :is(body,#wikibody) .kx5page .kx5hero:has(.kx5wave img[src*="Kyoto-Xanadu-OST-01"]) .kx5wave{display:none}
-}
