@@ -7,7 +7,7 @@
    04  推測欄の見方・箇条書き
    05  コンポーザータグ｜共通形状と個人別の配色
    06  推測テーブル｜段組み・見出し・曲名・推測欄
-   07  ポイント｜曲別解説・比較曲・曲番号リンク
+   07  ポイント｜曲別解説・曲番号リンク
    08  投票欄とフォーム部品
    09  コメント欄｜入力・投稿・一覧リンク
    10  推測ページ｜表示幅に応じた調整
@@ -260,27 +260,6 @@
   clip-path: circle(50%);
   background: radial-gradient(closest-side,#424e5750 88%,transparent);
 }
-
-/* B | 背景の #image をジャケットに変更して使用 */
-:is(body,#wikibody) .kx5page .kx5hero {background:#fff}
-:is(body,#wikibody) .kx5page .kx5hero .kx5wave {
-  inset:0;
-  height:100%;
-  overflow:hidden;
-  opacity:.26;
-  mask-image:linear-gradient(90deg,transparent 40%,#000 57%,#000 64%,transparent 68%);
-}
-:is(body,#wikibody) .kx5page .kx5hero .kx5wave img {
-  position:absolute;left:26%;top:-25.8cqw;
-  width:92cqw;height:92cqw;max-width:none;max-height:none;
-  object-fit:contain;
-  filter:saturate(.72);
-  mask-image:linear-gradient(168deg,transparent 34%,#000 38%,#000 44%,transparent 51%);
-}
-@container (max-width:855px){
-  :is(body,#wikibody) .kx5page .kx5hero .kx5wave{display:none}
-}
-
 
 /* ============================================================
    03  ページ内ナビゲーション
@@ -617,7 +596,7 @@
 }
 
 /* ============================================================
-   07  ポイント｜曲別解説・比較曲・曲番号リンク
+   07  ポイント｜曲別解説・曲番号リンク
    ============================================================ */
 
 :is(body,#wikibody) .kx5page :is(.kx5notes,.kx5comments) {
@@ -691,45 +670,9 @@
   margin-bottom: 8px;
 }
 
-:is(body,#wikibody) .kx5page .kx5detail ul li:has(.kx5reflabel) {
-  display: flex;
-  align-items: center;
-  gap: 6px 14px;
-  flex-wrap: wrap;
-  margin: 14px 0 0;
-  padding: 0;
-  font-size: 13px;
-  color: #37464c;
-  list-style: none;
-}
-
-:is(body,#wikibody) .kx5page .kx5detail ul li:has(.kx5reflabel)::before {
+/* 旧版の本文に残っている比較曲の行も非表示にする */
+:is(body,#wikibody) .kx5page .kx5detail li:has(.kx5reflabel) {
   display: none;
-  content: none;
-}
-
-:is(body,#wikibody) .kx5page .kx5detail ul li:has(.kx5reflabel)>p {
-  display: contents;
-}
-
-:is(body,#wikibody) .kx5page .kx5detail ul li:has(.kx5reflabel) br {
-  display: none;
-}
-
-:is(body,#wikibody) .kx5page .kx5ref {
-  display: inline-block;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-:is(body,#wikibody) .kx5page .kx5reflabel {
-  color: var(--teal);
-  font-weight: 700;
-}
-
-:is(body,#wikibody) .kx5page .kx5ref+.kx5ref {
-  border-left: 1px solid var(--line);
-  padding-left: 14px;
 }
 
 :is(body,#wikibody) .kx5page .kx5group .kx5song {
@@ -746,13 +689,6 @@
   content: "";
   font: 900 11px/1"Font Awesome 6 Free";
   margin-left: 7px;
-}
-
-:is(body,#wikibody) .kx5page .kx5reflabel:before {
-  color: #d97600;
-  content: "";
-  font: 900 12px/1"Font Awesome 6 Free";
-  margin-right: 7px;
 }
 
 /* ============================================================
@@ -1171,17 +1107,6 @@
     font-size: 15px;
   }
 
-  :is(body,#wikibody) .kx5page .kx5detail ul li:has(.kx5reflabel) {
-    display: grid;
-    grid-template-columns: minmax(0,1fr);
-    gap: 4px;
-  }
-
-  :is(body,#wikibody) .kx5page .kx5ref+.kx5ref {
-    border: 0;
-    padding: 0;
-  }
-
   :is(body,#wikibody) .kx5page .kx5poll {
     padding: 16px;
     gap: 12px;
@@ -1424,17 +1349,54 @@
   color: #dc7906;
 }
 
+/* 名前・コメントと、その下のボタンで同じ列幅を使う */
+:is(body,#wikibody) .kx5page .kx5comments {
+  --kx-label: 68px;
+  --kx-field: min(42rem, calc(100% - var(--kx-label)));
+}
+
+:is(body,#wikibody) .kx5page .kx5comments table:has(textarea) {
+  width: min(100%, calc(42rem + var(--kx-label)));
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-inline: 0;
+}
+
+:is(body,#wikibody) .kx5page .kx5comments table:has(textarea) :is(td,th) {
+  box-sizing: border-box;
+  padding-inline: 0;
+}
+
+:is(body,#wikibody) .kx5page .kx5comments table:has(textarea) :is(td,th):first-child:not(:only-child) {
+  width: var(--kx-label);
+}
+
+:is(body,#wikibody) .kx5page .kx5comments table:has(textarea) :is(td,th) {
+  --kx-field: 100%;
+  --kx-indent: 0px;
+}
+
+@container (max-width:620px) {
+  :is(body,#wikibody) .kx5page .kx5comments {
+    --kx-label: 0px;
+  }
+
+  :is(body,#wikibody) .kx5page .kx5comments table:has(textarea) :is(td,th):first-child:not(:only-child) {
+    width: 100%;
+  }
+}
+
 :is(body,#wikibody) .kx5page .kx5comments :is(input[type=submit],input[type=button][value=投稿],button[type=submit],button:not([type]),a.plugin_comment_num2_showall,.plugin_comment_num2_showall a[href]) {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  width: var(--kx-field);
   height: auto;
   min-height: 44px;
   max-height: none;
   padding: 0 1em;
-  margin: 10px 0 0;
+  margin: 10px 0 0 var(--kx-indent, var(--kx-label));
   border: 1px solid transparent;
   border-radius: 0;
   appearance: none;
@@ -1483,101 +1445,74 @@
    14  サイドメニュー｜基本設定と初期化
    ============================================================ */
 
-/* 基本設定 */
-:is(body,#wikibody,#menu) .jmMenu{
- --jm-ink:#20282c;--jm-muted:#637279;--jm-rule:#dde5e6;--jm-teal:#006d70;
- --jm-pad:10px;--jm-row:35px;
- box-sizing:border-box;min-width:0;width:100%;margin:0;padding:0 clamp(12px,1vw,20px) 26px;
- color:var(--jm-ink);background:white;text-align:left;
- font:15px/1.5 Arial,"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,sans-serif;
- font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:normal
-}
-:is(body,#wikibody,#menu) .jmMenu *{box-sizing:border-box}
-:is(body,#wikibody,#menu) .jmMenu :is(p,ul,ol,li,div){margin:0;padding:0;min-width:0;border:0;box-shadow:none;background:none;text-indent:0;text-align:left;font:inherit;color:inherit;list-style:none}
-:is(body,#wikibody,#menu) .jmMenu :is(li,p)::before,:is(body,#wikibody,#menu) .jmMenu :is(li,p)::after{content:none}
-:is(body,#wikibody,#menu) .jmMenu >br,:is(body,#wikibody,#menu) .jmMenu :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu p:empty,:is(body,#wikibody,#menu) .jmMenu p:has(>br:only-child):not(.jmStats p){display:none}
-:is(body,#wikibody,#menu) .jmMenu :is(.jmHead,.jmSub,.jmFoot,li)>p{display:contents}
-:is(body,#wikibody,#menu) .jmMenu a:any-link{color:inherit;font:inherit;text-decoration:none;text-shadow:none;min-width:0;overflow-wrap:anywhere;white-space:normal;background:none;border:0;padding:0}
-:is(body,#wikibody,#menu) .jmMenu :is(a,button,[tabindex]):focus-visible{outline:2px solid #008487;outline-offset:2px}
-
-/* ロゴの領域を画像の取得前から確保。上30px＋画像48px＋下26px */
-:is(body,#wikibody,#menu) .jmMenu .jmLogo{
-  box-sizing:border-box;display:block;width:100%;height:104px!important;
-  margin:0!important;padding:30px 0 26px!important;border:0;
-  text-align:left!important;line-height:0;transition:none!important;animation:none!important
-}
-:is(body,#wikibody,#menu) .jmMenu .jmLogo :is(a,p,span,div,figure,picture,img){
-  box-sizing:border-box;display:block!important;float:none!important;
-  width:217px!important;max-width:100%!important;height:48px!important;
-  margin:0!important;padding:0!important;border:0!important;
-  text-align:left!important;line-height:0;vertical-align:top;
-  transition:none!important;animation:none!important;transform:none!important
-}
-:is(body,#wikibody,#menu) .jmMenu .jmLogo img{
-  object-fit:contain;object-position:left center;box-shadow:none;border-radius:0
-}
-:is(body,#wikibody,#menu) .jmMenu .jmLogo br{display:none}
-
-/* 基本リンク・見出し */
-:is(body,#wikibody,#menu) .jmMenu .jmQuick{border-top:1px solid var(--jm-rule);padding-top:11px}
-:is(body,#wikibody,#menu) .jmMenu li{position:relative;display:flex;align-items:center;gap:9px;min-height:var(--jm-row);margin-inline:calc(-1 * var(--jm-pad));padding:6px var(--jm-pad);line-height:1.5;float:none}
-:is(body,#wikibody,#menu) .jmMenu li>a[href]::after{content:"";position:absolute;inset:0}
-:is(body,#wikibody,#menu) .jmMenu li:has(a[href]):is(:hover,:focus-within),:is(body,#wikibody,#menu) .jmMenu .jmFoot a:hover{color:#006a6c;background:#f1f7f7}
-:is(body,#wikibody,#menu) .jmMenu li :is(.fa-solid,.fa){color:var(--jm-muted);font-size:14px;flex:none}
-:is(body,#wikibody,#menu) .jmMenu .jmQuick li :is(.fa-solid,.fa){width:17px;text-align:center}
-:is(body,#wikibody,#menu) .jmMenu li a[href*="/contact"]~i{font-size:11px;color:var(--jm-teal)}
-:is(body,#wikibody,#menu) .jmMenu .jmHead{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:700;line-height:1.5;letter-spacing:.035em;color:#151a1d;margin:25px 0 10px}
-:is(body,#wikibody,#menu) .jmMenu .jmHead::after{content:"";height:1px;background:#c8d3d6;flex:1}
-:is(body,#wikibody,#menu) .jmMenu .jmSub{color:var(--jm-muted);font-size:12px;font-weight:600;letter-spacing:.055em;margin:13px 0 5px}
-:is(body,#wikibody,#menu) .jmMenu .jmLatest{display:flex;align-items:center;gap:7px;margin:12px 0 8px}
-:is(body,#wikibody,#menu) .jmMenu .jmLatest::before{content:"";width:6px;height:6px;border-radius:50%;background:#ef9218}
-:is(body,#wikibody,#menu) .jmMenu .jmOst{margin-top:6px;padding-top:6px;border-top:1px solid #e8eded}
-:is(body,#wikibody,#menu) .jmMenu .jmOld{margin-top:8px}
-
-/* 折りたたみの寸法 */
-:is(body,#wikibody,#menu) .jmMenu .jmFold{
-  position:relative;
-  --jm-h:var(--jm-row,35px);
-  --jm-inset:0px;
-  --jm-weight:400;
-  min-height:calc(var(--jm-h) + var(--jm-inset));
-}
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmOst{--jm-inset:6px}
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmHistory{--jm-inset:11px;--jm-n:""}
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmTags{--jm-n:""}
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmPopular{--jm-n:"10"}
-:is(body,#wikibody,#menu) .jmMenu .jmFold:is(.jmHistory,.jmPopular,.jmTags){
-  --jm-h:max(39px,var(--jm-row,35px));--jm-weight:700;
+:is(body,#wikibody,#menu) .jmMenu {
+  --jm-ink: #20282c;
+  --jm-muted: #637279;
+  --jm-rule: #dde5e6;
+  --jm-teal: #006d70;
+  --jm-pad: 10px;
+  --jm-row: 35px;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 clamp(12px,1vw,20px) 26px;
+  color: var(--jm-ink);
+  background: #fff;
+  text-align: left;
+  font: 15px/1.5 Arial,"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
 }
 
-/* タイトル行のみ。展開したリストとタグのリンクは除外 */
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role="button"],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *){
-  display:flex!important;align-items:center;box-sizing:border-box;
-  width:calc(100% + 2 * var(--jm-pad,10px))!important;max-width:none!important;
-  min-height:var(--jm-h);height:auto;
-  margin:0 calc(-1 * var(--jm-pad,10px))!important;
-  padding:5px calc(54px + var(--jm-pad,10px)) 5px var(--jm-pad,10px)!important;
-  font-family:inherit;font-size:15px!important;font-weight:var(--jm-weight)!important;
-  line-height:1.5;white-space:normal;text-align:left;
-  border:0!important;background:transparent!important;box-shadow:none;
-  color:var(--jm-ink,#20282c);text-decoration:none;cursor:pointer;
-}
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role="button"],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *):is(:hover,:focus-visible){
-  background:#f1f7f7!important;color:#006d70!important;
+:is(body,#wikibody,#menu) .jmMenu * {
+  box-sizing: border-box;
 }
 
-/* 展開部分の外枠を除去し、リストの縦線を残す */
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(div,section,fieldset,blockquote,span[style*="border" i]):not(.plugin_openclose_b,[role="button"],li *,a *){
-  border:0 !important;
-  box-shadow:none !important;
-  margin:0 !important;
-  padding:0 !important;
+:is(body,#wikibody,#menu) .jmMenu :is(p,ul,ol,li,div) {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  box-shadow: none;
+  background: 0 0;
+  text-indent: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  list-style: none;
 }
-:is(body,#wikibody,#menu) .jmMenu .jmFold :is(ul,ol){padding-left:14px;border-left:1px solid #c7dadb;margin:3px 0 10px 3px;font-size:14px}
-:is(body,#wikibody,#menu) .jmMenu .jmFold li{min-height:33px;line-height:1.55}
-:is(body,#wikibody,#menu) .jmMenu .jmOst li{min-height:37px}
 
-/* 件数の初期値と自動集計（1〜40件） */
+:is(body,#wikibody,#menu) .jmMenu :is(li,p)::after,:is(body,#wikibody,#menu) .jmMenu :is(li,p)::before {
+  content: none;
+}
+
+:is(body,#wikibody,#menu) .jmMenu :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu p:empty,:is(body,#wikibody,#menu) .jmMenu p:has(>br:only-child):not(.jmStats p),:is(body,#wikibody,#menu) .jmMenu>br {
+  display: none;
+}
+
+:is(body,#wikibody,#menu) .jmMenu :is(.jmHead,.jmSub,.jmFoot,li)>p {
+  display: contents;
+}
+
+:is(body,#wikibody,#menu) .jmMenu a:any-link {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  text-shadow: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+}
+
+:is(body,#wikibody,#menu) .jmMenu :is(a,button,[tabindex]):focus-visible {
+  outline: 2px solid #008487;
+  outline-offset: 2px;
+}
 
 /* ============================================================
    15  ロゴ・主要リンク・アイコン
