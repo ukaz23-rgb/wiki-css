@@ -2550,3 +2550,156 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   :is(body,#wikibody) .jmabout .credits{flex-wrap:wrap}
 }
 /* このWikiについて ｜ 専用スタイル・ここまで */
+
+/* このWikiについて ｜ 追加修正 02（92c597c 版の末尾に一度だけ追記） */
+
+/* 1. ジャケットと外部リンクの装飾を分ける */
+:is(#wikibody,body) .jmabout .stack :is(.ys,.tx,.sen) {
+  isolation:isolate;
+  aspect-ratio:1;
+  background:transparent;
+  box-shadow:0 12px 18px -10px #12293e7d,0 1px 4px #162f422a;
+}
+:is(#wikibody,body) .jmabout .stack :is(.ys,.tx,.sen) :is(a,p,span,div,picture,figure) {
+  position:static!important;
+  display:contents!important;
+  background:none!important;
+  border:0!important;
+  padding:0!important;
+  margin:0!important;
+  box-shadow:none!important;
+  mask:none!important;
+}
+:is(#wikibody,body) .jmabout .stack :is(.ys,.tx,.sen) :is(a,p,span,div)::before,
+:is(#wikibody,body) .jmabout .stack :is(.ys,.tx,.sen) :is(a,p,span,div)::after,
+:is(#wikibody,body) .jmabout .stack :is(svg,i),
+:is(#wikibody,body) .jmabout .stack :is(.ys,.tx,.sen):has(img:is([src*="jm-about-"],[data-src*="jm-about-"])) img:not([src*="jm-about-"],[data-src*="jm-about-"]) {
+  display:none!important;
+  content:none!important;
+}
+:is(#wikibody,body) .jmabout .stack :is(.ys,.tx,.sen) img {
+  position:absolute!important;
+  inset:0!important;
+  z-index:1;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain;
+  border:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  mask:none!important;
+}
+:is(#wikibody,body) .jmabout .stack :is(.ys,.tx,.sen) a:focus-visible img {
+  outline:3px solid #008487;
+  outline-offset:3px;
+}
+
+/* 2. Q と開閉記号はプラグインの外枠に置く */
+:is(#wikibody,body) .jmabout .qa {
+  --indent:45px;
+  --mark:22px;
+  --right:42px;
+  position:relative;
+  padding:17px var(--right) 17px var(--indent)!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid #dee4e7!important;
+  line-height:1.6;
+  font-size:clamp(16px,1.32cqw,18px);
+  font-weight:700;
+  color:#15191c;
+}
+:is(#wikibody,body) .jmabout .qa :is(div,span,fieldset,blockquote,a,button,p,summary):not(.answer,.answer *) {
+  border:0!important;
+  padding:0!important;
+  margin:0!important;
+  text-indent:0!important;
+  font:inherit!important;
+  color:inherit!important;
+  text-decoration:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  white-space:normal!important;
+  text-align:left!important;
+}
+:is(#wikibody,body) .jmabout .qa :is(a,button,summary,[role=button],.plugin_openclose_b):not(.answer *) {
+  cursor:pointer;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+}
+:is(#wikibody,body) .jmabout .qa :is(a,button,span,div,summary,[role=button]):not(.answer,.answer *)::before,
+:is(#wikibody,body) .jmabout .qa :is(a,button,span,div,summary,[role=button]):not(.answer,.answer *)::after {
+  display:none!important;
+  content:none!important;
+}
+:is(#wikibody,body) .jmabout .qa::before,
+:is(#wikibody,body) .jmabout .qa::after,
+:is(#wikibody,body) .jmabout .qa .answer::before {
+  position:absolute;
+  top:17px;
+  left:0;
+  width:calc(var(--indent) - 9px);
+  content:"Q";
+  color:#008487;
+  text-align:center;
+  font:700 var(--mark)/1.25 Arial,sans-serif;
+  pointer-events:none;
+}
+:is(#wikibody,body) .jmabout .qa::after {
+  left:auto;
+  right:0;
+  width:var(--right);
+  font:400 25px/1.05 Arial,sans-serif;
+  content:"−";
+}
+:is(#wikibody,body) .jmabout .qa:has([aria-expanded=false],[hidden],[style*="display: none" i],[style*="display:none" i],details:not([open]))::after {
+  content:"+";
+}
+:is(#wikibody,body) .jmabout .qa .answer {
+  position:relative;
+  margin:0!important;
+  padding:16px 0 3px!important;
+  font:400 15px/1.92 Arial,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif!important;
+  color:#384249!important;
+}
+:is(#wikibody,body) .jmabout .qa .answer::before {
+  left:calc(-1 * var(--indent));
+  top:16px;
+  color:#d47a09;
+  content:"A";
+}
+:is(#wikibody,body) .jmabout .qa .answer :is(p,.para){font:inherit!important;color:inherit!important}
+
+/* 3. 見出し内の編集用アンカーにボタンのスタイルを適用しない */
+:is(#wikibody,body) .jmabout .contactBox :not(.links) a:not(.links *),
+:is(#wikibody,body) .jmabout .contactBox>a,
+:is(#wikibody,body) .jmabout .contactBox .contactText a {
+  display:inline!important;
+  width:auto!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  color:inherit!important;
+  font:inherit!important;
+  box-shadow:none!important;
+}
+:is(#wikibody,body) .jmabout .contactBox .links a::after{content:none}
+:is(#wikibody,body) .jmabout .contactBox .formLink a:any-link{color:#fff}
+:is(#wikibody,body) .jmabout .contactBox .mailAlt a:any-link{color:#006e73}
+:is(#wikibody,body) .jmabout .credits{flex-wrap:wrap}
+:is(#wikibody,body) .jmabout .credits :is(p,div){display:contents}
+:is(#wikibody,body) .jmabout .credits a[href*="#jmatop"]{margin-left:auto}
+:is(#wikibody,body) .jmabout h3{margin-top:24px}
+:is(#wikibody,body) .jmabout .qa+h3{margin-top:40px}
+:is(#wikibody,body) .jmabout .kx5nav+h3{margin-top:clamp(24px,4cqw,36px)}
+@container(max-width:760px){
+  :is(#wikibody,body) .jmabout .qa{--indent:30px;--mark:19px;--right:26px}
+  :is(#wikibody,body) .jmabout .qa+h3{margin-top:30px}
+}
+
+
