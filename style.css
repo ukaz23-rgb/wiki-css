@@ -1441,18 +1441,11 @@
   outline-offset: 2px;
 }
 
-/* 新メニューは本文に .kx5page または .jmRenewed があるページで有効。
-   旧・新の記法を併用する場合のみ、旧版を .jmLegacyMenu、新版を .jmModernMenu で囲む。
-   判定に非対応の環境では旧版を表示。 */
-.jmModernMenu { display: none !important; }
-html:has(.kx5page,.jmRenewed) .jmLegacyMenu { display: none !important; }
-html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
-
 /* ============================================================
    14  サイドメニュー｜基本設定と初期化
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) {
+:is(body,#wikibody,#menu) .jmMenu {
   --jm-ink: #20282c;
   --jm-muted: #637279;
   --jm-rule: #dde5e6;
@@ -1473,11 +1466,11 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   letter-spacing: normal;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) * {
+:is(body,#wikibody,#menu) .jmMenu * {
   box-sizing: border-box;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(p,ul,ol,li,div) {
+:is(body,#wikibody,#menu) .jmMenu :is(p,ul,ol,li,div) {
   margin: 0;
   padding: 0;
   min-width: 0;
@@ -1491,19 +1484,19 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   list-style: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(li,p)::after,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(li,p)::before {
+:is(body,#wikibody,#menu) .jmMenu :is(li,p)::after,:is(body,#wikibody,#menu) .jmMenu :is(li,p)::before {
   content: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) p:empty,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) p:has(>br:only-child):not(.jmStats p),:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *)>br {
+:is(body,#wikibody,#menu) .jmMenu :is(.jmFold,.jmQuick,.jmPeople,.jmLogo,.plugin_openclose,.plugin_openclose>div)>br,:is(body,#wikibody,#menu) .jmMenu p:empty,:is(body,#wikibody,#menu) .jmMenu p:has(>br:only-child):not(.jmStats p),:is(body,#wikibody,#menu) .jmMenu>br {
   display: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(.jmHead,.jmSub,.jmFoot,li)>p {
+:is(body,#wikibody,#menu) .jmMenu :is(.jmHead,.jmSub,.jmFoot,li)>p {
   display: contents;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) a:any-link {
+:is(body,#wikibody,#menu) .jmMenu a:any-link {
   color: inherit;
   font: inherit;
   text-decoration: none;
@@ -1516,7 +1509,7 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   padding: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) :is(a,button,[tabindex]):focus-visible {
+:is(body,#wikibody,#menu) .jmMenu :is(a,button,[tabindex]):focus-visible {
   outline: 2px solid #008487;
   outline-offset: 2px;
 }
@@ -1525,17 +1518,17 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    15  ロゴ・主要リンク・アイコン
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLogo {
+:is(body,#wikibody,#menu) .jmMenu .jmLogo {
   padding: 30px 0 26px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLogo :is(a,p,span) {
+:is(body,#wikibody,#menu) .jmMenu .jmLogo :is(a,p,span) {
   display: block;
   text-align: center;
   line-height: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLogo img {
+:is(body,#wikibody,#menu) .jmMenu .jmLogo img {
   display: block;
   width: 217px;
   max-width: 100%;
@@ -1546,12 +1539,12 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   border-radius: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmQuick {
+:is(body,#wikibody,#menu) .jmMenu .jmQuick {
   border-top: 1px solid var(--jm-rule);
   padding-top: 11px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li {
+:is(body,#wikibody,#menu) .jmMenu li {
   position: relative;
   display: flex;
   align-items: center;
@@ -1563,29 +1556,29 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   float: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li>a[href]::after {
+:is(body,#wikibody,#menu) .jmMenu li>a[href]::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFoot a:hover,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href]):is(:hover,:focus-within) {
+:is(body,#wikibody,#menu) .jmMenu .jmFoot a:hover,:is(body,#wikibody,#menu) .jmMenu li:has(a[href]):is(:hover,:focus-within) {
   color: #006a6c;
   background: #f1f7f7;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li :is(.fa-solid,.fa) {
+:is(body,#wikibody,#menu) .jmMenu li :is(.fa-solid,.fa) {
   color: var(--jm-muted);
   font-size: 14px;
   flex: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmQuick li :is(.fa-solid,.fa) {
+:is(body,#wikibody,#menu) .jmMenu .jmQuick li :is(.fa-solid,.fa) {
   width: 17px;
   text-align: center;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li a[href*="/contact"]~i {
+:is(body,#wikibody,#menu) .jmMenu li a[href*="/contact"]~i {
   font-size: 11px;
   color: var(--jm-teal);
 }
@@ -1594,7 +1587,7 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    16  メニュー見出し・最新の推測・折りたたみ項目
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHead {
+:is(body,#wikibody,#menu) .jmMenu .jmHead {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1606,14 +1599,14 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   margin: 25px 0 10px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHead::after {
+:is(body,#wikibody,#menu) .jmMenu .jmHead::after {
   content: "";
   height: 1px;
   background: #c8d3d6;
   flex: 1;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmSub {
+:is(body,#wikibody,#menu) .jmMenu .jmSub {
   color: var(--jm-muted);
   font-size: 12px;
   font-weight: 600;
@@ -1621,14 +1614,14 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   margin: 13px 0 5px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLatest {
+:is(body,#wikibody,#menu) .jmMenu .jmLatest {
   display: flex;
   align-items: center;
   gap: 7px;
   margin: 12px 0 8px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmLatest::before {
+:is(body,#wikibody,#menu) .jmMenu .jmLatest::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -1636,17 +1629,17 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   background: #ef9218;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOst {
+:is(body,#wikibody,#menu) .jmMenu .jmOst {
   margin-top: 6px;
   padding-top: 6px;
   border-top: 1px solid #e8eded;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOld {
+:is(body,#wikibody,#menu) .jmMenu .jmOld {
   margin-top: 8px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold {
+:is(body,#wikibody,#menu) .jmMenu .jmFold {
   position: relative;
   --jm-h: var(--jm-row,35px);
   --jm-inset: 0px;
@@ -1654,29 +1647,29 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   min-height: calc(var(--jm-h) + var(--jm-inset));
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmOst {
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmOst {
   --jm-inset: 6px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmHistory {
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmHistory {
   --jm-inset: 11px;
   --jm-n: "";
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmTags {
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmTags {
   --jm-n: "";
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold.jmPopular {
+:is(body,#wikibody,#menu) .jmMenu .jmFold.jmPopular {
   --jm-n: "10";
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:is(.jmHistory,.jmPopular,.jmTags) {
+:is(body,#wikibody,#menu) .jmMenu .jmFold:is(.jmHistory,.jmPopular,.jmTags) {
   --jm-h: max(39px,var(--jm-row,35px));
   --jm-weight: 700;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *) {
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *) {
   display: flex !important;
   align-items: center;
   box-sizing: border-box;
@@ -1700,51 +1693,51 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   cursor: pointer;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *):is(:hover,:focus-visible) {
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(.plugin_openclose_b,button,[role=button],a:not([href*="/"]),a[href^="javascript:"],a[onclick]):not(.jmFold li *,.jmFold ul *,.jmFold ol *):is(:hover,:focus-visible) {
   background: #f1f7f7 !important;
   color: #006d70 !important;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(div,section,fieldset,blockquote,span[style*=border i]):not(.plugin_openclose_b,[role=button],li *,a *) {
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(div,section,fieldset,blockquote,span[style*=border i]):not(.plugin_openclose_b,[role=button],li *,a *) {
   border: 0 !important;
   box-shadow: none !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold :is(ul,ol) {
+:is(body,#wikibody,#menu) .jmMenu .jmFold :is(ul,ol) {
   padding-left: 14px;
   border-left: 1px solid #c7dadb;
   margin: 3px 0 10px 3px;
   font-size: 14px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold li {
+:is(body,#wikibody,#menu) .jmMenu .jmFold li {
   min-height: 33px;
   line-height: 1.55;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOst li {
+:is(body,#wikibody,#menu) .jmMenu .jmOst li {
   min-height: 37px;
 }
 
-:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOst) {
+:where(.jmMenu .jmOst) {
   --jm-n: "24";
 }
 
-:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmArr,.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmNo) {
+:where(.jmMenu .jmArr,.jmMenu .jmNo) {
   --jm-n: "3";
 }
 
-:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmIndex) {
+:where(.jmMenu .jmIndex) {
   --jm-n: "2";
 }
 
-:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmRead) {
+:where(.jmMenu .jmRead) {
   --jm-n: "4";
 }
 
-:where(.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmOld) {
+:where(.jmMenu .jmOld) {
   --jm-n: "18";
 }
 
@@ -1752,163 +1745,163 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    17  折りたたみ｜項目数の表示（1〜40件）
    ============================================================ */
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(1):last-child) {
+.jmMenu .jmFold:has(li:nth-child(1):last-child) {
   --jm-n: "1";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(2):last-child) {
+.jmMenu .jmFold:has(li:nth-child(2):last-child) {
   --jm-n: "2";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(3):last-child) {
+.jmMenu .jmFold:has(li:nth-child(3):last-child) {
   --jm-n: "3";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(4):last-child) {
+.jmMenu .jmFold:has(li:nth-child(4):last-child) {
   --jm-n: "4";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(5):last-child) {
+.jmMenu .jmFold:has(li:nth-child(5):last-child) {
   --jm-n: "5";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(6):last-child) {
+.jmMenu .jmFold:has(li:nth-child(6):last-child) {
   --jm-n: "6";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(7):last-child) {
+.jmMenu .jmFold:has(li:nth-child(7):last-child) {
   --jm-n: "7";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(8):last-child) {
+.jmMenu .jmFold:has(li:nth-child(8):last-child) {
   --jm-n: "8";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(9):last-child) {
+.jmMenu .jmFold:has(li:nth-child(9):last-child) {
   --jm-n: "9";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(10):last-child) {
+.jmMenu .jmFold:has(li:nth-child(10):last-child) {
   --jm-n: "10";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(11):last-child) {
+.jmMenu .jmFold:has(li:nth-child(11):last-child) {
   --jm-n: "11";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(12):last-child) {
+.jmMenu .jmFold:has(li:nth-child(12):last-child) {
   --jm-n: "12";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(13):last-child) {
+.jmMenu .jmFold:has(li:nth-child(13):last-child) {
   --jm-n: "13";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(14):last-child) {
+.jmMenu .jmFold:has(li:nth-child(14):last-child) {
   --jm-n: "14";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(15):last-child) {
+.jmMenu .jmFold:has(li:nth-child(15):last-child) {
   --jm-n: "15";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(16):last-child) {
+.jmMenu .jmFold:has(li:nth-child(16):last-child) {
   --jm-n: "16";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(17):last-child) {
+.jmMenu .jmFold:has(li:nth-child(17):last-child) {
   --jm-n: "17";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(18):last-child) {
+.jmMenu .jmFold:has(li:nth-child(18):last-child) {
   --jm-n: "18";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(19):last-child) {
+.jmMenu .jmFold:has(li:nth-child(19):last-child) {
   --jm-n: "19";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(20):last-child) {
+.jmMenu .jmFold:has(li:nth-child(20):last-child) {
   --jm-n: "20";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(21):last-child) {
+.jmMenu .jmFold:has(li:nth-child(21):last-child) {
   --jm-n: "21";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(22):last-child) {
+.jmMenu .jmFold:has(li:nth-child(22):last-child) {
   --jm-n: "22";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(23):last-child) {
+.jmMenu .jmFold:has(li:nth-child(23):last-child) {
   --jm-n: "23";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(24):last-child) {
+.jmMenu .jmFold:has(li:nth-child(24):last-child) {
   --jm-n: "24";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(25):last-child) {
+.jmMenu .jmFold:has(li:nth-child(25):last-child) {
   --jm-n: "25";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(26):last-child) {
+.jmMenu .jmFold:has(li:nth-child(26):last-child) {
   --jm-n: "26";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(27):last-child) {
+.jmMenu .jmFold:has(li:nth-child(27):last-child) {
   --jm-n: "27";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(28):last-child) {
+.jmMenu .jmFold:has(li:nth-child(28):last-child) {
   --jm-n: "28";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(29):last-child) {
+.jmMenu .jmFold:has(li:nth-child(29):last-child) {
   --jm-n: "29";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(30):last-child) {
+.jmMenu .jmFold:has(li:nth-child(30):last-child) {
   --jm-n: "30";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(31):last-child) {
+.jmMenu .jmFold:has(li:nth-child(31):last-child) {
   --jm-n: "31";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(32):last-child) {
+.jmMenu .jmFold:has(li:nth-child(32):last-child) {
   --jm-n: "32";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(33):last-child) {
+.jmMenu .jmFold:has(li:nth-child(33):last-child) {
   --jm-n: "33";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(34):last-child) {
+.jmMenu .jmFold:has(li:nth-child(34):last-child) {
   --jm-n: "34";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(35):last-child) {
+.jmMenu .jmFold:has(li:nth-child(35):last-child) {
   --jm-n: "35";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(36):last-child) {
+.jmMenu .jmFold:has(li:nth-child(36):last-child) {
   --jm-n: "36";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(37):last-child) {
+.jmMenu .jmFold:has(li:nth-child(37):last-child) {
   --jm-n: "37";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(38):last-child) {
+.jmMenu .jmFold:has(li:nth-child(38):last-child) {
   --jm-n: "38";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(39):last-child) {
+.jmMenu .jmFold:has(li:nth-child(39):last-child) {
   --jm-n: "39";
 }
 
-.jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has(li:nth-child(40):last-child) {
+.jmMenu .jmFold:has(li:nth-child(40):last-child) {
   --jm-n: "40";
 }
 
@@ -1916,7 +1909,7 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    18  折りたたみ｜件数と開閉矢印の配置・向き
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::after,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::before {
+:is(body,#wikibody,#menu) .jmMenu .jmFold::after,:is(body,#wikibody,#menu) .jmMenu .jmFold::before {
   position: absolute;
   display: block;
   z-index: 2;
@@ -1929,7 +1922,7 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   user-select: none;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::before {
+:is(body,#wikibody,#menu) .jmMenu .jmFold::before {
   content: var(--jm-n,"");
   right: 24px;
   top: calc(var(--jm-inset) + var(--jm-h)/2);
@@ -1940,7 +1933,7 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   font-variant-numeric: tabular-nums;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold::after {
+:is(body,#wikibody,#menu) .jmMenu .jmFold::after {
   content: "";
   inset: 0 2px 0 auto;
   width: 11px;
@@ -1954,7 +1947,7 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   clip-path: polygon(0 var(--jm-edge),50% var(--jm-tip),100% var(--jm-edge),100% calc(var(--jm-edge) + 2px),50% calc(var(--jm-tip) + 2px),0 calc(var(--jm-edge) + 2px));
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold:has([aria-expanded=true],details[open]) {
+:is(body,#wikibody,#menu) .jmMenu .jmFold:has([aria-expanded=true],details[open]) {
   --jm-open: 2.5px;
   --jm-weight: 700;
 }
@@ -1963,11 +1956,11 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    19  音楽スタッフ｜個人別の色と在籍年
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li {
+:is(body,#wikibody,#menu) .jmMenu .jmPeople li {
   min-height: 33px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li::before {
+:is(body,#wikibody,#menu) .jmMenu .jmPeople li::before {
   content: "";
   width: 8px;
   height: 8px;
@@ -1975,27 +1968,27 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   background: var(--jm-mark,#829099);
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/24.html"]) {
+:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/24.html"]) {
   --jm-mark: #3eb179;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/25.html"]) {
+:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/25.html"]) {
   --jm-mark: #438ee4;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/78.html"]) {
+:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/78.html"]) {
   --jm-mark: #946aca;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/64.html"]) {
+:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/64.html"]) {
   --jm-mark: #e54a57;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li:has(a[href$="/65.html"]) {
+:is(body,#wikibody,#menu) .jmMenu .jmPeople li:has(a[href$="/65.html"]) {
   --jm-mark: #edb800;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmYear {
+:is(body,#wikibody,#menu) .jmMenu .jmYear {
   margin-left: auto;
   flex: none;
   font: 12px/1.5 Arial,"Noto Sans JP",sans-serif;
@@ -2007,65 +2000,65 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    20  更新履歴・人気ページ・タグ・統計
    ============================================================ */
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory {
+:is(body,#wikibody,#menu) .jmMenu .jmHistory {
   margin-top: 21px;
   padding-top: 11px;
   border-top: 1px solid var(--jm-rule);
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags {
+:is(body,#wikibody,#menu) .jmMenu .jmTags {
   padding-bottom: 11px;
   border-bottom: 1px solid var(--jm-rule);
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory .plugin_openclose>div:not(.plugin_openclose_b) {
+:is(body,#wikibody,#menu) .jmMenu .jmHistory .plugin_openclose>div:not(.plugin_openclose_b) {
   font-size: 12px;
   color: var(--jm-muted);
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory li {
+:is(body,#wikibody,#menu) .jmMenu .jmHistory li {
   font-size: 12px;
   gap: 5px;
   flex-wrap: wrap;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmHistory li a {
+:is(body,#wikibody,#menu) .jmMenu .jmHistory li a {
   font-size: 14px;
   color: var(--jm-ink);
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular :is(ol,ul) {
+:is(body,#wikibody,#menu) .jmMenu .jmPopular :is(ol,ul) {
   counter-reset: jmrank;
   padding: 0;
   margin-left: 0;
   border: 0;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular li {
+:is(body,#wikibody,#menu) .jmMenu .jmPopular li {
   counter-increment: jmrank;
   align-items: baseline;
   font-size: 0;
   gap: 8px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular li::before {
+:is(body,#wikibody,#menu) .jmMenu .jmPopular li::before {
   content: counter(jmrank,decimal-leading-zero);
   color: #00777a;
   flex: none;
   font: 700 12px/1.5 Arial,sans-serif;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPopular li a {
+:is(body,#wikibody,#menu) .jmMenu .jmPopular li a {
   font-size: 13px;
   line-height: 1.55;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags .plugin_openclose>div:not(.plugin_openclose_b) {
+:is(body,#wikibody,#menu) .jmMenu .jmTags .plugin_openclose>div:not(.plugin_openclose_b) {
   line-height: 1.7;
   font-size: 12px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags a[href] {
+:is(body,#wikibody,#menu) .jmMenu .jmTags a[href] {
   display: inline-block;
   background: #f1f6f6;
   color: #34575b;
@@ -2076,33 +2069,33 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
   max-width: 100%;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags a span {
+:is(body,#wikibody,#menu) .jmMenu .jmTags a span {
   font-size: inherit !important;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmTags a:hover {
+:is(body,#wikibody,#menu) .jmMenu .jmTags a:hover {
   color: var(--jm-teal);
   background: #dcf0ef;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmMail img {
+:is(body,#wikibody,#menu) .jmMenu .jmMail img {
   max-width: 100%;
   height: auto;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFoot,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmStats {
+:is(body,#wikibody,#menu) .jmMenu .jmFoot,:is(body,#wikibody,#menu) .jmMenu .jmStats {
   font-size: 12px;
   line-height: 2;
   color: var(--jm-muted);
   margin-top: 16px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmStats {
+:is(body,#wikibody,#menu) .jmMenu .jmStats {
   border-top: 1px solid var(--jm-rule);
   padding-top: 14px;
 }
 
-:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFoot {
+:is(body,#wikibody,#menu) .jmMenu .jmFoot {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -2114,12 +2107,12 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    ============================================================ */
 
 @media (max-width:760px) {
-  :is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) {
+  :is(body,#wikibody,#menu) .jmMenu {
     --jm-row: 42px;
     padding-inline: 14px;
   }
 
-  :is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmFold li,:is(body,#wikibody,#menu) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) .jmPeople li {
+  :is(body,#wikibody,#menu) .jmMenu .jmFold li,:is(body,#wikibody,#menu) .jmMenu .jmPeople li {
     min-height: 42px;
   }
 }
@@ -2128,7 +2121,7 @@ html:has(.kx5page,.jmRenewed) .jmModernMenu { display: block !important; }
    22  閲覧中のページに対応するリンクの強調
    ============================================================ */
 
-html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="/1.html"],link[rel=canonical][href$="/jdkmaniacs/"],meta[property="og:url"][content$="/jdkmaniacs/"]) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href$="/1.html"]),html:has(link[rel=canonical][href$="/10.html"],meta[property="og:url"][content$="/10.html"]) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href$="/10.html"]),html:has(link[rel=canonical][href$="/13.html"],meta[property="og:url"][content$="/13.html"]) .jmMenu:where(html:has(.kx5page,.jmRenewed) *) li:has(a[href$="/13.html"]) {
+html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="/1.html"],link[rel=canonical][href$="/jdkmaniacs/"],meta[property="og:url"][content$="/jdkmaniacs/"]) .jmMenu li:has(a[href$="/1.html"]),html:has(link[rel=canonical][href$="/10.html"],meta[property="og:url"][content$="/10.html"]) .jmMenu li:has(a[href$="/10.html"]),html:has(link[rel=canonical][href$="/13.html"],meta[property="og:url"][content$="/13.html"]) .jmMenu li:has(a[href$="/13.html"]) {
   --jm-here: 1;
 }
 
@@ -2151,3 +2144,409 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 @container (max-width:855px){
   :is(body,#wikibody) .kx5page .kx5hero:has(.kx5wave img[src*="Kyoto-Xanadu-OST-01"]) .kx5wave{display:none}
 }
+
+/* このWikiについて ｜ 専用スタイル・ここから */
+:is(body,#wikibody) .jmabout {
+  --ink: #15191c;
+  --line: #dee4e7;
+  --teal: #008487;
+  --orange: #f59a1b;
+  --copper: #aa5500;
+  --pale: #f3f8f8;
+  --paper: #fff;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.7 Inter,Arial,"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  letter-spacing: normal;
+  text-align: left;
+}
+:is(body,#wikibody) .jmabout * {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+:is(body,#wikibody) .jmabout :is(p,h2,h3,ul,li,table,th,td,img) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: 0 0;
+  box-shadow: none;
+  text-indent: 0;
+  min-width: 0;
+}
+:is(body,#wikibody) .jmabout :is(h2,h3,ul,li,p) {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  list-style: none;
+}
+:is(body,#wikibody) .jmabout :is(h2,h3)::after,:is(body,#wikibody) .jmabout :is(h2,h3,li)::before {
+  content: none;
+}
+:is(body,#wikibody) .jmabout :is(a,a:visited) {
+  color: inherit;
+  text-decoration: none;
+}
+:is(body,#wikibody) .jmabout a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+:is(body,#wikibody) .jmabout :is([id],[name]) {
+  scroll-margin-top: 90px;
+}
+:is(body,#wikibody) .jmabout :is(.kx5hero,.kx5intro,.kx5note,.kx5nav)>br,:is(body,#wikibody) .jmabout .stack br,:is(body,#wikibody) .jmabout>br {
+  display: none;
+}
+:is(body,#wikibody) .jmabout p:empty {
+  display: none;
+}
+:is(body,#wikibody) .jmabout :is(.kx5hero,.kx5intro,.kx5note,.kx5nav)>p:has(>br:only-child):not(:has(span,a,img)) {
+  display: none;
+}
+:is(body,#wikibody) .jmabout .kx5hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(32px,3.15cqw,50px) 8.2% clamp(32px,3.15cqw,50px) 1.7%;
+  overflow: hidden;
+  background: linear-gradient(102deg,#fff 38%,#f7fbfb 83%,#fff 100%);
+}
+:is(body,#wikibody) .jmabout .kx5intro {
+  min-width: 0;
+}
+:is(body,#wikibody) .jmabout .kx5kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: .135em;
+  color: #08797c;
+  font-size: clamp(12px,1.06cqw,15px);
+  font-weight: 700;
+}
+:is(body,#wikibody) .jmabout .kx5kicker:before {
+  content: "";
+  width: 30px;
+  height: 20px;
+  display: inline-block;
+  background: repeating-linear-gradient(to right,#009a9a 0 2.5px,transparent 2.5px 5.5px);
+  clip-path: polygon(0 38%,14% 38%,14% 16%,32% 16%,32% 28%,50% 28%,50%0,69%0,69% 22%,87% 22%,87% 37%,100% 37%,100% 63%,87% 63%,87% 78%,69% 78%,69% 100%,50% 100%,50% 72%,32% 72%,32% 84%,14% 84%,14% 62%,0 62%);
+}
+:is(body,#wikibody) .jmabout .kx5intro h2 {
+  font-size: clamp(25px,3.77cqw,53px);
+  line-height: 1.28;
+  letter-spacing: -.035em;
+  margin: .27em 0 .43em;
+  font-weight: 700;
+  color: #101416;
+  -webkit-text-stroke: .018em;
+  overflow-wrap: anywhere;
+  text-align: inherit;
+}
+:is(body,#wikibody) .jmabout .stack .sen:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3% -48% 3% 54%;
+  clip-path: circle(50%);
+  background: radial-gradient(circle closest-side,#f7fafb 0 12%,#b5c1c7 12.6%,#fbfafa 13.4%,#d6dce1 15%,#f5f6f5 27%,#aab7be 27.8%,#f5f7f8 29%,#c2cacf 30%,transparent 31% 93%,#ffffff80 94%,#acb7ba 95%,#f3f6f6 96%,#dae0e0 98%,#9daaae 99%,#e3e8eb),repeating-radial-gradient(circle closest-side,#fff2 0 .5px,#73889912 .7px 1.15px,transparent 1.5px 2px),conic-gradient(from -20deg,#b6c1c5,#edf5f9 5%,#b4bdc3 11%,#d4dbdd 14%,#d4f1f1 18%,#e7ebfe 19%,#fff4fa 22%,#fffde7 23%,#f2f7f5 25%,#c5ccd1 30%,#a7b2bb 36%,#dde5e8 42%,#fbfdfd 47%,#b5bdbf 53%,#e7f0fc 58%,#d1f7fc 65%,#fff,#b6c1c5);
+}
+:is(body,#wikibody) .jmabout .stack .sen:before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 6% -47%0 54%;
+  clip-path: circle(50%);
+  background: radial-gradient(closest-side,#424e5750 88%,transparent);
+}
+:is(body,#wikibody) .jmabout .kx5nav ul {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  background: #2b3033;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+:is(body,#wikibody) .jmabout .kx5nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.4;
+  min-width: 0;
+  color: #fff;
+}
+:is(body,#wikibody) .jmabout .kx5nav li+li:before {
+  content: "";
+  position: absolute;
+  inset: 31%auto 31%0;
+  width: 1px;
+  background: #ffffff35;
+}
+:is(body,#wikibody) .jmabout .kx5nav :is(.fa-solid,.fa-regular) {
+  font-size: 1em;
+  color: #9edbd6;
+}
+:is(body,#wikibody) .jmabout .kx5nav .fa-headphones {
+  color: #ffb150;
+}
+:is(body,#wikibody) .jmabout .kx5nav li a {
+  position: static;
+  background: 0 0;
+  color: #fff;
+  display: block;
+  font-weight: 600;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  margin: 0;
+}
+:is(body,#wikibody) .jmabout .kx5nav a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+:is(body,#wikibody) .jmabout .kx5nav li:is(:hover,:focus-within) {
+  background: #373e42;
+  box-shadow: inset 0-2px var(--orange);
+}
+:is(body,#wikibody) .jmabout .kx5nav a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+:is(body,#wikibody) .jmabout .kx5detail li {
+  position: relative;
+  padding-left: 1.15em;
+  text-wrap: pretty;
+}
+:is(body,#wikibody) .jmabout .kx5detail li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .83em;
+  width: 4px;
+  height: 4px;
+  background: #72a5a6;
+}
+:is(body,#wikibody) .jmabout h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(20px,1.8cqw,24px);
+  letter-spacing: .015em;
+  line-height: 1.35;
+  border-bottom: 2px solid var(--ink);
+  padding: 0 0 14px;
+  font-weight: 700;
+  text-align: left;
+}
+:is(body,#wikibody) .jmabout h3 :is(.fa-solid,.fa-regular) {
+  color: var(--teal);
+  font-size: .85em !important;
+}
+:is(body,#wikibody) .jmabout .kx5note {
+  display: grid;
+  column-gap: 3%;
+  row-gap: 0;
+  border-top: 1px solid #ced6da;
+  padding: 28px 0;
+  line-height: 1.9;
+  grid-template-columns: 24% minmax(0,1fr);
+}
+:is(body,#wikibody) .jmabout .kx5title {
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmabout .kx5detail {
+  font-size: 15px;
+  color: #384249;
+  border-left: 1px solid var(--line);
+  padding-left: 2.5cqw;
+  min-width: 0;
+}
+@container(max-width:760px){
+:is(body,#wikibody) .jmabout .kx5note {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+:is(body,#wikibody) .jmabout .kx5detail {
+    border: 0;
+    padding: 0;
+  }
+:is(body,#wikibody) .jmabout h3 {
+    padding-bottom: 10px;
+  }
+:is(body,#wikibody) .jmabout .kx5note {
+    padding: 20px 0;
+    gap: 10px;
+  }
+}
+
+/* ヘッダーと本文 */
+:is(body,#wikibody) .jmabout .kx5hero::before{content:"";background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgMjQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggc3Ryb2tlPSIjMTA5NTk2IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0wIDExOHY0TTQgMTE3djZNOCAxMTl2Mk0xMiAxMTd2Nk0xNiAxMTl2Mk0yMCAxMTh2NE0yNCAxMTZ2OE0yOCAxMTh2NE0zMiAxMTh2NE0zNiAxMTZ2OE00MCAxMTl2Mk00NCAxMTh2NE00OCAxMTV2MTBNNTIgMTE5djJNNTYgMTE1djEwTTYwIDExOHY0TTY0IDExN3Y2TTY4IDExNnY4TTcyIDExOHY0TTc2IDExOXYyTTgwIDExOHY0TTg0IDExNnY4TTg4IDEwOHYyNE05MiAxMTV2MTBNOTYgMTAwdjQwTTEwMCAxMTR2MTJNMTA0IDEwOHYyNE0xMDggODR2NzJNMTEyIDEwMXYzOE0xMTYgODd2NjZNMTIwIDg5djYyTTEyNCAxMTR2MTJNMTI4IDg5djYyTTEzMiAxMDN2MzRNMTM2IDg4djY0TTE0MCA4NXY3ME0xNDQgODN2NzRNMTQ4IDkzdjU0TTE1MiA5NnY0OE0xNTYgOTB2NjBNMTYwIDcxdjk4TTE2NCAzOXYxNjJNMTY4IDQ2djE0OE0xNzIgODF2NzhNMTc2IDM4djE2NE0xODAgOTF2NThNMTg0IDEwNXYzME0xODggOTR2NTJNMTkyIDEwMnYzNk0xOTYgOTl2NDJNMjAwIDgzdjc0TTIwNCA4MnY3Nk0yMDggMTA3djI2TTIxMiA5OXY0Mk0yMTYgMTEwdjIwTTIyMCAxMTF2MThNMjI0IDg2djY4TTIyOCAxMTJ2MTZNMjMyIDgzdjc0TTIzNiAxMDB2NDBNMjQwIDEwMHY0ME0yNDQgOTF2NThNMjQ4IDEwOHYyNE0yNTIgMTA3djI2TTI1NiAxMTZ2OE0yNjAgMTA3djI2TTI2NCAxMTF2MThNMjY4IDExMnYxNk0yNzIgMTAydjM2TTI3NiA5NHY1Mk0yODAgNzN2OTRNMjg0IDc4djg0TTI4OCA2NnYxMDhNMjkyIDc4djg0TTI5NiA0OXYxNDJNMzAwIDQ3djE0Nk0zMDQgOTB2NjBNMzA4IDczdjk0TTMxMiA1OHYxMjRNMzE2IDkwdjYwTTMyMCA5MXY1OE0zMjQgOTJ2NTZNMzI4IDExNHYxMk0zMzIgMTEzdjE0TTMzNiAxMDZ2MjhNMzQwIDEwOXYyMk0zNDQgMTA2djI4TTM0OCAxMDV2MzBNMzUyIDk3djQ2TTM1NiA4MnY3Nk0zNjAgOTl2NDJNMzY0IDEwMHY0ME0zNjggODV2NzBNMzcyIDc5djgyTTM3NiA3OHY4NE0zODAgMTAzdjM0TTM4NCA1NHYxMzJNMzg4IDIydjE5Nk0zOTIgNjB2MTIwTTM5NiA2NnYxMDhNNDAwIDUydjEzNk00MDQgODF2NzhNNDA4IDk2djQ4TTQxMiA0OXYxNDJNNDE2IDY4djEwNE00MjAgMzN2MTc0TTQyNCA2MXYxMThNNDI4IDY4djEwNE00MzIgNzR2OTJNNDM2IDYydjExNk00NDAgNDl2MTQyTTQ0NCA4M3Y3NE00NDggODF2NzhNNDUyIDY4djEwNE00NTYgOTB2NjBNNDYwIDEwM3YzNE00NjQgMTA5djIyTTQ2OCAxMDZ2MjhNNDcyIDExNXYxME00NzYgMTA2djI4TTQ4MCAxMDl2MjJNNDg0IDExNHYxMk00ODggMTA1djMwTTQ5MiAxMDV2MzBNNDk2IDEwN3YyNk01MDAgMTExdjE4TTUwNCAxMDV2MzBNNTA4IDEwMnYzNk01MTIgOTB2NjBNNTE2IDg3djY2TTUyMCAxMDB2NDBNNTI0IDEwMXYzOE01MjggODZ2NjhNNTMyIDgydjc2TTUzNiA3NXY5ME01NDAgNzN2OTRNNTQ0IDgxdjc4TTU0OCA4MHY4ME01NTIgNjZ2MTA4TTU1NiA1NXYxMzBNNTYwIDQwdjE2ME01NjQgMzd2MTY2TTU2OCA5OXY0Mk01NzIgMjF2MTk4TTU3NiA0djIzMk01ODAgNDd2MTQ2TTU4NCA3MXY5OE01ODggMjJ2MTk2TTU5MiA0MXYxNThNNTk2IDQ4djE0NE02MDAgMjh2MTg0TTYwNCA3djIyNk02MDggNzR2OTJNNjEyIC0xMnYyNjRNNjE2IDE0djIxMk02MjAgNzF2OThNNjI0IDE1djIxME02MjggNTN2MTM0TTYzMiAtN3YyNTRNNjM2IDYydjExNk02NDAgNTN2MTM0TTY0NCA4N3Y2Nk02NDggOTR2NTJNNjUyIDM4djE2NE02NTYgMzJ2MTc2TTY2MCA1NHYxMzJNNjY0IDkxdjU4TTY2OCA1OHYxMjRNNjcyIDg1djcwTTY3NiA3OHY4NE02ODAgNzV2OTBNNjg0IDkydjU2TTY4OCA3NHY5Mk02OTIgMTAxdjM4TTY5NiA4NHY3Mk03MDAgOTh2NDRNNzA0IDk4djQ0TTcwOCAxMTJ2MTZNNzEyIDEwMXYzOE03MTYgMTA0djMyTTcyMCAxMDZ2MjhNNzI0IDEwMXYzOE03MjggMTA4djI0TTczMiAxMTN2MTRNNzM2IDEwNnYyOE03NDAgMTE2djhNNzQ0IDExNnY4TTc0OCAxMTV2MTBNNzUyIDExMnYxNk03NTYgMTE4djRNNzYwIDExN3Y2TTc2NCAxMTV2MTBNNzY4IDExNnY4TTc3MiAxMTh2NE03NzYgMTE5djJNNzgwIDExN3Y2TTc4NCAxMTJ2MTZNNzg4IDExNXYxME03OTIgMTE0djEyTTc5NiAxMDN2MzRNODAwIDg0djcyTTgwNCAxMDN2MzRNODA4IDk0djUyTTgxMiA3OHY4NE04MTYgNzl2ODJNODIwIDcydjk2TTgyNCA3OXY4Mk04MjggMTA1djMwTTgzMiAxMDZ2MjhNODM2IDk3djQ2TTg0MCAxMDl2MjJNODQ0IDEwNnYyOE04NDggMTE0djEyTTg1MiAxMDl2MjJNODU2IDExMXYxOE04NjAgMTA1djMwTTg2NCA5N3Y0Nk04NjggMTEzdjE0TTg3MiAxMTF2MThNODc2IDExNHYxMk04ODAgMTEzdjE0TTg4NCAxMTl2Mk04ODggMTE5djJNODkyIDExNXYxME04OTYgMTE5djIiLz48L3N2Zz4=") center/100% 100% no-repeat}
+:is(body,#wikibody) .jmabout .kx5hero{background:white;padding:0 0 0 1.7%;min-height:25cqw}
+:is(body,#wikibody) .jmabout .kx5intro{width:55%;padding:2.8cqw 0}
+:is(body,#wikibody) .jmabout .kx5intro h2{font-size:clamp(28px,4.1cqw,57px);margin:.23em 0 .32em}
+:is(body,#wikibody) .jmabout .kx5kicker{letter-spacing:.075em}
+:is(body,#wikibody) .jmabout .tagline{font-size:clamp(14px,1.6cqw,22px);font-weight:700;letter-spacing:.015em;line-height:1.55}
+:is(body,#wikibody) .jmabout .introtext{font-size:clamp(13px,1.18cqw,16px);line-height:1.85;color:#414d54;margin-top:1.22cqw}
+:is(body,#wikibody) .jmabout .kx5hero::before{position:absolute;pointer-events:none;inset:17% 0 18% 34%;z-index:-1;opacity:.22;mask-image:linear-gradient(90deg,transparent 0%,#000 36%,#000 93%,transparent)}
+:is(body,#wikibody) .jmabout .stack{width:45%;position:relative;height:25cqw;isolation:isolate}
+:is(body,#wikibody) .jmabout .stack :is(.ys,.tx,.sen){position:absolute;display:block;width:15.1cqw;height:15.1cqw;line-height:0;margin:0;top:4.9cqw;transition:translate .18s}
+:is(body,#wikibody) .jmabout .stack :is(.ys,.tx,.sen) img{height:100%;width:100%;display:block;box-shadow:0 12px 18px -10px #12293e7d,0 1px 4px #162f422a}
+:is(body,#wikibody) .jmabout .stack .tx{width:17.2cqw;height:17.2cqw;top:3.85cqw;left:12.55cqw;z-index:3}
+:is(body,#wikibody) .jmabout .stack .ys{left:1.9cqw;transform:rotate(-9deg);z-index:2}
+:is(body,#wikibody) .jmabout .stack .sen{left:25.15cqw;transform:rotate(8deg)}
+:is(body,#wikibody) .jmabout .stack .sen:after, :is(body,#wikibody) .jmabout .stack .sen:before{left:27%;right:-21%}
+:is(body,#wikibody) .jmabout .stack :is(.ys,.tx,.sen):is(:hover,:focus-within){z-index:4;translate:0 -4px}
+:is(body,#wikibody) .jmabout .kx5nav li{min-height:44px;font-size:15px}
+:is(body,#wikibody) .jmabout h4{margin:0;font-size:clamp(17px,1.5cqw,21px);line-height:1.5}
+:is(body,#wikibody) .jmabout .goals{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 0 27px}
+:is(body,#wikibody) .jmabout .goals>.goal{padding-inline:2.1cqw}
+:is(body,#wikibody) .jmabout .goals>.goal:first-child{padding-left:0}
+:is(body,#wikibody) .jmabout .goals>.goal:last-child{padding-right:0}
+:is(body,#wikibody) .jmabout .goals>.goal+div{border-left:1px solid var(--line)}
+:is(body,#wikibody) .jmabout .goals .num{font:700 1.17em/1 Arial;color:var(--teal);margin-right:.55em;letter-spacing:.02em}
+:is(body,#wikibody) .jmabout :is(.goals,.bio,.contactBox) .para, :is(body,#wikibody) .jmabout .answer{font-size:15px;color:#384249;line-height:1.92}
+:is(body,#wikibody) .jmabout :is(.goals,.bio,.contactBox) .para{margin-top:.65em}
+:is(body,#wikibody) .jmabout .kx5detail .para+.para, :is(body,#wikibody) .jmabout .answer .para+.para{margin-top:.6em}
+:is(body,#wikibody) .jmabout .kx5title{font-size:clamp(18px,1.55cqw,21px)}
+:is(body,#wikibody) .jmabout .bio{padding:24px 0}
+:is(body,#wikibody) .jmabout table{border-collapse:collapse;margin-top:16px;font-size:14px;width:100%;table-layout:fixed}
+:is(body,#wikibody) .jmabout :is(th, :is(body,#wikibody) .jmabout td){text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+:is(body,#wikibody) .jmabout th{background:#f5f7f8}
+:is(body,#wikibody) .jmabout th:first-child{width:33%}
+:is(body,#wikibody) .jmabout .contactBox{display:flex;justify-content:space-between;gap:22px;background:var(--pale);align-items:center;margin:24px 0;padding:22px 2cqw}
+:is(body,#wikibody) .jmabout .contactBox a{display:block;background:#00787c;color:white;padding:12px 22px;font-size:15px;font-weight:bold;white-space:nowrap}
+:is(body,#wikibody) .jmabout .contactBox a:hover{background:#085456}
+:is(body,#wikibody) .jmabout .contactBox a i{font-size:.85em;margin-left:8px}
+:is(body,#wikibody) .jmabout .credits{border-top:1px solid var(--line);color:#53676d;display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:18px;font-size:12px}
+:is(body,#wikibody) .jmabout .credits a{font-size:14px;font-weight:bold;color:#00787c;white-space:nowrap}
+@container(max-width:1000px){
+:is(body,#wikibody) .jmabout .kx5nav li{font-size:14px;gap:6px}
+:is(body,#wikibody) .jmabout .kx5intro{padding:3cqw 0}
+:is(body,#wikibody) .jmabout .goals h4{font-size:1.95cqw}
+:is(body,#wikibody) .jmabout .goals .para{font-size:14px}
+:is(body,#wikibody) .jmabout .contactBox{flex-direction:column;align-items:flex-start}
+}
+@container(max-width:760px){
+:is(body,#wikibody) .jmabout .kx5hero{flex-direction:column-reverse;gap:0;padding:0}
+:is(body,#wikibody) .jmabout .stack{width:100%;height:clamp(142px,40cqw,220px);font-size:min(1.63cqw,9px);margin-top:10px}
+:is(body,#wikibody) .jmabout .stack :is(.ys,.tx,.sen){width:15.1em;height:15.1em;top:calc(50% - 7.55em)}
+:is(body,#wikibody) .jmabout .stack .tx{width:17.2em;height:17.2em;left:calc(50% - 9em);top:calc(50% - 8.6em)}
+:is(body,#wikibody) .jmabout .stack .ys{left:calc(50% - 19.6em)}
+:is(body,#wikibody) .jmabout .stack .sen{left:calc(50% + 3.7em)}
+:is(body,#wikibody) .jmabout .kx5hero::before{inset:16px 0 auto;height:min(38cqw,210px);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 90%,transparent)}
+:is(body,#wikibody) .jmabout .kx5intro{text-align:center;width:100%;padding:4px 0 20px}
+:is(body,#wikibody) .jmabout .kx5kicker{justify-content:center;font-size:clamp(10px,3.06cqw,13px);gap:7px;letter-spacing:.025em}
+:is(body,#wikibody) .jmabout .kx5intro h2{font-size:min(8.8cqw,39px);margin:8px 0 10px}
+:is(body,#wikibody) .jmabout .tagline{font-size:clamp(15px,4.55cqw,19px);text-wrap:balance}
+:is(body,#wikibody) .jmabout .introtext{font-size:14px;text-align:left;margin:12px auto 0;max-width:36em}
+:is(body,#wikibody) .jmabout .kx5nav ul{grid-template-columns:1fr 1fr;row-gap:1px;background:#485155}
+:is(body,#wikibody) .jmabout .kx5nav li{background:#2b3033;font-size:clamp(12px,3.55cqw,14px)}
+:is(body,#wikibody) .jmabout .kx5nav li:nth-child(3):before{display:none}
+:is(body,#wikibody) .jmabout .goals, :is(body,#wikibody) .jmabout .bio{display:block;padding:0}
+:is(body,#wikibody) .jmabout .goals>.goal{padding:17px 0 17px 34px;position:relative}
+:is(body,#wikibody) .jmabout .goals>.goal:first-child{padding-left:34px}
+:is(body,#wikibody) .jmabout .goals>.goal+div{border-top:1px solid var(--line);border-left:none}
+:is(body,#wikibody) .jmabout .goals h4{font-size:17px}
+:is(body,#wikibody) .jmabout .goals .num{position:absolute;left:0;top:20px;font-size:18px}
+:is(body,#wikibody) .jmabout .goals .para{margin-top:6px}
+:is(body,#wikibody) .jmabout .bio{padding:20px 0}
+:is(body,#wikibody) .jmabout :is(td, :is(body,#wikibody) .jmabout th){padding:7px;font-size:13px}
+:is(body,#wikibody) .jmabout th:first-child{width:39%}
+:is(body,#wikibody) .jmabout .contactBox{padding:16px}
+:is(body,#wikibody) .jmabout .contactBox a{width:100%;text-align:center}
+}
+:is(body,#wikibody) .jmabout .contactBox .mailAlt a{display:block;text-align:center;padding:0;background:transparent;color:#006e73;font-size:13px;margin-top:11px}
+:is(body,#wikibody) .jmabout .contactBox .mailAlt a:hover{text-decoration:underline}
+:is(body,#wikibody) .jmabout .kx5intro h2{letter-spacing:-.023em}
+@container(max-width:760px){
+:is(body,#wikibody) .jmabout .tagline .second{display:block}
+:is(body,#wikibody) .jmabout .kx5nav li{flex-direction:row;gap:7px;min-height:44px}
+:is(body,#wikibody) .jmabout .contactBox>div:last-child{width:100%}
+}
+@container(min-width:761px) and (max-width:875px){
+:is(body,#wikibody) .jmabout .kx5intro{width:56%}
+:is(body,#wikibody) .jmabout .tagline{font-size:1.74cqw}
+}
+@container(max-width:760px){
+:is(body,#wikibody) .jmabout .introtext{text-wrap:balance}
+}
+
+/* atwiki の自動段落・見出し・画像ラッパー */
+:is(body,#wikibody) .jmabout div:not(.para)>br{display:none}
+:is(body,#wikibody) .jmabout .stack :is(a,p,span,div){line-height:0;padding:0;border:0}
+:is(body,#wikibody) .jmabout .stack :is(a,p,span,div:not(.tx,.ys,.sen)){display:block;width:100%;height:100%}
+:is(body,#wikibody) .jmabout .stack img{aspect-ratio:1;max-width:100%;object-fit:contain}
+:is(body,#wikibody) .jmabout .introtext .second{display:block}
+:is(body,#wikibody) .jmabout h4{border:0;padding:0;background:none;font-weight:700;color:var(--ink);box-shadow:none}
+:is(body,#wikibody) .jmabout h4::before,:is(body,#wikibody) .jmabout h4::after{display:none}
+:is(body,#wikibody) .jmabout h3{margin-top:16px}
+:is(body,#wikibody) .jmabout .kx5nav+h3,:is(body,#wikibody) .jmabout h3:has([name=jmapurpose],[id=jmapurpose]){margin-top:clamp(24px,4cqw,36px)}
+:is(body,#wikibody) .jmabout h3:has(.fa-headphones){margin-top:clamp(30px,4cqw,42px)}
+:is(body,#wikibody) .jmabout h3 .fa-headphones{color:#dd7b04}
+:is(body,#wikibody) .jmabout .kx5nav li::marker{content:""}
+:is(body,#wikibody) .jmabout .kx5nav li a:visited{color:white}
+:is(body,#wikibody) .jmabout .kx5nav li a{white-space:nowrap}
+:is(body,#wikibody) .jmabout .credits p{display:contents}
+:is(body,#wikibody) .jmabout .links a:after{content:"↗";margin-left:.65em}
+:is(body,#wikibody) .jmabout .links a{background-image:none}
+:is(body,#wikibody) .jmabout .kx5detail table{display:table;border:0;line-height:1.9}
+:is(body,#wikibody) .jmabout .kx5detail tr{background:white}
+:is(body,#wikibody) .jmabout .kx5detail td{background:white}
+
+/* Q&A ｜ openclose の開閉操作は標準機能に任せる */
+:is(body,#wikibody) .jmabout .qa{border-bottom:1px solid var(--line)}
+:is(body,#wikibody) .jmabout .qa .plugin_openclose{border:0;margin:0;padding:0;background:none}
+:is(body,#wikibody) .jmabout .qa :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *) {
+  display:block;position:relative;box-sizing:border-box;width:100%;margin:0;
+  border:0;background:none;color:var(--ink);text-align:left;text-decoration:none;
+  cursor:pointer;
+  font-family:inherit;font-size:clamp(16px,1.32cqw,18px);line-height:1.6;font-weight:700;
+  padding:18px 44px 18px 45px;white-space:normal;
+}
+:is(body,#wikibody) .jmabout .qa .plugin_openclose_b :is(a,button,span){display:block;font:inherit;color:inherit;background:none;text-decoration:none;border:0;padding:0;width:100%;text-align:left}
+:is(body,#wikibody) .jmabout .qa :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *):hover{background:#f5fafa}
+:is(body,#wikibody) .jmabout .qa :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *)::before,
+:is(body,#wikibody) .jmabout .answer::before{content:"Q";position:absolute;left:4px;top:18px;width:30px;text-align:center;color:var(--teal);font:bold 22px/1.25 Arial}
+:is(body,#wikibody) .jmabout .qa :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *)::after{
+  content:"−";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#087b7e;font:26px/1 Arial
+}
+:is(body,#wikibody) .jmabout .qa:has([aria-expanded=false],[hidden],[style*="display: none" i],[style*="display:none" i]) :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *)::after{content:"+"}
+:is(body,#wikibody) .jmabout .answer{position:relative;padding:0 5% 22px 45px}
+:is(body,#wikibody) .jmabout .answer::before{content:"A";color:#d47a09;top:0}
+@container(max-width:1000px){
+  :is(body,#wikibody) .jmabout .introtext .second{display:inline}
+}
+@container(max-width:760px){
+  :is(body,#wikibody) .jmabout .qa :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *){padding-inline:30px}
+  :is(body,#wikibody) .jmabout .answer{padding-inline:30px 0}
+  :is(body,#wikibody) .jmabout .qa :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *)::before,
+  :is(body,#wikibody) .jmabout .answer::before{left:0;width:20px;font-size:19px}
+  :is(body,#wikibody) .jmabout .qa :is(.plugin_openclose_b,button,[role=button],a[onclick],.plugin_openclose>a):not(.plugin_openclose_b *)::after{right:5px}
+  :is(body,#wikibody) .jmabout .kx5nav li{gap:5px;letter-spacing:0}
+}
+@container(max-width:340px){
+  :is(body,#wikibody) .jmabout .kx5nav li .fa-solid{display:none}
+  :is(body,#wikibody) .jmabout .credits{flex-wrap:wrap}
+}
+/* このWikiについて ｜ 専用スタイル・ここまで */
