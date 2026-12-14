@@ -3027,5 +3027,11 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   }
 }
 
+:is(body,#wikibody) .sc2 .kx5hero .kx5wave img {
+  left: -9%;
+  top: -22cqw;
+  mask-image: linear-gradient(180deg, transparent 21%, black 29%, black 38%, transparent 45%);
+}
+
 /* ===== 空の軌跡 the 2nd 専用 CSS 終了 ===== */
 
