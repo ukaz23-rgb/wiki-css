@@ -3035,3 +3035,42 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 
 /* ===== 空の軌跡 the 2nd 専用 CSS 終了 ===== */
 
+
+
+
+
+/* サイドメニュー ロゴの左右ズレ対策CSS メニューのあるページでスクロールバー幅を確保 */
+html:has(.jmMenu.jmRenewed) { scrollbar-gutter: stable; }
+
+/* 本文や画像の読み込みを待たず中央に配置 */
+:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  height: 104px !important;
+  margin: 0 !important;
+  padding: 30px 0 26px !important;
+  text-align: center !important;
+  line-height: 0 !important;
+  transition: none !important;
+}
+:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo :is(a,p,span,div,center,figure,picture,img) {
+  display: block !important;
+  box-sizing: border-box !important;
+  position: static !important;
+  float: none !important;
+  width: 217px !important;
+  max-width: 100% !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo br { display: none !important; }
+
+
