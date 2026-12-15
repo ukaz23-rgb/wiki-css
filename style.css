@@ -3164,6 +3164,14 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
     grid-area: 3 / 2;
   }
 }
+/* 空の軌跡 the 1st｜ポイント冒頭の余白と区切り線 */
+:is(body,#wikibody) .kx5page.fc1 .kx5notes .kx5pointlead {
+  padding: 20px 0 24px;
+}
+
+:is(body,#wikibody) .kx5page.fc1 .kx5notes + .kx5note {
+  border-top: 1px solid #ced6da !important;
+}
 /* ===== 空の軌跡 the 1st 専用 CSS 終了 ===== */
 
 
