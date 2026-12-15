@@ -2117,6 +2117,43 @@
   }
 }
 
+/* サイドメニュー ロゴの左右ズレ対策CSS メニューのあるページでスクロールバー幅を確保 */
+html:has(.jmMenu.jmRenewed) { scrollbar-gutter: stable; }
+
+/* 本文や画像の読み込みを待たず中央に配置 */
+:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  height: 104px !important;
+  margin: 0 !important;
+  padding: 30px 0 26px !important;
+  text-align: center !important;
+  line-height: 0 !important;
+  transition: none !important;
+}
+:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo :is(a,p,span,div,center,figure,picture,img) {
+  display: block !important;
+  box-sizing: border-box !important;
+  position: static !important;
+  float: none !important;
+  width: 217px !important;
+  max-width: 100% !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo br { display: none !important; }
+
+
+
+
 /* ============================================================
    22  閲覧中のページに対応するリンクの強調
    ============================================================ */
@@ -3036,41 +3073,98 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 /* ===== 空の軌跡 the 2nd 専用 CSS 終了 ===== */
 
 
+/* ===== 空の軌跡 the 1st 専用 CSS 開始｜.fc1 =====
+   the 2nd の .sc2 と組み合わせて使用します。 */
 
-
-
-/* サイドメニュー ロゴの左右ズレ対策CSS メニューのあるページでスクロールバー幅を確保 */
-html:has(.jmMenu.jmRenewed) { scrollbar-gutter: stable; }
-
-/* 本文や画像の読み込みを待たず中央に配置 */
-:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo {
-  box-sizing: border-box !important;
-  display: block !important;
-  width: 100% !important;
-  height: 104px !important;
-  margin: 0 !important;
-  padding: 30px 0 26px !important;
-  text-align: center !important;
-  line-height: 0 !important;
-  transition: none !important;
+/* ジャケットのエステルをタイトルとCDの間に表示 */
+:is(body,#wikibody) .fc1.sc2 .kx5hero .kx5wave img {
+  left: -5.1%;
+  top: -9.6cqw;
+  width: 110cqw !important;
+  height: 110cqw !important;
+  mask-image: linear-gradient(180deg,transparent 8.8%,black 16%,black 24%,transparent 32%);
 }
-:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo :is(a,p,span,div,center,figure,picture,img) {
-  display: block !important;
-  box-sizing: border-box !important;
-  position: static !important;
-  float: none !important;
-  width: 217px !important;
-  max-width: 100% !important;
-  height: 48px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  margin: 0 auto !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  transform: none !important;
-  transition: none !important;
-  animation: none !important;
+
+:is(body,#wikibody) .fc1.sc2 .kx5hero .kx5wave {
+  mask-image: linear-gradient(90deg,transparent 35%,black 50%,black 61%,transparent 68%);
 }
-:is(body,#wikibody,#menu) .jmMenu.jmRenewed .jmLogo br { display: none !important; }
+
+/* No.01 の原曲作曲者は2名。並べ替え後も名前の幅を確保 */
+:is(body,#wikibody) .fc1 .fcpair {
+  font-size: 12px;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+
+:is(body,#wikibody) .fc1 .kx5disc td:nth-child(3):has(.fcpair) {
+  padding-inline: 0;
+}
+
+/* 曲別解説の下にまとめを置き、投票欄と区別 */
+:is(body,#wikibody) .fc1 .kx5notes + .kx5note {
+  border-top: 0;
+}
+
+:is(body,#wikibody) .fc1 .fcsummary {
+  display: grid;
+  grid-template-columns: 24% minmax(0,1fr);
+  column-gap: 3%;
+  align-items: baseline;
+  border-block: 1px solid #ced6da;
+  padding: 21px 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #20282c;
+}
+
+:is(body,#wikibody) .fc1 .fcsummary .fclabel {
+  color: #00767b;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+:is(body,#wikibody) .fc1 .fcsummary > br,
+:is(body,#wikibody) .fc1 .fcsummary > p:has(>br:only-child) {
+  display: none;
+}
+
+:is(body,#wikibody) .fc1 .fcsummary .fcbody {
+  border-left: 1px solid #d6dfe1;
+  padding-left: 2.5cqw;
+}
+
+@container (max-width:855px) {
+  :is(body,#wikibody) .fc1 .fcsummary {
+    grid-template-columns: minmax(0,1fr);
+    gap: 5px;
+    padding: 16px 0;
+    font-size: 15px;
+  }
+
+  :is(body,#wikibody) .fc1 .fcsummary .fcbody {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@container (max-width:615px) {
+  :is(body,#wikibody) .fc1 .kx5disc tr:has(.fcpair) td:nth-child(4) {
+    padding-left: 128px;
+  }
+
+  :is(body,#wikibody) .fc1 .kx5disc tr:has(.fcpair) td:nth-child(4)::before {
+    content: "編曲 ";
+  }
+}
+
+@container (max-width:304px) {
+  :is(body,#wikibody) .fc1 .kx5disc tr:has(.fcpair) td:nth-child(4) {
+    padding-left: 0;
+    grid-area: 3 / 2;
+  }
+}
+/* ===== 空の軌跡 the 1st 専用 CSS 終了 ===== */
+
 
 
