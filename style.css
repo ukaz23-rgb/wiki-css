@@ -3174,5 +3174,37 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 }
 /* ===== 空の軌跡 the 1st 専用 CSS 終了 ===== */
 
+/* ジャケット画像の著作権表記。CDと影の疑似要素はそのまま使用 */
+:is(body,#wikibody) .kx5page .kx5hero:has(.kx5cover img)::after {
+  content: "© Nihon Falcom Corporation";
+  position: absolute;
+  top: calc(50% + 9.5cqw + 10px);
+  right: 25.9%;
+  transform: translateX(50%);
+  width: max-content;
+  white-space: nowrap;
+  font: 400 11px/1.4 Arial, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  letter-spacing: 0;
+  color: #626d73;
+  pointer-events: none;
+}
+
+/* 狭い画面ではジャケットとCDを合わせた中央に配置 */
+@container (max-width: 855px) {
+  :is(body,#wikibody) .kx5page .kx5hero:has(.kx5cover img)::after {
+    top: calc(50% + 11cqw + 10px);
+    right: 20%;
+  }
+}
+
+@container (max-width: 620px) {
+  :is(body,#wikibody) .kx5page .kx5hero:has(.kx5cover img)::after {
+    top: calc(34px + clamp(128px, 37cqw, 172px));
+    right: 50%;
+  }
+  :is(body,#wikibody) .kx5page .kx5hero:has(.kx5cover img) {
+    gap: 44px;
+  }
+}
 
 
