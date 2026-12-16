@@ -3207,4 +3207,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   }
 }
 
-
+/* 推測ページ｜曲番号・ポイント・コメントの見出しの間隔 */
+:is(body, #wikibody) .kx5page :is(.kx5disc, .kx5notes, .kx5comments) h3 {
+  column-gap: 7px;
+}
