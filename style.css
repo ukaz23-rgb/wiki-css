@@ -3213,7 +3213,8 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 }
 
 
-/* ===== 推測のススメ ｜ 専用CSS 開始（v2・d522eb5 用） ===== */
+
+/* ===== 推測のススメ ｜ 専用CSS 開始（v3・d522eb5 用） ===== */
 
 /* 01　共通設定。投票・コメントは既存の kx5page を利用 */
 :is(body,#wikibody) .jmSuisoku {
@@ -3236,7 +3237,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 :is(body,#wikibody) .jmSuisoku * {
   box-sizing:border-box;
 }
-:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgSide,.sgSection,.sgBack) :is(p,ul,li,h2,h3,h4,img) {
+:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgTop,.sgSection,.sgBack) :is(p,ul,li,h2,h3,h4,img) {
   margin:0;
   padding:0;
   border:0;
@@ -3249,10 +3250,10 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   text-align:inherit;
   min-width:0;
 }
-:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgSection,.sgSide) :is(h2,h3,h4,li)::before,:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgSection,.sgSide) :is(h2,h3,h4,li)::after {
+:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgSection,.sgTop) :is(h2,h3,h4,li)::before,:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgSection,.sgTop) :is(h2,h3,h4,li)::after {
   content:none;
 }
-:is(body,#wikibody) .jmSuisoku :is(.sgSide,.sgBack) a:any-link {
+:is(body,#wikibody) .jmSuisoku :is(.sgTop,.sgBack) a:any-link {
   color:inherit;
   text-decoration:none;
   background-image:none;
@@ -3264,7 +3265,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   outline:2px solid var(--sg-teal);
   outline-offset:2px;
 }
-:is(body,#wikibody) .jmSuisoku>br,:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgIntro,.sgGrid,.sgRail,.sgArticle,.sgSide,.sgSection,.sgStory,.sgMenu,.sgInfo,.sgCover,.sgLeft,.sgRight,.sgCenter)>br,:is(body,#wikibody) .jmSuisoku p:empty,:is(body,#wikibody) .jmSuisoku div>p:has(>br:only-child):not(:has(img,a,span,i),.sgQuote p) {
+:is(body,#wikibody) .jmSuisoku>br,:is(body,#wikibody) .jmSuisoku :is(.sgHero,.sgIntro,.sgArticle,.sgTop,.sgSection,.sgStory,.sgTopNav,.sgInfo,.sgCover,.sgLeft,.sgRight,.sgCenter)>br,:is(body,#wikibody) .jmSuisoku p:empty,:is(body,#wikibody) .jmSuisoku div>p:has(>br:only-child):not(:has(img,a,span,i),.sgQuote p) {
   display:none;
 }
 :is(body,#wikibody) .jmSuisoku :is(.sgCover,.sgLeft,.sgRight,.sgCenter) :is(p,div,span,a) {
@@ -3295,7 +3296,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   align-items:center;
   min-height:25.6cqw;
   padding:3.3cqw 1.2cqw;
-  border-bottom:3px solid var(--sg-ink);
+  border-bottom:0;
 }
 :is(body,#wikibody) .jmSuisoku .sgIntro {
   position:relative;
@@ -3358,109 +3359,164 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   object-fit:contain;
 }
 
-/* 03　本文幅と目次。スクリプトを使わない場合も全項目を表示 */
-:is(body,#wikibody) .jmSuisoku .sgGrid {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 26%;
-  gap:5%;
-  padding:36px 0 18px;
-  align-items:stretch;
-}
-:is(body,#wikibody) .jmSuisoku .sgSide {
-  grid-area:1/2;
-  min-width:0;
-  align-self:stretch;
-  position:relative;
-  overflow:visible;
-}
+/* 03　上部の章リンクと記事案内。通常のページ内リンクだけで移動 */
 :is(body,#wikibody) .jmSuisoku .sgArticle {
-  grid-area:1/1;
-  min-width:0;
-}
-:is(body,#wikibody) .jmSuisoku .sgRail {
-  position:sticky;
-  top:74px;
-  max-height:calc(100vh - 92px);
-  overflow-y:auto;
-  scrollbar-width:thin;
+  display:block;
   width:100%;
-  background:white;
+  min-width:0;
+  padding:0 0 18px;
 }
-:is(body,#wikibody) .jmSuisoku .sgSide.sgFollow .sgRail {
-  position:relative!important;
-  top:auto!important;
-  margin:0;
-  transition:none!important;
+:is(body,#wikibody) .jmSuisoku .sgTop {
+  margin:0 0 32px;
 }
-:is(body,#wikibody) .jmSuisoku .sgMenuTitle {
-  position:sticky;
-  top:0;
-  z-index:2;
-}
-:is(body,#wikibody) .jmSuisoku :is(.sgMenuTitle,.sgSwitch) {
-  font-size:15px;
-  font-weight:bold;
-  line-height:1.65;
-  background:#262c2f;
-  color:#fff;
-  padding:10px 16px;
-  text-align:left;
-}
-:is(body,#wikibody) .jmSuisoku .sgMenuTitle i {
-  color:#90d8d5;
-  margin-right:6px;
-}
-:is(body,#wikibody) .jmSuisoku .sgSwitch {
-  display:none;
-}
-:is(body,#wikibody) .jmSuisoku .sgMenu ul {
+:is(body,#wikibody) .jmSuisoku .sgTopNav ul {
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
   counter-reset:sgChapter;
+  background:#292f32;
+  color:white;
+  margin:0;
+  padding:0;
 }
-:is(body,#wikibody) .jmSuisoku .sgMenu li {
+:is(body,#wikibody) .jmSuisoku .sgTopNav ul>li {
   counter-increment:sgChapter;
+  min-width:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+  position:relative;
 }
-:is(body,#wikibody) .jmSuisoku .sgMenu li a:any-link {
+:is(body,#wikibody) .jmSuisoku .sgTopNav li+li::before {
+  content:"";
+  position:absolute;
+  top:33%;
+  bottom:33%;
+  left:0;
+  width:1px;
+  background:#ffffff38;
+  pointer-events:none;
+}
+:is(body,#wikibody) .jmSuisoku .sgTopNav li a:any-link {
   display:flex;
-  align-items:baseline;
-  gap:13px;
-  padding:11px 9px 11px 14px;
-  border-bottom:1px solid var(--sg-line);
-  font-weight:600;
-  font-size:clamp(13px,1.16cqw,14px);
-  line-height:1.55;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  min-height:46px;
+  padding:6px 1px;
+  margin:0;
+  color:#fff;
+  font-size:clamp(13px,1.22cqw,15px);
+  font-weight:700;
+  white-space:nowrap;
+  line-height:1.35;
+  text-decoration:none;
 }
-:is(body,#wikibody) .jmSuisoku .sgMenu li a::before {
+:is(body,#wikibody) .jmSuisoku .sgTopNav li a::before {
   content:counter(sgChapter,decimal-leading-zero);
-  color:#62787d;
-  font:700 13px/1 Arial;
-  min-width:18px;
+  color:#8cdbd7;
+  font:700 .87em/1 Arial,sans-serif;
 }
-:is(body,#wikibody) .jmSuisoku .sgMenu a[href*="#sgcomments"]::before {
+:is(body,#wikibody) .jmSuisoku .sgTopNav li a[href*="#sgcomments"]::before {
   content:"\f086";
-  font:900 14px/1 "Font Awesome 6 Free";
+  font:900 .93em/1 "Font Awesome 6 Free";
 }
-:is(body,#wikibody) .jmSuisoku .sgMenu li a:is(:hover,[aria-current="location"]) {
-  color:#007578;
-  background:#eff7f7;
-  box-shadow:inset 3px 0 var(--sg-teal);
+:is(body,#wikibody) .jmSuisoku .sgTopNav li a:is(:hover,:focus-visible) {
+  background:#006f72;
+  color:white;
+  outline-offset:-2px;
 }
-:is(body,#wikibody) .jmSuisoku .sgMenu a:is(:hover,[aria-current])::before {
-  color:var(--sg-teal);
+:is(body,#wikibody) .jmSuisoku .sgTopNav li a:is(:hover,:focus-visible)::before {
+  color:white;
 }
 :is(body,#wikibody) .jmSuisoku .sgInfo {
-  margin:20px 0;
-  color:#586569;
-  font-size:13px;
-  line-height:1.75;
+  position:relative;
+  padding:19px 18px 19px 190px;
+  background:#f3f8f8;
+  margin:24px 0 0;
+  color:#36464b;
+  font-size:14px;
+  line-height:1.78;
 }
 :is(body,#wikibody) .jmSuisoku .sgInfoTitle {
-  font-size:14px;
-  font-weight:bold;
+  position:absolute;
+  top:20px;
+  left:22px;
+  font-weight:700;
   color:var(--sg-ink);
-  margin-bottom:6px;
+  font-size:16px;
+}
+:is(body,#wikibody) .jmSuisoku :is(.sgInfoTitle,.sgInfoP)>p {
+  display:inline;
+}
+:is(body,#wikibody) .jmSuisoku .sgInfoTitle::before {
+  content:"\f05a";
+  font:900 .96em/1 "Font Awesome 6 Free";
+  color:#d57b0b;
+  margin-right:7px;
+}
+:is(body,#wikibody) .jmSuisoku .sgInfoP {
+  position:relative;
+  border-left:1px solid #c7dcdc;
+  padding-left:21px;
+  text-wrap:pretty;
 }
 :is(body,#wikibody) .jmSuisoku .sgInfoP+.sgInfoP {
-  margin-top:8px;
+  padding-top:4px;
+}
+@container(max-width:950px) {
+  :is(body,#wikibody) .jmSuisoku .sgTopNav li a:any-link {
+    gap:4px;
+    font-size:13px;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgInfo {
+    padding:16px 20px;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgInfoTitle {
+    position:static;
+    margin-bottom:6px;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgInfoP {
+    border:0;
+    padding-left:14px;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgInfoP::before {
+    content:"";
+    display:inline-block;
+    width:4px;
+    height:4px;
+    background:#458d8d;
+    vertical-align:middle;
+    margin:0 10px 3px -14px;
+  }
+}
+@container(max-width:805px) {
+  :is(body,#wikibody) .jmSuisoku .sgTopNav ul {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  :is(body,#wikibody) .jmSuisoku .sgTopNav li a:any-link {
+    min-height:43px;
+    font-size:clamp(12px,3.7cqw,14px);
+    gap:5px;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgTopNav ul li:nth-child(3n+1)::before {
+    display:none;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgTopNav ul li:nth-child(n+4) {
+    border-top:1px solid #ffffff26;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgTop {
+    margin-bottom:25px;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgInfo {
+    margin-top:18px;
+    padding:14px 16px;
+  }
+}
+@container(max-width:305px) {
+  :is(body,#wikibody) .jmSuisoku .sgTopNav li a:any-link {
+    font-size:11.5px;
+    gap:3px;
+  }
 }
 /* 04　章・本文・引用 */
 :is(body,#wikibody) .jmSuisoku .sgSection {
@@ -3556,12 +3612,12 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 }
 :is(body,#wikibody) .jmSuisoku .sgRight {
   float:right;
-  width:36%;
+  width:min(36%,335px);
   margin:3px 0 10px 3%;
 }
 :is(body,#wikibody) .jmSuisoku .sgLeft {
   float:left;
-  width:36%;
+  width:min(36%,335px);
   margin:3px 3% 10px 0;
 }
 
@@ -3688,7 +3744,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 :is(body,#wikibody) .jmSuisoku .sgTip {
   position:relative;
   display:block;
-  padding:15px 0 15px 27%;
+  padding:15px 0 15px min(27%,260px);
   border-bottom:1px solid var(--sg-line);
   font-size:15px;
 }
@@ -3706,7 +3762,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   position:absolute;
   left:0;
   top:15px;
-  width:24%;
+  width:min(24%,235px);
   color:#006e71;
   font-weight:700;
 }
@@ -3723,70 +3779,13 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   :is(body,#wikibody) .jmSuisoku .sgSecond {
     display:block;
   }
-  :is(body,#wikibody) .jmSuisoku .sgGrid {
-    gap:3%;
-    grid-template-columns:minmax(0,1fr) 29%;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgMenu li a:any-link {
-    padding-inline:9px;
-    gap:6px;
-  }
   :is(body,#wikibody) .jmSuisoku .sgList ul {
     display:block;
   }
 }
 @container(max-width:850px) {
-  :is(body,#wikibody) .jmSuisoku .sgGrid {
-    display:block;
-    padding-top:0;
-  }
   :is(body,#wikibody) .jmSuisoku .sgHero {
     border:0;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgSide {
-    display:block;
-    margin-bottom:27px;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgSide :is(.sgMenuTitle,.sgMenu,.sgRail) {
-    position:static;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgRail {
-    display:block;
-    max-height:none;
-    overflow:visible;
-    transform:none!important;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgSide:has(.sgSwitch):not(.sgExpanded) .sgRail,:is(body,#wikibody) .jmSuisoku .sgSwitch~.sgRail .sgMenuTitle {
-    display:none;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgSwitch {
-    display:block;
-    border:0;
-    border-radius:0;
-    cursor:pointer;
-    width:100%;
-    margin:0;
-    font-family:inherit;
-    font-size:14px;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgSwitch::after {
-    content:"";
-    float:right;
-    width:7px;
-    height:7px;
-    border:solid white;
-    border-width:0 1.5px 1.5px 0;
-    margin:6px 2px 0 0;
-    transform:rotate(45deg);
-  }
-  :is(body,#wikibody) .jmSuisoku .sgSwitch[aria-expanded=true]::after {
-    transform:rotate(225deg);
-    margin-top:9px;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgMenu li a:any-link {
-    padding:11px 14px;
-    gap:13px;
-    font-size:14px;
   }
   :is(body,#wikibody) .jmSuisoku .sgKicker {
     font-size:12px;
