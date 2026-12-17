@@ -4019,6 +4019,65 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
  :is(body,#wikibody) .jmHiRes .jmSuisoku .sgSection table tr :is(th,td):first-child:not([colspan]) {position:sticky; left:0; box-shadow:1px 0 var(--sg-line); z-index:1}
  :is(body,#wikibody) .jmHiRes .jmSuisoku .hrTime table tr :is(th,td):first-child {position:static; box-shadow:none}
 }
+/* ハイレゾのススメ 103 ｜ 波形の開閉バー修正。既存CSSの末尾に追記 */
+:is(body,#wikibody) .jmHiRes .jmSuisoku .hrGallery {
+  --hr-bar:56px;
+  position:relative;
+  padding:0;
+  background:linear-gradient(#f1f7f7,#f1f7f7) top left / 100% var(--hr-bar) no-repeat;
+}
+/* 個別の曲名・画像・編集用リンクには適用しない */
+:is(body,#wikibody) .jmHiRes .jmSuisoku .hrGallery
+:is(a,button,summary,[role="button"],span[onclick]):not(h4 *,.hrPair *,:has(img),:has(a,button,summary)) {
+  position:relative;
+  display:flex !important;
+  align-items:center;
+  box-sizing:border-box;
+  width:100% !important;
+  min-height:var(--hr-bar);
+  padding:10px 40px 10px 17px !important;
+  margin:0 !important;
+  border:0 !important;
+  background:#f1f7f7 !important;
+  color:#006d70 !important;
+  font:700 clamp(14px,1.45cqw,16px)/1.55 Arial,"Noto Sans JP",Meiryo,sans-serif !important;
+  text-align:left;
+  text-decoration:none !important;
+  cursor:pointer;
+}
+:is(body,#wikibody) .jmHiRes .jmSuisoku .hrGallery
+:is(a,button,summary,[role="button"],span[onclick]):not(h4 *,.hrPair *,:has(img),:has(a,button,summary)):is(:hover,:focus-visible) {
+  background:#e5f2f2 !important;
+}
+:is(body,#wikibody) .jmHiRes .jmSuisoku .hrGallery :is(a,button,summary,.plugin_openclose_b):not(h4 *,.hrPair *)::after {
+  content:none !important;
+}
+:is(body,#wikibody) .jmHiRes .jmSuisoku .hrGallery :is(p,div,span):has(>a,>button):not(h4 *,.hrPair *,.hrTrack,:has(.hrPair),:has(img)) {
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+:is(body,#wikibody) .jmHiRes .jmSuisoku .hrGallery::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+  right:21px;
+  top:calc(var(--hr-bar) / 2);
+  width:10px;
+  height:10px;
+  border:solid #006d70;
+  border-width:0 2px 2px 0;
+  transform:translateY(-25%) rotate(225deg);
+}
+/* 本文の表示自体は openclose に任せる */
+:is(body,#wikibody) .jmHiRes .jmSuisoku .hrGallery:has(
+  :is([style*="display: none" i],[style*="display:none" i],[hidden]) .hrPair,
+  [aria-expanded="false"],details:not([open])
+)::after {
+  transform:translateY(-75%) rotate(45deg);
+}
+
 /* ===== ハイレゾのススメ ｜ 103 専用 終了 ===== */
 
 
