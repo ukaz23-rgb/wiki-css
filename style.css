@@ -3213,7 +3213,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 }
 
 
-/* ===== 推測のススメ ｜ 専用CSS 開始（d522eb5 末尾追記用） ===== */
+/* ===== 推測のススメ ｜ 専用CSS 開始（v2・d522eb5 用） ===== */
 
 /* 01　共通設定。投票・コメントは既存の kx5page を利用 */
 :is(body,#wikibody) .jmSuisoku {
@@ -3369,6 +3369,9 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 :is(body,#wikibody) .jmSuisoku .sgSide {
   grid-area:1/2;
   min-width:0;
+  align-self:stretch;
+  position:relative;
+  overflow:visible;
 }
 :is(body,#wikibody) .jmSuisoku .sgArticle {
   grid-area:1/1;
@@ -3377,6 +3380,22 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 :is(body,#wikibody) .jmSuisoku .sgRail {
   position:sticky;
   top:74px;
+  max-height:calc(100vh - 92px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  width:100%;
+  background:white;
+}
+:is(body,#wikibody) .jmSuisoku .sgSide.sgFollow .sgRail {
+  position:relative!important;
+  top:auto!important;
+  margin:0;
+  transition:none!important;
+}
+:is(body,#wikibody) .jmSuisoku .sgMenuTitle {
+  position:sticky;
+  top:0;
+  z-index:2;
 }
 :is(body,#wikibody) .jmSuisoku :is(.sgMenuTitle,.sgSwitch) {
   font-size:15px;
@@ -3443,27 +3462,6 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 :is(body,#wikibody) .jmSuisoku .sgInfoP+.sgInfoP {
   margin-top:8px;
 }
-@media(max-height:930px) {
-  :is(body,#wikibody) .jmSuisoku .sgRail {
-    max-height:calc(100vh - 90px);
-    overflow-y:auto;
-    scrollbar-width:thin;
-    overscroll-behavior:auto;
-  }
-  :is(body,#wikibody) .jmSuisoku .sgMenuTitle {
-    position:sticky;
-    top:0;
-    z-index:1;
-  }
-}
-@media(max-height:680px) {
-  :is(body,#wikibody) .jmSuisoku .sgSide :is(.sgRail,.sgMenuTitle,.sgMenu) {
-    position:static;
-    max-height:none;
-    overflow:visible;
-  }
-}
-
 /* 04　章・本文・引用 */
 :is(body,#wikibody) .jmSuisoku .sgSection {
   display:flow-root;
@@ -3589,9 +3587,15 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   padding-right:14px;
   margin-right:14px;
 }
-:is(body,#wikibody) .jmSuisoku .sgBadge i {
-  color:#d57908;
-  margin-right:4px;
+/* 体験談のヘッドホンは CSS で描画。アイコンプラグインの入れ子を使わない */
+:is(body,#wikibody) .jmSuisoku .sgBadge::before {
+  content:"";
+  display:inline-block;
+  vertical-align:-.12em;
+  margin-right:6px;
+  width:1.08em;
+  height:1.08em;
+  background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDU3OTA4IiBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTIgMTZ2LTRhMTAgMTAgMCAwIDEgMjAgMHY0Ii8+PHBhdGggZmlsbD0iI2Q1NzkwOCIgZD0iTTEgMTNoNnY5SDRhMyAzIDAgMCAxLTMtM3ptMjIgMGgtNnY5aDNhMyAzIDAgMCAwIDMtM3oiLz48L3N2Zz4=") center/contain no-repeat;
 }
 :is(body,#wikibody) .jmSuisoku .sgStory .sgText {
   font-size:16px;
@@ -3606,8 +3610,28 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   padding:18px 22px;
   font:700 21px/1.25 Arial,sans-serif;
 }
-:is(body,#wikibody) .jmSuisoku :is(.sgTracks,.sgTip)>p {
-  display:contents;
+:is(body,#wikibody) .jmSuisoku :is(.sgTracks,.sgTip)>br,:is(body,#wikibody) .jmSuisoku .sgTracks>p:empty,:is(body,#wikibody) .jmSuisoku .sgTip>p:empty {
+  display:none;
+}
+:is(body,#wikibody) .jmSuisoku .sgTracks>.sgA {
+  grid-area:1/1;
+}
+:is(body,#wikibody) .jmSuisoku .sgTracks>.sgArrow {
+  grid-area:1/2;
+}
+:is(body,#wikibody) .jmSuisoku .sgTracks>.sgB {
+  grid-area:1/3;
+}
+:is(body,#wikibody) .jmSuisoku :is(.sgA,.sgB,.sgArrow,.sgTipLabel,.sgTipBody) p {
+  margin:0!important;
+  padding:0!important;
+  font:inherit!important;
+  color:inherit!important;
+  width:auto!important;
+  min-width:0;
+}
+:is(body,#wikibody) .jmSuisoku :is(.sgA,.sgB,.sgArrow,.sgTipLabel,.sgTipBody) br:last-child {
+  display:none;
 }
 :is(body,#wikibody) .jmSuisoku :is(.sgA,.sgB) {
   display:flex;
@@ -3662,10 +3686,9 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   left:1px;
 }
 :is(body,#wikibody) .jmSuisoku .sgTip {
-  display:grid;
-  grid-template-columns:26% auto;
-  gap:20px;
-  padding:15px 0;
+  position:relative;
+  display:block;
+  padding:15px 0 15px 27%;
   border-bottom:1px solid var(--sg-line);
   font-size:15px;
 }
@@ -3673,7 +3696,17 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   margin-top:15px;
   border-top:1px solid var(--sg-line);
 }
+:is(body,#wikibody) .jmSuisoku .sgTipBody {
+  display:block;
+  width:auto;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
 :is(body,#wikibody) .jmSuisoku .sgTipLabel {
+  position:absolute;
+  left:0;
+  top:15px;
+  width:24%;
   color:#006e71;
   font-weight:700;
 }
@@ -3721,6 +3754,7 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
     display:block;
     max-height:none;
     overflow:visible;
+    transform:none!important;
   }
   :is(body,#wikibody) .jmSuisoku .sgSide:has(.sgSwitch):not(.sgExpanded) .sgRail,:is(body,#wikibody) .jmSuisoku .sgSwitch~.sgRail .sgMenuTitle {
     display:none;
@@ -3820,6 +3854,11 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
     padding-left:0;
   }
   :is(body,#wikibody) .jmSuisoku .sgTip {
+    padding-left:0;
+  }
+  :is(body,#wikibody) .jmSuisoku .sgTip .sgTipLabel {
+    width:auto;
+    position:static;
     display:block;
   }
   :is(body,#wikibody) .jmSuisoku :is(.sgNoteLabel,.sgTipLabel) {
@@ -3876,6 +3915,5 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
   }
 }
 /* ===== 推測のススメ ｜ 専用CSS 終了 ===== */
-
 
 
