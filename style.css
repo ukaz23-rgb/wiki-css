@@ -4883,3 +4883,134 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
     min-height: 44px !important;
   }
 }
+/* jdkManiacs トップページ 3.3
+   06 の後ろに追記。トップページ機能 3.3 と併用。 */
+
+/* おすすめ記事　記事名と紹介文を画像の横にまとめる */
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > .jmhPickCopy {
+  display: block !important;
+  grid-area: 1 / 2 !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] :is(.jmhPickCopy,.jmhPickName,.jmhPickText) {
+  position: static !important;
+  float: none !important;
+  clear: none !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  min-block-size: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-indent: 0 !important;
+  white-space: normal !important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] :is(.jmhPickCopy,.jmhPickName,.jmhPickText)::before,
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] :is(.jmhPickCopy,.jmhPickName,.jmhPickText)::after {
+  content: none !important;
+  display: none !important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] .jmhPickName {
+  font: 700 clamp(16px,1.37cqw,19px)/1.36 Arial,"Noto Sans JP","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif !important;
+  color: #14191c !important;
+  letter-spacing: -.012em;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] .jmhPickText {
+  padding-top: 4px !important;
+  font-size: clamp(14px,1.13cqw,15px) !important;
+  line-height: 1.55 !important;
+  font-weight: 400 !important;
+  color: #516168 !important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href]:is(:hover,:focus-visible) .jmhPickName {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #007a7c !important;
+}
+@container (max-width:990px) {
+  :is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] .jmhPickName { font-size: 15px !important; }
+  :is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] .jmhPickText { font-size: 13px !important; padding-top: 3px !important; }
+}
+
+/* 雑談　comment_num2 の標準順序。コメント一覧 → 送信欄 → 過去ログ */
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhChatLead {
+  margin: 16px 0 12px !important;
+  font-size: 15px;
+  line-height: 1.7;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread { --jh-label: 80px; --jh-box: 88px; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) {
+  padding: 0 15px !important;
+  margin: 0 0 16px !important;
+  list-style: none !important;
+  background: #f3f8f8 !important;
+  border: 0 !important;
+  border-left: 3px solid #078589 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol):not(:has(li)) { display:none !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) > li {
+  display: block !important;
+  margin: 0 !important;
+  padding: 10px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  list-style: none !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+  color: #23363c !important;
+  text-indent: 0 !important;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) > li + li { border-top: 1px solid #d9e5e5 !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread li::marker, :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread li::before { content: none !important; display:none !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread li :is(time,small,.comment_date,.plugin_comment_num2_date) {
+  font-size: 12px !important;
+  color: #596c71 !important;
+  font-weight: 400 !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread li p { margin: 0 !important; padding: 0 !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) + br, :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread > br { display: none !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) tr > :is(td,th):first-child:not(:only-child) {
+  width: var(--jh-label) !important;
+  padding-inline-end: 8px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  font-size: 14px !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(input[type=text],input:not([type]),textarea):focus {
+  border-color: #007a7c !important;
+  outline: 1px solid #007a7c !important;
+  outline-offset: 0 !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(a.plugin_comment_num2_showall,.plugin_comment_num2_showall a[href]) {
+  margin: 8px 0 0 auto !important;
+  padding: 3px 0 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(a.plugin_comment_num2_showall,.plugin_comment_num2_showall a[href]):hover {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+@container (max-width:615px) {
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread { --jh-label: 100%; --jh-box: 96px; }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) { padding-inline: 12px !important; margin-bottom: 14px !important; }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) > li { font-size: 14px !important; }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(a.plugin_comment_num2_showall,.plugin_comment_num2_showall a[href]) {
+    padding: 9px 0 !important;
+  }
+}
