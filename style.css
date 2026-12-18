@@ -4115,3 +4115,478 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 
 
 
+/* jdkManiacs トップページ 3.0 ｜ style.css の末尾に追記 */
+:is(body,#wikibody) .jmHome3 {
+ --ink:#14191c;--muted:#516168;--line:#dce3e5;--teal:#007a7c;--icon:#00888a;--orange:#ed8d14;--pale:#f3f8f8;
+ --gap:clamp(28px,2.55vw,42px);
+ font:16px/1.7 Arial,"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+ color:var(--ink);background:white;min-width:0;container-type:inline-size;line-break:strict;
+}
+
+/* 01 基本設定・見出し */
+:is(body,#wikibody) .jmHome3 *{box-sizing:border-box}
+:is(body,#wikibody) .jmHome3 .jhAssets,
+:is(body,#wikibody) .jmHome3 [hidden]{display:none!important}
+:is(body,#wikibody) .jmHome3 :where(div,section):not(.jhThread,.jhThread *,.jhBallot,.jhBallot *)>br{display:none}
+:is(body,#wikibody) .jmHome3 :is(h2,h3,p,ul,li,table,th,td,img,form,details,summary){margin:0;padding:0;border:0;background:none;box-shadow:none;letter-spacing:normal;text-indent:0}
+:is(body,#wikibody) .jmHome3 :is(h2,h3):before,
+:is(body,#wikibody) .jmHome3 :is(h2,h3):after{display:none!important}
+:is(body,#wikibody) .jmHome3 p,
+:is(body,#wikibody) .jmHome3 h2,
+:is(body,#wikibody) .jmHome3 h3{font-size:inherit;color:inherit}
+:is(body,#wikibody) .jmHome3 :is(a,a:visited){color:inherit;text-decoration:none;background-image:none;padding:0}
+:is(body,#wikibody) .jmHome3 img{display:block;height:auto;max-width:100%}
+:is(body,#wikibody) .jmHome3 button,
+:is(body,#wikibody) .jmHome3 input,
+:is(body,#wikibody) .jmHome3 dialog{font:inherit;color:inherit}
+:is(body,#wikibody) .jmHome3 button,
+:is(body,#wikibody) .jmHome3 input:where(:not([type=radio]):not([type=checkbox])){appearance:none;border-radius:0;border:0;background:none;padding:0;min-width:0;box-shadow:none;width:auto;height:auto}
+:is(body,#wikibody) .jmHome3 button,
+:is(body,#wikibody) .jmHome3 summary{cursor:pointer}
+:is(body,#wikibody) .jmHome3 button:hover,
+:is(body,#wikibody) .jmHome3 a:hover,
+:is(body,#wikibody) .jmHome3 summary:hover{color:var(--teal)}
+:is(body,#wikibody) .jmHome3 a,
+:is(body,#wikibody) .jmHome3 button,
+:is(body,#wikibody) .jmHome3 summary{touch-action:manipulation}
+:is(body,#wikibody) .jmHome3 :focus-visible{outline:3px solid #ed9024;outline-offset:1px}
+:is(body,#wikibody) .jmHome3 h2,
+:is(body,#wikibody) .jmHome3 h3{line-height:1.45}
+:is(body,#wikibody) .jmHome3 .jhHeading>p,
+:is(body,#wikibody) .jmHome3 .jhNotice>p,
+:is(body,#wikibody) .jmHome3 .jhRenew>p,
+:is(body,#wikibody) .jmHome3 .jhFooter>p,
+:is(body,#wikibody) .jmHome3 .jhKicker>p{display:contents}
+:is(body,#wikibody) .jmHome3 .jhWordmark p,
+:is(body,#wikibody) .jmHome3 .jhSubtitle p,
+:is(body,#wikibody) .jmHome3 .jhPara p{font:inherit;color:inherit;letter-spacing:inherit}
+:is(body,#wikibody) .jmHome3 .jhWordmark{white-space:nowrap}
+:is(body,#wikibody) .jmHome3 .jhHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding:0 0 12px}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhLabel{display:flex;align-items:center;gap:.48em;font-size:clamp(20px,1.85cqw,25px);line-height:1.45;font-weight:bold;letter-spacing:.01em}
+:is(body,#wikibody) .jmHome3 .jhHeading i{color:var(--icon);font-size:.92em}
+:is(body,#wikibody) .jmHome3 .jhMore,
+:is(body,#wikibody) .jmHome3 .jhMore a{font-size:14px;font-weight:bold;color:var(--teal);line-height:1.5}
+:is(body,#wikibody) .jmHome3 .jhMore a:hover{text-decoration:underline}
+:is(body,#wikibody) .jmHome3 .jhEntry,
+:is(body,#wikibody) .jmHome3 .jhPick,
+:is(body,#wikibody) .jmHome3 .jhGroup,
+:is(body,#wikibody) .jmHome3 .jhCaption,
+:is(body,#wikibody) .jmHome3 .jhShelfFallback{padding:10px 0}
+:is(body,#wikibody) .jmHome3 .jhType,
+:is(body,#wikibody) .jmHome3 .jhCaption{color:var(--teal);font-weight:bold;margin-right:12px}
+:is(body,#wikibody) .jmHome3 .jhGroupName{display:block;font-weight:bold}
+:is(body,#wikibody) .jmHome3 .jhTeam.team .jhGroup{padding:0}
+:is(body,#wikibody) .jmHome3 .jhAssets img{display:none}
+:is(body,#wikibody) .jmHome3 .jhToday{display:none}
+:is(body,#wikibody) .jmHome3 .jhRights{white-space:nowrap}
+
+/* 02 ヘッダー・更新欄・おすすめ記事 */
+:is(body,#wikibody) .jmHome3 .mast{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(248px,23.8cqw,326px);display:flex;align-items:center}
+:is(body,#wikibody) .jmHome3 .wall{position:absolute;inset:0 0 0 40%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent 1%,#0002 10%,#000b 26%,#000 42%)}
+:is(body,#wikibody) .jmHome3 .sleeves{display:grid;grid-template-columns:repeat(5,1fr);gap:.72cqw;width:73cqw;position:absolute;left:52%;top:51%;transform:translate(-50%,-50%) rotate(-11deg)}
+:is(body,#wikibody) .jmHome3 .sleeves img{width:100%;object-fit:cover;aspect-ratio:1;box-shadow:0 3px 6px #07212f32,0 0 1px #151a1d63}
+:is(body,#wikibody) .jmHome3 .hero-text{padding:20px 0 24px 1.7cqw;min-width:48.5%;max-width:56%}
+:is(body,#wikibody) .jmHome3 .kicker{display:flex;align-items:center;gap:13px;color:#08797c;font-size:clamp(14px,1.24cqw,17px);font-weight:700;line-height:1.3;letter-spacing:.09em}
+:is(body,#wikibody) .jmHome3 .kicker:before{content:"";width:33px;height:22px;background:repeating-linear-gradient(90deg,#009798 0 3px,transparent 3px 6px);clip-path:polygon(0 38%,14% 38%,14% 16%,32% 16%,32% 28%,50% 28%,50% 0,69% 0,69% 22%,87% 22%,87% 37%,100% 37%,100% 63%,87% 63%,87% 78%,69% 78%,69% 100%,50% 100%,50% 72%,32% 72%,32% 84%,14% 84%,14% 62%,0 62%)}
+:is(body,#wikibody) .jmHome3 .jhWordmark{font:900 clamp(66px,7.15cqw,100px)/1.12 "Arial Black",Arial,"Noto Sans JP",sans-serif;letter-spacing:-.064em;margin:.045em 0 .11em -.025em;color:#101416;-webkit-text-stroke:.012em}
+:is(body,#wikibody) .jmHome3 .hero-text .jhSubtitle{font-weight:700;font-size:clamp(15px,1.45cqw,19px);line-height:1.6;letter-spacing:.015em}
+:is(body,#wikibody) .jmHome3 .find{display:flex;margin-top:clamp(19px,1.9cqw,28px);background:#fff;width:clamp(365px,38cqw,530px);height:clamp(44px,3.7cqw,50px)}
+:is(body,#wikibody) .jmHome3 .find input,
+:is(body,#wikibody) .jmHome3 #jmh3-keyword{min-width:0;flex:1;padding:0 15px;border:1px solid #aababb;background:white;font-size:16px}
+:is(body,#wikibody) .jmHome3 .find input{border-right:0}
+:is(body,#wikibody) .jmHome3 .find input::placeholder,
+:is(body,#wikibody) .jmHome3 #jmh3-keyword::placeholder{color:#6d797c;opacity:1}
+:is(body,#wikibody) .jmHome3 .find button{background:var(--teal);color:white;font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:9px;width:clamp(86px,8cqw,112px)}
+:is(body,#wikibody) .jmHome3 .find button:hover{background:#005a5d}
+:is(body,#wikibody) .jmHome3 .digest{display:grid;grid-template-columns:1.31fr 1fr;gap:clamp(25px,3.6cqw,50px);margin-block:var(--gap)}
+:is(body,#wikibody) .jmHome3 .digest>div{display:flex;flex-direction:column;min-width:0}
+:is(body,#wikibody) .jmHome3 .section-top{display:flex;align-items:center;justify-content:space-between;column-gap:8px;border-bottom:2px solid var(--ink);padding:0 0 12px}
+:is(body,#wikibody) .jmHome3 h2{display:flex;align-items:center;gap:.48em;font-size:clamp(20px,1.85cqw,25px);font-weight:700;letter-spacing:.01em}
+:is(body,#wikibody) .jmHome3 h2 i{color:var(--icon);font-size:.92em}
+:is(body,#wikibody) .jmHome3 .picks i{color:var(--orange);font-size:.85em}
+:is(body,#wikibody) .jmHome3 .more{font-size:14px;color:var(--teal);font-weight:bold;line-height:1.5}
+:is(body,#wikibody) .jmHome3 .more:hover,
+:is(body,#wikibody) .jmHome3 .team a:hover,
+:is(body,#wikibody) .jmHome3 .articles a:hover h3,
+:is(body,#wikibody) .jmHome3 .updates a:hover span,
+:is(body,#wikibody) .jmHome3 #jmh3-shelf a:hover b{text-decoration:underline;text-underline-offset:4px}
+:is(body,#wikibody) .jmHome3 .updates,
+:is(body,#wikibody) .jmHome3 .articles{display:grid;grid-template-rows:repeat(4,1fr);flex:1;border-bottom:1px solid var(--line)}
+:is(body,#wikibody) .jmHome3 .updates a,
+:is(body,#wikibody) .jmHome3 .articles a{display:flex;align-items:center;gap:clamp(12px,1.35cqw,20px);padding:10px 2px;line-height:1.55}
+:is(body,#wikibody) .jmHome3 .updates a{min-height:clamp(54px,4.65cqw,66px);font-weight:600;font-size:clamp(15px,1.32cqw,17px)}
+:is(body,#wikibody) .jmHome3 .updates a+a,
+:is(body,#wikibody) .jmHome3 .articles a+a{border-top:1px solid var(--line)}
+:is(body,#wikibody) .jmHome3 .updates small{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:7.2em;min-height:26px;font-weight:700;font-size:13px;background:#e7f6f4;color:#006e72}
+:is(body,#wikibody) .jmHome3 .updates a:first-child small{color:#53656e;background:#edf1f4}
+:is(body,#wikibody) .jmHome3 .updates a:nth-child(3) small{background:#fff2de;color:#985508}
+:is(body,#wikibody) .jmHome3 .articles{grid-template-rows:1fr 1fr}
+:is(body,#wikibody) .jmHome3 .articles a{padding:13px 0}
+:is(body,#wikibody) .jmHome3 .photo{flex:none;display:block;width:31%;aspect-ratio:1.95;background:var(--editorial) 86% 50%/auto 312%;align-self:center}
+:is(body,#wikibody) .jmHome3 .photo.mix{background-position:89% 100%}
+:is(body,#wikibody) .jmHome3 .articles h3{font-size:clamp(16px,1.37cqw,19px);letter-spacing:-.012em}
+:is(body,#wikibody) .jmHome3 .articles p{font-size:clamp(14px,1.13cqw,15px);margin-top:5px;color:var(--muted);line-height:1.6}
+
+/* 03 今日の一曲・作品一覧・音楽スタッフ */
+:is(body,#wikibody) .jmHome3 #jmh3-today{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2.2cqw;padding:clamp(21px,2.2cqw,33px) 2.45cqw;background:linear-gradient(108deg,#e8f3f3 0,#f2f7f7 38%,#f5f8f8 100%)}
+:is(body,#wikibody) .jmHome3 .record{position:relative;width:clamp(158px,20cqw,279px);isolation:isolate}
+:is(body,#wikibody) .jmHome3 .record img{position:relative;width:70%;aspect-ratio:1;object-fit:cover;box-shadow:0 5px 12px #1b283a25,0 1px 2px #0a25342b}
+:is(body,#wikibody) .jmHome3 .disc{z-index:-1;position:absolute;right:0;top:50%;width:67%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#ecf5f5 9%,#a6afb4 9.4%,#eceeed 10%,#e1e7e7ac 15%,#acb7bb 15.6%,#fafafa 16.8%,transparent 17%,transparent 66%,#fafafacc 67%,#b1b7b8 68%,#e7e8e7 70%),repeating-radial-gradient(#b4bbbc44 0 .7px,#f8faf780 .85px 1.35px),conic-gradient(from 6deg,#909ea4,#cedbe6 9%,white 13%,#ffe4b3 15%,#fcfbf9 17%,#9fabad 24%,#acb7c0 29%,#e1efe8 35%,#fbfcfc 39%,#c4c7d8 42%,#97a7ac 50%,#ece6ea 61%,#fff 71%,#a2b2ba 89%,#909ea4);box-shadow:1px 2px 5px #0a2a3226}
+:is(body,#wikibody) .jmHome3 .feature{min-width:0}
+:is(body,#wikibody) .jmHome3 .featuretop,
+:is(body,#wikibody) .jmHome3 #jmh3-by{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+:is(body,#wikibody) .jmHome3 #jmh3-dailyHeading{color:var(--teal);font-size:clamp(16px,1.38cqw,19px);gap:8px}
+:is(body,#wikibody) .jmHome3 #jmh3-dailyHeading i{color:var(--orange);font-size:1.07em}
+:is(body,#wikibody) .jmHome3 time{color:var(--muted);font:600 13px/1.5 Arial;letter-spacing:.05em}
+:is(body,#wikibody) .jmHome3 #jmh3-song{font-size:clamp(26px,2.66cqw,36px);line-height:1.35;margin:6px 0 3px;text-wrap:pretty;overflow-wrap:anywhere}
+:is(body,#wikibody) .jmHome3 #jmh3-release{color:#415158;font-size:15px;line-height:1.6}
+:is(body,#wikibody) .jmHome3 #jmh3-by{font-size:14px;color:#445159;gap:4px 18px;margin:9px 0 0}
+:is(body,#wikibody) .jmHome3 #jmh3-by span{display:inline-flex;align-items:center;gap:9px}
+:is(body,#wikibody) .jmHome3 #jmh3-by b{color:#192630}
+:is(body,#wikibody) .jmHome3 #jmh3-by .tag,
+:is(body,#wikibody) .jmHome3 .tag{font-size:14px;display:inline-block;font-weight:700;line-height:1.75;background:var(--bg,#e7eded);color:var(--fg,#36484c);padding:0 9px;text-align:center}
+:is(body,#wikibody) .jmHome3 #jmh3-by .tag{font-size:15px}
+:is(body,#wikibody) .jmHome3 [data-color="園田"]{--sq:#40af82;--bg:#def2e8;--fg:#19694a}
+:is(body,#wikibody) .jmHome3 [data-color="宇仁菅"]{--sq:#4b93df;--bg:#ddebfc;--fg:#17588e}
+:is(body,#wikibody) .jmHome3 [data-color="古口"]{--sq:#956dc1;--bg:#efe8fb;--fg:#62468b}
+:is(body,#wikibody) .jmHome3 [data-color="神藤"]{--sq:#de5163;--bg:#fce8ee;--fg:#993844}
+:is(body,#wikibody) .jmHome3 [data-color="真我"]{--sq:#edb900;--bg:#fff5c7;--fg:#7e5700}
+:is(body,#wikibody) .jmHome3 [data-color="保留"]{--bg:#fff;--fg:#565e66;box-shadow:inset 0 0 0 1px #a1abaf}
+:is(body,#wikibody) .jmHome3 #jmh3-line{font-size:clamp(14px,1.25cqw,16px);line-height:1.8;margin-top:8px;color:#344047}
+:is(body,#wikibody) .jmHome3 .actions{padding-left:2.15cqw;border-left:1px solid #d1dddd;display:grid;gap:6px}
+:is(body,#wikibody) .jmHome3 .actions>*{display:flex;align-items:center;gap:10px;font-weight:bold;min-height:37px;font-size:15px}
+:is(body,#wikibody) .jmHome3 .actions i{color:var(--icon);font-size:17px;width:1.15em;text-align:center}
+:is(body,#wikibody) .jmHome3 #jmh3-listen i{color:#159359}
+:is(body,#wikibody) .jmHome3 #jmh3-random i,
+:is(body,#wikibody) .jmHome3 #jmh3-resetDay i{color:#52696e}
+:is(body,#wikibody) .jmHome3 .actions a:hover,
+:is(body,#wikibody) .jmHome3 .actions button:hover{text-decoration:underline;text-underline-offset:4px}
+:is(body,#wikibody) .jmHome3 .block{margin-top:calc(var(--gap) + 6px)}
+:is(body,#wikibody) .jmHome3 .filters{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px;border-bottom:1px solid var(--line)}
+:is(body,#wikibody) .jmHome3 #jmh3-series{display:flex;gap:24px}
+:is(body,#wikibody) .jmHome3 #jmh3-series button{padding:6px 4px 10px;font-size:16px;font-weight:700;color:#546369;position:relative}
+:is(body,#wikibody) .jmHome3 #jmh3-series button[aria-pressed=true],
+:is(body,#wikibody) .jmHome3 #jmh3-series button:hover{color:var(--teal)}
+:is(body,#wikibody) .jmHome3 #jmh3-series button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--icon)}
+:is(body,#wikibody) .jmHome3 #jmh3-total{color:var(--muted);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:24px clamp(13px,1.65cqw,24px)}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf a{display:block;min-width:0;font-size:clamp(14px,1.25cqw,16px);line-height:1.5}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 1px 5px #17232b22;margin-bottom:10px;transition:transform .2s}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf a:hover img{transform:translateY(-3px)}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+:is(body,#wikibody) .jmHome3 #jmh3-expand,
+:is(body,#wikibody) .jmHome3 #jmh3-next{display:block;margin:20px auto 0;padding:9px 24px;font-size:14px;color:var(--teal);border:1px solid #b5c7c9;font-weight:700}
+:is(body,#wikibody) .jmHome3 #jmh3-expand:hover,
+:is(body,#wikibody) .jmHome3 #jmh3-next:hover{background:#ecf6f6}
+:is(body,#wikibody) .jmHome3 #jmh3-expand i{margin-left:12px;font-size:12px}
+:is(body,#wikibody) .jmHome3 .copyright{font-size:12px;text-align:right;color:#607177;margin-top:10px}
+:is(body,#wikibody) .jmHome3 .team{display:grid;grid-template-columns:1.65fr 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+:is(body,#wikibody) .jmHome3 .team>div+div{border-left:1px solid var(--line);padding-left:2.5cqw}
+:is(body,#wikibody) .jmHome3 .team h3{font-size:14px;color:var(--muted);letter-spacing:.035em;margin-bottom:10px}
+:is(body,#wikibody) .jmHome3 .team>div>div{display:flex;gap:12px 2.35cqw;flex-wrap:wrap}
+:is(body,#wikibody) .jmHome3 .person{display:flex;gap:7px;align-items:center;font-size:clamp(15px,1.32cqw,17px);font-weight:bold}
+:is(body,#wikibody) .jmHome3 .person:before{content:"";width:9px;height:9px;background:var(--sq,#859196)}
+:is(body,#wikibody) .jmHome3 .person button{height:32px;padding:0 7px;font-size:13px;background:#f1f6f6;color:var(--teal)}
+:is(body,#wikibody) .jmHome3 .person button:hover{background:#e0eeef}
+:is(body,#wikibody) .jmHome3 .intro{padding:20px 0 22px;line-height:1.95;color:#303d42}
+
+/* 04 はじめに・利用案内・検索 */
+:is(body,#wikibody) .jmHome3 .intro .jhPara+.jhPara{margin-top:4px}
+:is(body,#wikibody) .jmHome3 .notice{display:grid;grid-template-columns:max-content auto;column-gap:26px;padding:22px 24px;background:var(--pale);font-size:15px;color:#36454c}
+:is(body,#wikibody) .jmHome3 .notice .jhLabel{color:var(--teal);font-size:16px;padding-right:24px;border-right:1px solid #d2dcde;line-height:1.8}
+:is(body,#wikibody) .jmHome3 .notice i{margin-right:7px;color:var(--orange)}
+:is(body,#wikibody) .jmHome3 .extras{margin-top:24px}
+:is(body,#wikibody) .jmHome3 details{border-bottom:1px solid var(--line)}
+:is(body,#wikibody) .jmHome3 summary{font-weight:bold;display:flex;gap:12px;padding:14px 6px;justify-content:space-between;align-items:center;list-style:none}
+:is(body,#wikibody) .jmHome3 summary::-webkit-details-marker{display:none}
+:is(body,#wikibody) .jmHome3 summary:after{content:"+";font:700 22px/1 Arial;color:var(--teal)}
+:is(body,#wikibody) .jmHome3 details[open] summary:after{content:"−"}
+:is(body,#wikibody) .jmHome3 details .jhPara{color:#354146;font-size:15px;padding:0 12px 14px}
+:is(body,#wikibody) .jmHome3 details a{color:var(--teal);text-decoration:underline}
+:is(body,#wikibody) .jmHome3 .jhFooter{display:flex;align-items:center;gap:20px;padding-block:24px 32px;font-size:14px;color:#516368}
+:is(body,#wikibody) .jmHome3 .jhFooter .jhBrand{margin-right:auto;font-size:17px;letter-spacing:-.04em;color:var(--ink)}
+:is(body,#wikibody) .jmHome3 dialog{border:0;padding:0;overscroll-behavior:contain;color:var(--ink);background:white}
+:is(body,#wikibody) .jmHome3 dialog::backdrop{background:#0a232b66}
+:is(body,#wikibody) .jmHome3 .close{font-size:20px;width:40px;height:40px;line-height:1}
+:is(body,#wikibody) .jmHome3 #jmh3-results{width:min(760px,94vw);padding:20px clamp(15px,3vw,28px);max-height:90dvh}
+:is(body,#wikibody) .jmHome3 #jmh3-results[open]{display:flex;flex-direction:column}
+:is(body,#wikibody) .jmHome3 #jmh3-results .section-top{padding-bottom:6px;flex:none}
+:is(body,#wikibody) .jmHome3 #jmh3-results h2{font-size:21px}
+:is(body,#wikibody) .jmHome3 #jmh3-keyword{width:100%;flex:none;height:46px;margin-block:16px 10px}
+:is(body,#wikibody) .jmHome3 #jmh3-hint,
+:is(body,#wikibody) .jmHome3 #jmh3-status{font-size:14px;color:var(--muted)}
+:is(body,#wikibody) .jmHome3 #jmh3-status{font-weight:bold;color:var(--teal);margin:3px 0 6px}
+:is(body,#wikibody) .jmHome3 .suggestions{display:flex;gap:10px;padding:10px 0 5px}
+:is(body,#wikibody) .jmHome3 .suggestions button{font-size:14px;background:#edf5f5;color:#006b70;padding:5px 12px;font-weight:600}
+:is(body,#wikibody) .jmHome3 .suggestions button:hover{background:#d5ecec}
+:is(body,#wikibody) .jmHome3 .scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+:is(body,#wikibody) .jmHome3 .hit{border-top:1px solid var(--line);display:grid;grid-template-columns:48px 1fr minmax(78px,max-content);align-items:center;gap:14px;line-height:1.5;padding:12px 5px;overflow-wrap:anywhere}
+:is(body,#wikibody) .jmHome3 .hit img{width:100%;aspect-ratio:1;object-fit:cover}
+:is(body,#wikibody) .jmHome3 .hit small,
+:is(body,#wikibody) .jmHome3 .hit b{display:block}
+:is(body,#wikibody) .jmHome3 .hit small{font-size:13px;color:var(--muted)}
+:is(body,#wikibody) .jmHome3 .hit:hover{background:#f5f9f9}
+:is(body,#wikibody) .jmHome3 .attribution{font-size:13px;color:#526167;text-align:right;max-width:170px}
+:is(body,#wikibody) .jmHome3 .attribution .tag{margin-left:7px}
+:is(body,#wikibody) .jmHome3 #jmh3-hits p{padding:12px 0}
+:is(body,#wikibody) .jmHome3 .caution{font-size:13px;color:#57656c;line-height:1.55;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* 05 表示幅の調整 */
+
+@container(max-width:990px){
+:is(body,#wikibody) .jmHome3 .mast{min-height:242px}
+:is(body,#wikibody) .jmHome3 .hero-text{max-width:57%;padding-left:1cqw}
+:is(body,#wikibody) .jmHome3 .wall{left:42%}
+:is(body,#wikibody) .jmHome3 .sleeves{width:80cqw}
+:is(body,#wikibody) .jmHome3 .hero-text .jhSubtitle{font-size:14px;letter-spacing:0}
+:is(body,#wikibody) .jmHome3 .digest{grid-template-columns:1.15fr 1fr;gap:24px}
+:is(body,#wikibody) .jmHome3 .articles a{gap:12px}
+:is(body,#wikibody) .jmHome3 .articles h3{font-size:15px}
+:is(body,#wikibody) .jmHome3 .articles p{margin-top:4px;line-height:1.45}
+:is(body,#wikibody) .jmHome3 .updates a{gap:10px;font-size:15px}
+:is(body,#wikibody) .jmHome3 .updates small{font-size:12px;width:6.8em}
+:is(body,#wikibody) .jmHome3 .photo{width:29%;aspect-ratio:1.56}
+:is(body,#wikibody) .jmHome3 .actions>*{font-size:14px;gap:7px}
+:is(body,#wikibody) .jmHome3 .team>div>div{column-gap:14px}
+}
+@container(max-width:800px){
+:is(body,#wikibody) .jmHome3 .mast{min-height:225px}
+:is(body,#wikibody) .jmHome3 .hero-text{max-width:56%;padding:12px 0 15px 0}
+:is(body,#wikibody) .jmHome3 .jhWordmark{font-size:clamp(42px,8cqw,63px)}
+:is(body,#wikibody) .jmHome3 .hero-text .jhSubtitle{max-width:24em;text-wrap:balance}
+:is(body,#wikibody) .jmHome3 .find{width:min(48cqw,365px);margin-top:15px}
+:is(body,#wikibody) .jmHome3 .find button{width:50px}
+:is(body,#wikibody) .jmHome3 .find button span{position:absolute;clip-path:inset(50%)}
+:is(body,#wikibody) .jmHome3 .find input{font-size:15px}
+:is(body,#wikibody) .jmHome3 .digest{display:block}
+:is(body,#wikibody) .jmHome3 .picks{margin-top:26px}
+:is(body,#wikibody) .jmHome3 .articles{grid-template-rows:auto auto}
+:is(body,#wikibody) .jmHome3 .photo{width:156px;aspect-ratio:2.2}
+:is(body,#wikibody) .jmHome3 .articles h3,
+:is(body,#wikibody) .jmHome3 .updates a{font-size:16px}
+:is(body,#wikibody) .jmHome3 .articles a{gap:18px}
+:is(body,#wikibody) .jmHome3 .updates a{gap:15px;min-height:49px}
+:is(body,#wikibody) .jmHome3 #jmh3-today{grid-template-columns:auto 1fr;padding:22px;gap:18px 22px}
+:is(body,#wikibody) .jmHome3 .record{width:21cqw}
+:is(body,#wikibody) .jmHome3 .actions{border-top:1px solid #d1dddd;border-left:0;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-around;padding:10px 0 0;column-gap:10px}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf{grid-template-columns:repeat(4,1fr)}
+:is(body,#wikibody) .jmHome3 .team{grid-template-columns:1fr 1fr}
+:is(body,#wikibody) .jmHome3 .team>div>div{flex-direction:column;align-items:start;gap:5px}
+}
+@container(max-width:615px){
+:is(body,#wikibody) .jmHome3 .mast{display:block;min-height:0}
+:is(body,#wikibody) .jmHome3 .hero-text{min-width:0;max-width:none;padding:24px 0 17px}
+:is(body,#wikibody) .jmHome3 .wall{inset:0 -4% 73px 37%;mask-image:linear-gradient(90deg,transparent 0%,#0001 17%,#000 53%)}
+:is(body,#wikibody) .jmHome3 .sleeves{width:112cqw;left:57%;top:50%;gap:1.25cqw}
+:is(body,#wikibody) .jmHome3 .kicker{letter-spacing:.02em;gap:6px;font-size:clamp(11px,3.25cqw,14px)}
+:is(body,#wikibody) .jmHome3 .kicker:before{width:21px;height:15px;background-size:auto;background:repeating-linear-gradient(90deg,#009798 0 2px,transparent 2px 3.8px)}
+:is(body,#wikibody) .jmHome3 .jhWordmark{font-size:clamp(32px,10cqw,55px);margin:.2em 0}
+:is(body,#wikibody) .jmHome3 .hero-text .jhSubtitle{width:52%;text-wrap:balance;font-size:clamp(12px,3.5cqw,15px);line-height:1.6}
+:is(body,#wikibody) .jmHome3 .find{margin-top:26px;height:43px;width:100%}
+:is(body,#wikibody) .jmHome3 .find input{padding:0 10px;font-size:16px}
+:is(body,#wikibody) .jmHome3 .find input::placeholder{font-size:14px}
+:is(body,#wikibody) .jmHome3 .find button{width:69px;gap:5px;font-size:14px}
+:is(body,#wikibody) .jmHome3 .find button span{position:static;clip-path:none}
+:is(body,#wikibody) .jmHome3 h2{font-size:clamp(17px,4.85cqw,21px);gap:8px}
+:is(body,#wikibody) .jmHome3 .more{font-size:13px}
+:is(body,#wikibody) .jmHome3 .section-top{padding-bottom:10px}
+:is(body,#wikibody) .jmHome3 .updates a{min-height:49px;padding:10px 0;font-size:14px;gap:10px}
+:is(body,#wikibody) .jmHome3 .updates small{font-size:12px;min-height:24px;width:6.6em}
+:is(body,#wikibody) .jmHome3 .articles a{padding:13px 0;gap:12px}
+:is(body,#wikibody) .jmHome3 .articles h3{font-size:15px}
+:is(body,#wikibody) .jmHome3 .articles p{font-size:13px}
+:is(body,#wikibody) .jmHome3 .photo{width:30%;aspect-ratio:1.45}
+:is(body,#wikibody) .jmHome3 #jmh3-today{padding:18px 15px 12px;grid-template-columns:29% 1fr;gap:12px;align-items:start}
+:is(body,#wikibody) .jmHome3 .record{width:110%;margin-top:6px}
+:is(body,#wikibody) .jmHome3 .record img{width:80%}
+:is(body,#wikibody) .jmHome3 .disc{width:76%}
+:is(body,#wikibody) .jmHome3 .feature,
+:is(body,#wikibody) .jmHome3 .feature>div[aria-live]{display:contents}
+:is(body,#wikibody) .jmHome3 .record{grid-row:1/4;grid-column:1}
+:is(body,#wikibody) .jmHome3 .featuretop,
+:is(body,#wikibody) .jmHome3 #jmh3-song,
+:is(body,#wikibody) .jmHome3 #jmh3-release{grid-column:2;margin-left:5px}
+:is(body,#wikibody) .jmHome3 .featuretop{gap:4px 9px;justify-content:space-between}
+:is(body,#wikibody) .jmHome3 #jmh3-dailyHeading{font-size:14px;gap:6px}
+:is(body,#wikibody) .jmHome3 time{font-size:12px;letter-spacing:0}
+:is(body,#wikibody) .jmHome3 #jmh3-song{font-size:clamp(21px,5.8cqw,26px);margin-block:-5px 0;line-height:1.35}
+:is(body,#wikibody) .jmHome3 #jmh3-release{font-size:13px;margin-top:-7px}
+:is(body,#wikibody) .jmHome3 #jmh3-by,
+:is(body,#wikibody) .jmHome3 #jmh3-line{grid-column:1/-1;margin:0}
+:is(body,#wikibody) .jmHome3 #jmh3-by{font-size:13px;gap:5px 14px}
+:is(body,#wikibody) .jmHome3 #jmh3-by span{gap:5px}
+:is(body,#wikibody) .jmHome3 #jmh3-by .tag{font-size:14px}
+:is(body,#wikibody) .jmHome3 #jmh3-line{font-size:14px;line-height:1.75}
+:is(body,#wikibody) .jmHome3 .actions{padding:9px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+:is(body,#wikibody) .jmHome3 .actions>*{font-size:12px;line-height:1.5;gap:5px;flex-direction:column;justify-content:center;min-height:54px;letter-spacing:-.03em}
+:is(body,#wikibody) .jmHome3 .actions i{font-size:16px}
+:is(body,#wikibody) .jmHome3 .actions>*+*{border-left:1px solid #d1dddd}
+:is(body,#wikibody) .jmHome3 #jmh3-resetDay{grid-column:1/-1;border:none;flex-direction:row;min-height:32px;margin-top:4px}
+:is(body,#wikibody) .jmHome3 .filters{margin:9px 0 16px;flex-wrap:wrap;gap:6px}
+:is(body,#wikibody) .jmHome3 #jmh3-series{gap:12px}
+:is(body,#wikibody) .jmHome3 #jmh3-series button{font-size:14px;padding:6px 1px 9px}
+:is(body,#wikibody) .jmHome3 #jmh3-total{font-size:12px}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf{grid-template-columns:repeat(3,1fr);gap:15px 12px}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf a{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf img{margin:0 0 7px}
+:is(body,#wikibody) .jmHome3 #jmh3-shelf span{font-size:12px}
+:is(body,#wikibody) .jmHome3 #jmh3-library .more{max-width:9em;text-align:right}
+:is(body,#wikibody) .jmHome3 .copyright{margin-top:16px;text-align:center}
+:is(body,#wikibody) .jmHome3 .team{grid-template-columns:1fr;padding:15px 0;gap:14px}
+:is(body,#wikibody) .jmHome3 .team>div+div{padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+:is(body,#wikibody) .jmHome3 .team>div>div{flex-direction:row;gap:10px 15px}
+:is(body,#wikibody) .jmHome3 .team h3{margin-bottom:8px}
+:is(body,#wikibody) .jmHome3 .person{gap:5px;font-size:14px}
+:is(body,#wikibody) .jmHome3 .person button{height:34px;padding:0 9px}
+:is(body,#wikibody) .jmHome3 .intro{font-size:15px;padding-block:15px}
+:is(body,#wikibody) .jmHome3 .notice{display:block;padding:15px;font-size:14px}
+:is(body,#wikibody) .jmHome3 .notice .jhLabel{border:0;margin-bottom:6px}
+:is(body,#wikibody) .jmHome3 summary{font-size:14px;padding:14px 0}
+:is(body,#wikibody) .jmHome3 .jhFooter{font-size:13px;gap:12px}
+:is(body,#wikibody) .jmHome3 .jhFooter .jhBrand{font-size:15px}
+}
+@container(max-width:355px){
+:is(body,#wikibody) .jmHome3 .updates small{font-size:11px}
+:is(body,#wikibody) .jmHome3 .kicker{font-size:10px}
+:is(body,#wikibody) .jmHome3 .sleeves{width:126cqw}
+:is(body,#wikibody) .jmHome3 .wall{left:39%}
+:is(body,#wikibody) .jmHome3 .hero-text .jhSubtitle{font-size:12px}
+:is(body,#wikibody) .jmHome3 #jmh3-total{width:100%;text-align:right;margin-block:0 5px}
+:is(body,#wikibody) .jmHome3 #jmh3-library .more,
+:is(body,#wikibody) .jmHome3 #jmh3-staff .more{max-width:8em;font-size:12px;text-align:right}
+:is(body,#wikibody) .jmHome3 .actions>*{font-size:11px}
+:is(body,#wikibody) .jmHome3 .jhFooter{flex-wrap:wrap}
+}
+@media(max-width:600px){
+:is(body,#wikibody) .jmHome3 #jmh3-results{padding:10px 14px 14px;max-height:95dvh}
+:is(body,#wikibody) .jmHome3 .hit{grid-template-columns:46px 1fr;gap:3px 12px;padding-block:9px;font-size:15px}
+:is(body,#wikibody) .jmHome3 .hit img{grid-row:1/3}
+:is(body,#wikibody) .jmHome3 .attribution{grid-column:2;max-width:none;text-align:left}
+:is(body,#wikibody) .jmHome3 .hit .tag{font-size:13px;line-height:1.6}
+:is(body,#wikibody) .jmHome3 .caution{font-size:12px}
+:is(body,#wikibody) .jmHome3 .suggestions{gap:7px}
+:is(body,#wikibody) .jmHome3 .suggestions button{padding:5px 8px}
+}
+:is(body,#wikibody) .jmHome3 .disc{background:radial-gradient(circle,#ecf5f5 9%,#a6afb4 9.4%,#eceeed 10%,#e1e7e7ac 15%,#acb7bb 15.6%,#fafafa 16.8%,transparent 17%,transparent 66%,#fafafacc 67%,#b1b7b8 68%,#e7e8e7 70%),repeating-radial-gradient(#b4bbbc28 0 .7px,#f8faf749 .85px 1.5px),conic-gradient(from 6deg,#97a4ab,#cedbe6 9%,white 13%,#ffebc4 15%,#fcfbf9 17%,#aebbc0 24%,#acb7c0 29%,#e1efe8 35%,#fbfcfc 39%,#c4c7d8 42%,#97a7ac 50%,#ece6ea 61%,#fff 71%,#a2b2ba 89%,#909ea4)}
+@container(max-width:615px){
+:is(body,#wikibody) .jmHome3 .longlink{display:none}
+:is(body,#wikibody) .jmHome3 .hero-text .jhSubtitle{max-width:15em}
+:is(body,#wikibody) .jmHome3 .articles p{line-height:1.6}
+:is(body,#wikibody) .jmHome3 .articles h3{text-wrap:balance}
+:is(body,#wikibody) .jmHome3 .sleeves{left:59%}
+:is(body,#wikibody) .jmHome3 #jmh3-library .more,
+:is(body,#wikibody) .jmHome3 #jmh3-staff .more{max-width:none;white-space:nowrap}
+}
+@container(max-width:355px){
+:is(body,#wikibody) .jmHome3 .filters{justify-content:space-between;align-items:baseline}
+:is(body,#wikibody) .jmHome3 #jmh3-total{width:auto;font-size:11px;margin:0}
+:is(body,#wikibody) .jmHome3 #jmh3-series{gap:9px}
+:is(body,#wikibody) .jmHome3 #jmh3-series button{font-size:13px}
+:is(body,#wikibody) .jmHome3 .articles p{font-size:13px}
+:is(body,#wikibody) .jmHome3 .find input{padding-inline:8px}
+:is(body,#wikibody) .jmHome3 .find input::placeholder{font-size:13px}
+:is(body,#wikibody) .jmHome3 .kicker{font-size:clamp(10px,3.25cqw,12px)}
+}
+@container(min-width:356px) and (max-width:410px){
+:is(body,#wikibody) .jmHome3 .find input{padding-inline:9px}
+:is(body,#wikibody) .jmHome3 .find input::placeholder{font-size:14px}
+}
+
+/* 06 お知らせと交流欄 */
+:is(body,#wikibody) .jmHome3 .renew{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:32px;background:#f3f8f8;padding:15px 14px 15px 21px;color:#32454b;font-size:14px;line-height:1.8}
+:is(body,#wikibody) .jmHome3 .renew .jhLabel{color:var(--teal);font-size:15px}
+:is(body,#wikibody) .jmHome3 .renew .jhLabel i{color:var(--orange);margin-right:9px}
+:is(body,#wikibody) .jmHome3 .renew button{width:32px;height:32px;color:#516168;font-size:18px}
+:is(body,#wikibody) .jmHome3 .renew+.digest{margin-top:30px}
+:is(body,#wikibody) .jmHome3 #jmh3-today{margin-top:var(--gap)}
+:is(body,#wikibody) .jmHome3 .copyright{font-size:13px;margin-top:19px}
+:is(body,#wikibody) .jmHome3 .copyright span{white-space:nowrap}
+:is(body,#wikibody) .jmHome3 .team>div>div{column-gap:1.65cqw}
+:is(body,#wikibody) .jmHome3 .community{display:grid;grid-template-columns:1fr 1.48fr;gap:4cqw}
+:is(body,#wikibody) .jmHome3 .community>div{min-width:0}
+:is(body,#wikibody) .jmHome3 .community .jhQuestion,
+:is(body,#wikibody) .jmHome3 .jhChatLead{margin:18px 0 15px;font-size:16px;line-height:1.75}
+:is(body,#wikibody) .jmHome3 .extras{border-top:1px solid var(--line);margin-top:var(--gap)}
+:is(body,#wikibody) .jmHome3 .credit{font-weight:bold;color:var(--teal);font-size:14px}
+@container(max-width:990px){
+:is(body,#wikibody) .jmHome3 .renew{grid-template-columns:1fr auto;gap:3px 8px;padding:10px 15px 15px}
+:is(body,#wikibody) .jmHome3 .renew p{grid-column:1/-1}
+:is(body,#wikibody) .jmHome3 .renew button{grid-area:1/2}
+:is(body,#wikibody) .jmHome3 .community{grid-template-columns:1fr 1.25fr}}
+@container(max-width:800px){
+:is(body,#wikibody) .jmHome3 .community{grid-template-columns:1fr;gap:30px}
+:is(body,#wikibody) .jmHome3 .renew{margin-top:22px}
+:is(body,#wikibody) .jmHome3 .renew+.digest{margin-top:24px}
+:is(body,#wikibody) .jmHome3 .copyright{font-size:12px}
+:is(body,#wikibody) .jmHome3 .copyright span{display:block}
+:is(body,#wikibody) .jmHome3 .team>div>div{column-gap:14px}}
+@container(max-width:480px){
+:is(body,#wikibody) .jmHome3 .posting{gap:8px}
+:is(body,#wikibody) .jmHome3 .posting button{padding:0 16px}
+:is(body,#wikibody) .jmHome3 .previewNote{text-align:left;padding:10px}
+:is(body,#wikibody) .jmHome3 .community .jhQuestion,
+:is(body,#wikibody) .jmHome3 .jhChatLead{font-size:15px;margin:14px 0}
+:is(body,#wikibody) .jmHome3 .renew{margin-top:16px}
+:is(body,#wikibody) .jmHome3 .balance{flex-wrap:wrap;gap:4px}
+:is(body,#wikibody) .jmHome3 .posting i{display:none}}
+@container(max-width:615px){
+:is(body,#wikibody) .jmHome3 #jmh3-song{font-size:clamp(18px,5.35cqw,26px);text-wrap:balance}
+:is(body,#wikibody) .jmHome3 .renew p{line-height:1.7}}
+
+/* 07 標準 vote2・pcomment と補足調整 */
+:is(body,#wikibody) .jmHome3 .jhRenew .jhLabel,
+:is(body,#wikibody) .jmHome3 .jhNotice .jhLabel,
+:is(body,#wikibody) .jmHome3 .jhQuestion{font-weight:700}
+:is(body,#wikibody) .jmHome3 .jhRenew .jhLabel,
+:is(body,#wikibody) .jmHome3 .jhNotice .jhLabel{display:flex;align-items:center}
+:is(body,#wikibody) .jmHome3 .jhQuestion,
+:is(body,#wikibody) .jmHome3 .jhChatLead{margin:18px 0 15px;font-size:15px}
+:is(body,#wikibody) .jmHome3 .jhFine{margin-top:12px;font-size:13px;color:var(--muted)}
+:is(body,#wikibody) .jmHome3 .jhBallot,
+:is(body,#wikibody) .jmHome3 .jhThread{font-size:15px;line-height:1.7;overflow-wrap:anywhere;max-width:100%;overflow-x:auto}
+:is(body,#wikibody) .jmHome3 :is(.jhThread,.jhBallot) form{width:100%;max-width:100%;color:inherit}
+:is(body,#wikibody) .jmHome3 :is(.jhThread,.jhBallot) table{width:100%;border-collapse:collapse;table-layout:auto}
+:is(body,#wikibody) .jmHome3 .jhBallot :is(td,th){border-bottom:1px solid var(--line);padding:8px 5px;text-align:center;font-size:14px;line-height:1.5;vertical-align:middle;background:white;color:var(--ink)}
+:is(body,#wikibody) .jmHome3 .jhBallot :is(td,th):first-child{text-align:left;font-weight:600}
+:is(body,#wikibody) .jmHome3 .jhBallot th{background:var(--pale);color:var(--muted)}
+:is(body,#wikibody) .jmHome3 .jhBallot tr:hover td{background:#f3f9f9}
+:is(body,#wikibody) .jmHome3 .jhThread ul{padding:0 0 0 1em;list-style:disc}
+:is(body,#wikibody) .jmHome3 .jhThread li{margin:6px 0;line-height:1.65}
+:is(body,#wikibody) .jmHome3 .jhThread a{color:var(--teal);text-decoration:underline}
+:is(body,#wikibody) .jmHome3 .jhThread textarea,
+:is(body,#wikibody) .jmHome3 .jhThread input[type=text],
+:is(body,#wikibody) .jmHome3 .jhThread input:not([type]){max-width:100%;width:100%;padding:8px 10px;border:1px solid #aec3c3;border-radius:0;font:inherit;font-size:16px;background:white;margin:4px 0;box-sizing:border-box}
+:is(body,#wikibody) .jmHome3 .jhThread textarea{min-height:85px;resize:vertical}
+:is(body,#wikibody) .jmHome3 .jhThread input[type=radio]{appearance:auto;width:auto;margin:0 5px;accent-color:var(--teal)}
+:is(body,#wikibody) .jmHome3 :is(.jhThread,.jhBallot) :is(input[type=submit],input[type=button],button){padding:7px 14px;min-height:36px;max-width:100%;border:0;background:var(--teal);color:white;font-size:14px;font-weight:bold;cursor:pointer;white-space:normal}
+:is(body,#wikibody) .jmHome3 :is(.jhThread,.jhBallot) :is(input[type=submit],input[type=button],button):hover{background:#005d60}
+:is(body,#wikibody) .jmHome3 .jhBallot input[type=submit]{min-width:58px}
+:is(body,#wikibody) .jmHome3 .jhThread input[type=submit]{margin:5px 0}
+:is(body,#wikibody) .jmHome3 .jhExtra .jhCredit{padding:0 12px 14px;font-weight:bold;color:var(--teal);font-size:14px}
+:is(body,#wikibody) .jmHome3 .jhCopyright{font-size:13px;text-align:right;color:var(--muted);margin:12px 0 0}
+:is(body,#wikibody) .jmHome3 .jhFooter{flex-wrap:wrap}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhMore{flex-shrink:0}
+:is(body,#wikibody) .jmHome3 .jhKicker a{color:inherit}
+:is(body,#wikibody) .jmHome3 .jhIntro .jhPara+.jhPara{margin-top:4px}
+:is(body,#wikibody) .jmHome3 #jmh3-results{margin:auto;inset:0;overflow:auto}
+:is(body,#wikibody) .jmHome3 #jmh3-results:not([open]){display:none}
+:is(body,#wikibody) .jmHome3 #jmh3-results .hit img{height:auto}
+:is(body,#wikibody) .jmHome3 #jmh3-results .hit{padding:12px 5px}
+@container(max-width:615px){
+:is(body,#wikibody) .jmHome3 .jhHeading{padding-bottom:10px}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhLabel{font-size:clamp(17px,4.85cqw,21px);gap:7px}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhMore a{font-size:12px}
+:is(body,#wikibody) .jmHome3 .jhStaff .jhMore,
+:is(body,#wikibody) .jmHome3 .jhLibrary .jhMore{max-width:9em;text-align:right;line-height:1.2}
+:is(body,#wikibody) .jmHome3 .jhRights{display:block}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhMore a{white-space:nowrap}
+:is(body,#wikibody) .jmHome3 .jhStaff .jhMore,
+:is(body,#wikibody) .jmHome3 .jhLibrary .jhMore{max-width:none}
+:is(body,#wikibody) .jmHome3 .jhThread input[type=text]{max-width:100%}
+:is(body,#wikibody) .jmHome3 .jhCopyright{text-align:center;font-size:12px}
+:is(body,#wikibody) .jmHome3 .jhRenew .jhLabel{font-size:14px}
+:is(body,#wikibody) .jmHome3 .jhBallot td{font-size:13px}
+:is(body,#wikibody) .jmHome3 .jhThread{font-size:14px}
+:is(body,#wikibody) .jmHome3 .jhWordmark{margin:.2em 0}
+:is(body,#wikibody) .jmHome3 .jhFooter{gap:10px}
+}
