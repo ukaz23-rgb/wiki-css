@@ -5090,5 +5090,82 @@ body:has(.jmHome3) .jmhDirectGuide {
   text-underline-offset: 3px;
 }
 
+/* jdkManiacs サイドメニュー 1.0 ｜ 末尾に追記 */
+/* 更新時刻、メニューに取り込まれた補助ページの案内 */
+.jmMenu .jmsRev, .jmsSources, .jmMenu .jmsResults[hidden],
+.jmsAddon .jmsHelper { display: none !important; }
+
+/* 未読。件数や開閉矢印には触れない */
+:is(body,#menu) .jmMenu .jmsDot {
+  display: inline-block !important;
+  width: 7px; height: 7px; flex: 0 0 7px;
+  margin: 0 0 2px 7px;
+  border-radius: 50%;
+  background: #e58a12;
+  vertical-align: middle;
+  pointer-events: none;
+}
+:is(body,#menu) .jmMenu .jmFold.jmsPending::before { color: #ae5d00; font-weight: 700; }
+:is(body,#menu) .jmMenu .jmFold.jmsPending {
+  background: radial-gradient(circle at calc(100% - 51px) calc(var(--jm-inset) + var(--jm-h)/2),#e58a12 3px,transparent 4px);
+}
+
+/* ロゴ下の検索欄 */
+:is(body,#menu) .jmMenu .jmsBox { margin: 0 0 15px; position: relative; }
+:is(body,#menu) .jmMenu .jmsField {
+  display: flex; align-items: center; gap: 9px;
+  padding: 0 10px; border: 1px solid #b8c8c9; background: #fff;
+  color: #007a7c; font-size: 14px;
+}
+:is(body,#menu) .jmMenu .jmsField:focus-within {
+  border-color: #007a7c; box-shadow: inset 0 0 0 1px #007a7c;
+}
+:is(body,#menu) .jmMenu .jmsField input.jmsInput {
+  display: block; flex: 1 1 auto; min-width: 0; width: 100%; height: 39px;
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+  outline: none !important; box-shadow: none; color: #152528;
+  font: 400 14px/1.4 Arial,"Noto Sans JP",Meiryo,sans-serif;
+}
+:is(body,#menu) .jmMenu .jmsInput::placeholder { color: #64777b; opacity: 1; }
+:is(body,#menu) .jmMenu .jmsBox + .jmQuick { border-top: 0; padding-top: 0; }
+
+/* 候補はメニューでは欄の直下、トップではヘッダーの外側に重ねる */
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults {
+  display: block; width: 100%; max-height: min(355px,48vh);
+  max-height: min(355px,48dvh); overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; border: 1px solid #bccfce; border-top: 0;
+  box-sizing: border-box; text-align: left;
+}
+:is(body,#wikibody) .jmHome3 { position: relative; }
+:is(body,#wikibody) .jmHome3 > .jmsResults {
+  position: absolute; z-index: 30; box-shadow: 0 6px 14px #0b30321a;
+}
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults .jmsOption {
+  display: grid; align-items: start; grid-template-columns: 34px minmax(0,1fr);
+  column-gap: 9px; min-height: 43px; padding: 10px;
+  text-align: left; border: 0; border-bottom: 1px solid #e2e9e9;
+  text-decoration: none; color: #172427; cursor: pointer; background: #fff;
+  font: 14px/1.55 Arial,"Noto Sans JP",Meiryo,sans-serif;
+}
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults .jmsOption:last-child { border-bottom: 0; }
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults .jmsOption:is(:hover,[aria-selected=true]) {
+  background: #ebf7f6; color: #005e60; box-shadow: inset 3px 0 #00868a;
+}
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults .jmsType {
+  background: #e4f4f2; color: #006c6e; font-size: 11px; font-weight: 700;
+  text-align: center; line-height: 20px; margin-top: 1px;
+}
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults [data-kind="楽曲"] { color: #874900; background: #fff2de; }
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults [data-kind="人物"] { color: #524278; background: #f1edf9; }
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults .jmsCopy { min-width: 0; overflow-wrap: anywhere; }
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults .jmsTitle { display: block; font-weight: 700; }
+:is(body,#menu,#wikibody) :is(.jmMenu,.jmHome3) .jmsResults .jmsMeta {
+  display: block; margin-top: 2px; color: #52656a; font-size: 12px; line-height: 1.5;
+}
+:is(body,#menu) .jmMenu .jmsResults .jmsEmpty { display: block; padding: 12px; color: #52656a; font-size: 13px; }
+@media (max-width: 760px), (pointer: coarse) {
+  :is(body,#menu) .jmMenu .jmsField input.jmsInput { font-size: 16px; height: 43px; }
+  :is(body,#menu) .jmMenu .jmsInput::placeholder { font-size: 13px; }
+}
 
 
