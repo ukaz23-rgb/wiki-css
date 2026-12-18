@@ -5169,3 +5169,343 @@ body:has(.jmHome3) .jmhDirectGuide {
 }
 
 
+/* ============================================================
+   jdkManiacs ｜ 137　2026年入社サウンドクリエイター
+   style.css 末尾に追記。共通の jmabout と kx5page を利用。
+   ============================================================ */
+
+/* 01　記事幅・アットウィキの自動段落 */
+:is(body,#wikibody) .jmInterview26 {
+  max-width: 1280px;
+  min-width: 0;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmInterview26 :is(.ivPair,.ivProfile,.ivRow,.ivMeta,.ivIndex,.ivNote,.ivFoot) > p { display: contents; }
+:is(body,#wikibody) .jmInterview26 :is(.ivPair,.ivProfile,.ivRow,.ivMeta,.ivIndex,.ivNote,.ivFoot) > p > br,
+:is(body,#wikibody) .jmInterview26 :is(.ivFoot,.ivPair,.ivProfile,.ivRow,.ivIndex,.ivMeta) > br { display: none; }
+:is(body,#wikibody) .jmInterview26 .ivArt :is(p,a,span,div) { display: block; margin: 0; padding: 0; border: 0; background: none; line-height: 0; }
+:is(body,#wikibody) .jmInterview26 .ivArt img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  margin: 0 auto;
+}
+:is(body,#wikibody) .jmInterview26 .ivArt :is(a,span)::after { content: none; }
+:is(body,#wikibody) .jmInterview26 .ivLink a:any-link { font: inherit; color: inherit; background: none; padding: 0; }
+:is(body,#wikibody) .jmInterview26 .ivLink a::after { content: none; }
+:is(body,#wikibody) .jmInterview26 .ivBreak { display: block; }
+:is(body,#wikibody) .jmInterview26 .ivIndex :is(a,span):is([name],[id]) { color: inherit; font: inherit; }
+:is(body,#wikibody) .jmInterview26 .ivVoice p { font: inherit; color: inherit; }
+
+/* 02　ヘッダー・目次・導入 */
+:is(body,#wikibody) .jmInterview26 .jm26 {
+  max-width: 1280px;
+  --link: #006e71;
+  --sub: #4d5d61;
+  --rule: #dbe3e4;
+  --teal: #007e80;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5hero {
+  padding: 0 1.8%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 56% 44%;
+  background: white;
+  align-items: center;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5hero:before { display: none; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5intro { width: 100%; padding: 3.2cqw 0 3.3cqw; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5kicker { font-size: clamp(13px,1.14cqw,15px); letter-spacing: .08em; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5intro h2 {
+  font-size: clamp(30px,4.26cqw,56px);
+  line-height: 1.25;
+  margin: .32em 0 .45em;
+  letter-spacing: -.035em;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivArt {
+  display: block;
+  width: 95%;
+  height: auto;
+  justify-self: center;
+  margin: 2.1cqw 0;
+  filter: contrast(1.035);
+}
+:is(body,#wikibody) .jmInterview26 .jm26 :is(.ivMeta,.ivMeta .ivDate,.ivLink,.ivIndex) { display: flex; align-items: center; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta {
+  font-size: clamp(13px,1.15cqw,15px);
+  color: var(--sub);
+  gap: 1.3em;
+  line-height: 1.3;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta .ivDate {
+  gap: .6em;
+  border-right: 1px solid #c7d1d2;
+  padding-right: 1.3em;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLink {
+  color: var(--link);
+  font-size: 14px;
+  gap: .55em;
+  white-space: nowrap;
+  font-weight: 600;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLink i { font-size: .81em; color: #c87000; }
+:is(body,#wikibody) .jmInterview26 .jm26 :is(.ivLink a):hover { text-decoration: underline; text-underline-offset: 4px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5nav li { min-height: 42px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivIntro {
+  padding: clamp(21px,2.1cqw,28px) 0 clamp(23px,2.35cqw,31px);
+  line-height: 1.9;
+  font-size: clamp(15px,1.32cqw,17px);
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivNote {
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 9px;
+  display: flex;
+  gap: 8px;
+  line-height: 1.75;
+  align-items: baseline;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivNote i { color: var(--teal); font-size: .94em; }
+
+/* 03　共通の5項目を左右で比較 */
+:is(body,#wikibody) .jmInterview26 .jm26 .ivPair {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: 4.5cqw;
+  position: relative;
+  margin-bottom: 3.4cqw;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivPair:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid var(--rule);
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile {
+  --accent: #008083;
+  --tint: #f1f8f7;
+  min-width: 0;
+  scroll-margin-top: 16px;
+  outline: none;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile:nth-child(2 of .ivProfile) { --accent: #b86100; --tint: #fcf7ee; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivIndex {
+  gap: 10px;
+  font: 700 12px/1.3 Arial,sans-serif;
+  letter-spacing: .124em;
+  color: var(--accent);
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivIndex .ivNo {
+  font-size: 29px;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivIndex .ivLink {
+  margin-left: auto;
+  font: 600 13px/1.5 Arial,"Noto Sans CJK JP",sans-serif;
+  letter-spacing: 0;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 h3 {
+  margin: 0;
+  gap: 8px;
+  font-size: clamp(20px,2.03cqw,26px);
+  letter-spacing: 0;
+  line-height: 1.45;
+  padding-bottom: 12px;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile h3 { margin-top: 8px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivDesc {
+  padding: 15px 0 18px;
+  line-height: 1.83;
+  font-size: clamp(15px,1.29cqw,17px);
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivRow {
+  display: grid;
+  grid-template-columns: minmax(7.2em,21%) minmax(0,1fr);
+  gap: 1.2cqw;
+  border-top: 1px solid var(--rule);
+  padding: 14px 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivTerm {
+  font-weight: 700;
+  color: #222b2e;
+  letter-spacing: -.02em;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivText { margin: 0; color: #354146; }
+
+/* 04　詳細は openclose に任せ、ラベルと矢印のみ装飾 */
+:is(body,#wikibody) .jmInterview26 .ivMore {
+  position: relative;
+  --iv-height: 54px;
+  border-top: 1px solid #ccd8da;
+}
+:is(body,#wikibody) .jmInterview26 .ivMore :is(div,p,span,fieldset):not(.ivRow,.ivRow *) {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+:is(body,#wikibody) .jmInterview26 .ivMore :is(a,button,summary,[role="button"],span[onclick],.plugin_openclose_b):not(.ivRow *,:has(a,button,summary,[role="button"],span[onclick])) {
+  display: flex !important;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--iv-height);
+  padding: 10px 28px 10px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ccd8da !important;
+  background: transparent !important;
+  font: 700 14px/1.5 Arial,"Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif !important;
+  color: #006e71 !important;
+  white-space: normal;
+  text-align: left;
+  text-decoration: none !important;
+  list-style: none;
+  cursor: pointer;
+}
+:is(body,#wikibody) .jmInterview26 .ivMore :is(a,button,summary,[role="button"],span[onclick],.plugin_openclose_b):hover { background-color: #f5fafa !important; }
+:is(body,#wikibody) .jmInterview26 .ivMore :is(a,button,summary,.plugin_openclose_b)::after { content: none !important; }
+:is(body,#wikibody) .jmInterview26 .ivMore summary::-webkit-details-marker { display: none; }
+:is(body,#wikibody) .jmInterview26 .ivMore::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--iv-height) / 2);
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border: solid #006e71;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(225deg);
+  pointer-events: none;
+}
+:is(body,#wikibody) .jmInterview26 .ivMore:has(
+  :is([style*="display: none" i],[style*="display:none" i],[hidden]) .ivRow,
+  [aria-expanded="false"], details:not([open])
+)::after { transform: translateY(-75%) rotate(45deg); }
+:is(body,#wikibody) .jmInterview26 .ivMore .ivRow:first-of-type { border-top: 0; }
+
+/* 05　感想・サウンド制作・ページ下部 */
+:is(body,#wikibody) .jmInterview26 .jm26 .ivVoice {
+  margin-top: 18px;
+  background: var(--tint);
+  font-size: 15px;
+  padding: 16px 20px;
+  line-height: 1.85;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivVoice i { color: var(--accent); margin-right: .5em; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivVoice .ivLabel {
+  display: block;
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5note { padding: 24px 0; }
+:is(body,#wikibody) .jmInterview26 .jm26 h3+.kx5note { border-top: 0; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5detail .para+.para { margin-top: .7em; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5detail { font-size: 16px; }
+:is(body,#wikibody) .jmInterview26 .ivFoot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #556268;
+  padding: 18px 0 32px;
+  border-top: 1px solid var(--rule);
+}
+:is(body,#wikibody) .jmInterview26 .ivFoot a { color: #006e71; }
+
+/* 06　記事の表示幅に合わせて段組みを切り替え */
+@container (min-width:881px){
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 9;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivVoice { align-self: start; }
+}
+@container (max-width:1040px){
+:is(body,#wikibody) .jmInterview26 .jm26  .ivBreak { display: inline; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivRow { grid-template-columns: 1fr; gap: 4px; }
+}
+@container (max-width:880px){
+:is(body,#wikibody) .jmInterview26 .jm26 .ivPair { display: block; margin-bottom: 35px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile+.ivProfile { margin-top: 36px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivPair:before { content: none; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5nav li { font-size: 14px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivIndex { font-size: 12px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5detail { font-size: 15px; }
+}
+@container (min-width:590px) and (max-width:880px){
+:is(body,#wikibody) .jmInterview26 .jm26 .ivRow { grid-template-columns: 22% 1fr; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta { font-size: 12px; gap: 8px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta .ivDate { padding-right: 8px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta .ivLink { font-size: 12px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5intro { text-align: left; padding: 26px 0; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5kicker { justify-content: start; }
+}
+@container (max-width:589px){
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5hero {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivArt { width: min(69%,274px); margin: 17px auto 12px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5intro { text-align: center; padding: 0 0 22px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5intro h2 {
+  font-size: clamp(22px,8.32cqw,38px);
+  letter-spacing: -.05em;
+  line-height: 1.3;
+  margin: .33em 0 .52em;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5kicker { font-size: 12px; letter-spacing: .045em; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta {
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta .ivDate { padding-right: 10px; gap: 5px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta,:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta .ivLink { font-size: clamp(11px,3.45cqw,13px); }
+:is(body,#wikibody) .jmInterview26 .jm26 .kx5nav li {
+  font-size: clamp(12px,3.62cqw,14px);
+  gap: 6px;
+  min-height: 44px;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 h3 { font-size: clamp(17px,5.55cqw,22px); letter-spacing: -.025em; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivDesc { padding: 13px 0; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivVoice { padding: 14px 16px; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivIndex .ivNo { font-size: 25px; }
+:is(body,#wikibody) .jmInterview26 .ivFoot { font-size: 12px; }
+}
+:is(body,#wikibody) .jmInterview26 .jm26 h3 .ivKeep { display: inline-block; white-space: nowrap; }
+:is(body,#wikibody) .jmInterview26 .jm26 h3:has(.ivKeep) :is(a,span):has(.ivKeep) { text-wrap: balance; }
+@container(max-width:288px){:is(body,#wikibody) .jmInterview26 .jm26 h3 .ivKeep{white-space:normal}}
+
+:is(body,#wikibody) .jmInterview26 .ivFoot {
+  display: flex;
+  align-items: center;
+  font-family: Arial,"Noto Sans JP",Meiryo,sans-serif;
+}
+:is(body,#wikibody) .jmInterview26 .ivFoot a:any-link { color: #006e71; text-decoration: none; }
+:is(body,#wikibody) .jmInterview26 .ivFoot a:hover { text-decoration: underline; }
+:is(body,#wikibody) .jmInterview26 .jm26 h3:has(.ivKeep) { margin-top: 0; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile:has(:target) h3 { border-color: var(--accent); }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivNote :is(.fa-solid,.fa-regular) { flex: none; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLink :is(.fa-solid,.fa-regular) { color: #c87000; }
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLabel :is(.fa-solid,.fa-regular) { margin-right: .5em; color: inherit; }
+@container (max-width: 680px) and (min-width: 590px) {
+  :is(body,#wikibody) .jmInterview26 .jm26 .kx5intro h2 { font-size: 4.5cqw; }
+}
+@container (max-width: 350px) {
+  :is(body,#wikibody) .jmInterview26 .ivMore { --iv-height: 64px; }
+  :is(body,#wikibody) .jmInterview26 .jm26 .kx5nav li { gap: 4px; letter-spacing: 0; }
+}
+/* 137　2026年入社サウンドクリエイター　ここまで */
