@@ -4080,6 +4080,38 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 
 /* ===== ハイレゾのススメ ｜ 103 専用 終了 ===== */
 
+/* jdkManiacsについて ｜ 3枚共通の著作権表記 */
+:is(body,#wikibody) .jmabout .kx5hero .stack:has(img)::after {
+  content: "© Nihon Falcom Corporation";
+  position: absolute;
+  top: calc(21.05cqw + 10px);
+  left: 21.15cqw;
+  transform: translateX(-50%);
+  color: #59666c;
+  font: 400 11px/15px Arial, sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 縦並びでは中央ジャケットの下端に合わせる */
+@container (max-width: 760px) {
+  :is(body,#wikibody) .jmabout .kx5hero .stack:has(img) {
+    margin-bottom: 10px;
+  }
+  :is(body,#wikibody) .jmabout .kx5hero .stack:has(img)::after {
+    top: calc(50% + min(14.018cqw, 77.4px) + 9px);
+    left: 50%;
+  }
+}
+
+/* ヘッダーに画像があるときだけ、末尾の重複表記を隠す */
+:is(body,#wikibody) .jmabout:has(.kx5hero .stack img) .credits .credit {
+  display: none;
+}
+:is(body,#wikibody) .jmabout .credits a[href*="#jmatop"] {
+  margin-left: auto;
+}
 
 
 
