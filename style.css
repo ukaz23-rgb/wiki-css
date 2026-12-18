@@ -5014,3 +5014,81 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
     padding: 9px 0 !important;
   }
 }
+/* jdkManiacs トップページ v3.4 ｜ 07 の後に追記 */
+
+/* 推測について。アイコンを含まない本文に限定し、斜体用の余白も解除 */
+:is(body,#wikibody) .jmHome3 .jhNotice .jhPara :is(i,em,b,strong,.jhDisclaimer) {
+  color: #000 !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  background: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+}
+
+/* 雑談・コメント。折り返しを本文の先頭に合わせ、行頭の中点だけを残す */
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) {
+  margin: 0 0 15px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  list-style: none !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) > li,
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) > li + li {
+  display: block !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 3px 0 3px 1.1em !important;
+  border: 0 !important;
+  background: none !important;
+  list-style: none !important;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(ul,ol) > li::before {
+  content: "・" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 3px auto auto 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  width: 1em !important;
+  height: auto !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  transform: none !important;
+}
+
+/* 3つの補助ページの共通案内。既存の #include_cache は .jmHome3 の後にある */
+.jmHome3 .jmhDirectGuide,
+.jmHome3 ~ .jmhDirectGuide,
+.jmHome3 ~ * .jmhDirectGuide {
+  display: none !important;
+}
+body:has(.jmHome3) .jmhDirectGuide {
+  display: none !important;
+}
+:is(body,#wikibody) .jmhDirectGuide {
+  margin: 14px 0 20px;
+  color: #233239;
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmhDirectGuide .jmhGuideLink {
+  display: block;
+  margin-top: 12px;
+}
+:is(body,#wikibody) .jmhDirectGuide .jmhGuideLink a[href] {
+  color: #007678 !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+
+
