@@ -5508,4 +5508,154 @@ body:has(.jmHome3) .jmhDirectGuide {
   :is(body,#wikibody) .jmInterview26 .ivMore { --iv-height: 64px; }
   :is(body,#wikibody) .jmInterview26 .jm26 .kx5nav li { gap: 4px; letter-spacing: 0; }
 }
+/* jdkManiacs ｜ 137　2026年入社サウンドクリエイター　v1.1
+   既存の専用CSSを残し、style.css の末尾に追記。
+   本文は同時に v1.1 へ。日付・外部リンク・感想のアイコンはここで描画。 */
+
+/* 01　実ページでは項目名と本文などが無名の div にまとめられる。
+   対象を直下のラッパーに限定してグリッドと flex に参加させる。
+   開閉プラグインやその非表示領域には適用しない。 */
+:is(body,#wikibody) .jmInterview26 :is(.ivRow,.ivIndex,.ivMeta,.ivNote,.ivFoot) > div:not([class]),
+:is(body,#wikibody) .jmInterview26 :is(.ivRow,.ivIndex,.ivMeta,.ivNote,.ivFoot) > div[class=""] {
+  display: contents;
+}
+
+/* 02　左右の列はそれぞれ親幅の中で縮める。共通5項目の高さは従来どおり揃える。 */
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile {
+  grid-template-columns: minmax(0,1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 :is(.ivProfile > *,.ivRow,.ivText,.ivTerm,.ivExtra,.ivMore,.ivVoice,.ivDesc,.ivIndex,.ivMeta,.ivLink,.ivArt) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivRow :is(.ivTerm,.ivText) {
+  display: block;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivRow {
+  grid-template-columns: minmax(7.2em,21%) minmax(0,1fr);
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivIndex {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivMeta {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLink {
+  white-space: normal;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLink a:any-link {
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivProfile ~ .ivProfile {
+  --accent: #b86100;
+  --tint: #fcf7ee;
+}
+@container (max-width:1040px) {
+  :is(body,#wikibody) .jmInterview26 .jm26 .ivRow {
+    grid-template-columns: minmax(0,1fr);
+    gap: 4px;
+  }
+}
+@container (min-width:590px) and (max-width:880px) {
+  :is(body,#wikibody) .jmInterview26 .jm26 .ivRow {
+    grid-template-columns: 22% minmax(0,1fr);
+    gap: 4px;
+  }
+}
+@supports not (grid-template-rows: subgrid) {
+  :is(body,#wikibody) .jmInterview26 .jm26 .ivProfile {
+    display: block;
+    grid-row: auto;
+  }
+}
+
+/* 03　日付1か所、公式リンク3か所、感想2か所。
+   spanclass 内に icon_fa を入れず、読み込み済みの Font Awesome 6 Free を使う。 */
+:is(body,#wikibody) .jmInterview26 .jm26 .ivDate::before,
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLink::after,
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLabel::before {
+  display: inline-block;
+  flex: none;
+  font: 900 1em/1 "Font Awesome 6 Free";
+  letter-spacing: 0;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivDate::before {
+  content: "\f133";
+  font-weight: 400;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLink::after {
+  content: "\f08e";
+  font-size: .81em;
+  color: #c87000;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivVoice .ivLabel {
+  font-weight: 700;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivLabel::before {
+  content: "\f5ad";
+  margin-right: .5em;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 .ivNote .fa-circle-info {
+  color: var(--teal);
+  flex: none;
+}
+
+/* 04　空のアンカーが余分な間隔を作らないよう、リンク先の位置を保持して配置。 */
+:is(body,#wikibody) .jmInterview26 :is(.kx5kicker,.ivIndex,.jm26 > h3,.kx5comments h3) {
+  position: relative;
+}
+:is(body,#wikibody) .jmInterview26 :is(.kx5kicker,.ivIndex,.jm26 > h3,.kx5comments h3) a[id^="iv26"]:empty {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 90px;
+  pointer-events: none;
+}
+/* 実ページの見出しは前半がテキスト、後半が span。
+   通常の行内配置にしてスマホでまとまりごとに折り返す。 */
+:is(body,#wikibody) .jmInterview26 .jm26 > h3:has(.ivKeep) {
+  display: block;
+  padding-left: 1.35em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 > h3 .fa-headphones {
+  position: absolute;
+  top: .33em;
+  left: 0;
+}
+:is(body,#wikibody) .jmInterview26 .jm26 > h3 .ivKeep {
+  max-width: 100%;
+  white-space: normal;
+}
+:is(body,#wikibody) .jmInterview26 .ivFoot {
+  border-top: 1px solid #dbe3e4;
+}
+:is(body,#wikibody) .jmInterview26 .ivFoot a[href$="#iv26top"] {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@container (max-width:350px) {
+  :is(body,#wikibody) .jmInterview26 .jm26 .kx5nav li :is(.fa-solid,.fa-regular) {
+    display: none;
+  }
+}
+/* 137　v1.1 ここまで */
+
 /* 137　2026年入社サウンドクリエイター　ここまで */
