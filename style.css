@@ -4723,3 +4723,163 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
  :is(body,#wikibody) .jmHome3 .jhBallot tr>:is(th,td):last-child{width:5.5em!important}
  :is(body,#wikibody) .jmHome3 .jhThread form :is(input[type=text],input:not([type])):first-of-type{max-width:100%!important}
 }
+/* jdkManiacs トップページ 3.2 ｜ 05-Home-Layout-v3.1.css の後ろに追記 */
+
+/* おすすめ記事　画像の横で、見出しと説明をひとまとまりにして中央に配置 */
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  align-self: center !important;
+  gap: 4px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div > :is(h3,p) {
+  display: block !important;
+  flex: none !important;
+  float: none !important;
+  clear: none !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  min-block-size: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  text-align: left !important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div > h3 { line-height: 1.38 !important; }
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div > p { line-height: 1.55 !important; }
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div > br,
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div > :is(h3,p):empty,
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div::before, :is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div::after,
+:is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div > :is(h3,p)::before, :is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div > :is(h3,p)::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* トップページの雑談欄だけに適用。投稿済みのコメントと投票欄は独立 */
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread {
+  --jh-label: 78px;
+  --jh-box: 94px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) :is(tbody,tr,th,td) {
+  border: none !important;
+  background: none !important;
+  padding: 0 !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) tr + tr > :is(th,td) { padding-top: 10px !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) tr > :is(th,td):first-child:not(:only-child) {
+  width: var(--jh-label) !important;
+  color: #34474c !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  line-height: 38px !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(input[type=text],input:not([type]),textarea) {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 7px 11px !important;
+  border: 1px solid #b3c5c7 !important;
+  background: #fff !important;
+  color: #142125 !important;
+  border-radius: 0 !important;
+  font: inherit !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(input[type=text],input:not([type])):first-of-type {
+  width: min(100%, 260px) !important;
+  height: 39px !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form textarea {
+  height: var(--jh-box) !important;
+  min-height: 88px !important;
+  max-height: none !important;
+  resize: vertical !important;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(textarea,input[type=text]):focus {
+  outline: 2px solid #00898a !important;
+  outline-offset: -1px;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form > br, :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form td > br { display: none !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(input[type=submit],input[type=button][value="投稿"],button[type=submit],button:not([type])) {
+  display: block !important;
+  width: 116px !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 8px 16px !important;
+  margin: 10px 0 0 auto !important;
+  background: #007a7c !important;
+  color: white !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  cursor: pointer;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form table tr + tr > td :is(input[type=submit],button[type=submit]) { margin-top: 0 !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(input[type=submit],button[type=submit]):hover { background: #005d60 !important; }
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread :is(a.plugin_comment_num2_showall,.plugin_comment_num2_showall a[href]) {
+  display: block !important;
+  width: fit-content !important;
+  margin: 12px 0 0 auto !important;
+  padding: 4px 0 !important;
+  color: #007a7c !important;
+  background: none !important;
+  border: 0 !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+:is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread li { margin-block: 8px; overflow-wrap: anywhere; }
+@container (max-width: 615px) {
+  :is(body,#wikibody) .jmHome3 .jhDigest .jhPicks .jhArticles a[href] > div { gap: 3px !important; }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) :is(tbody,tr,td,th),
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) tr > :is(th,td):first-child:not(:only-child) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    line-height: 1.6 !important;
+  }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) tr > :is(th,td):first-child:not(:only-child) { padding-bottom: 4px !important; }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread table:has(textarea) tr + tr > td:not(:first-child) { padding-top: 0 !important; }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(input[type=text],input:not([type])):first-of-type { width: 100% !important; }
+  :is(body,#wikibody) .jmHome3 .jhCommunity .jhChat .jhThread form :is(input[type=submit],input[type=button][value="投稿"],button[type=submit],button:not([type])) {
+    width: 100% !important;
+    min-height: 44px !important;
+  }
+}
