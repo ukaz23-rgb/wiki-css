@@ -4590,3 +4590,136 @@ html:has(link[rel=canonical][href$="/1.html"],meta[property="og:url"][content$="
 :is(body,#wikibody) .jmHome3 .jhWordmark{margin:.2em 0}
 :is(body,#wikibody) .jmHome3 .jhFooter{gap:10px}
 }
+/* jdkManiacs トップページ v3.1 実表示の調整
+   既存の style.css の末尾に追記。03-Functions-v3.1 用。 */
+
+/* 1  見出し左・補助リンク右。アットウィキが追加する囲みと空行を調整 */
+:is(body,#wikibody) .jmHome3 .jhHeading{
+ display:flex!important;justify-content:flex-start!important;align-items:center!important;
+ flex-wrap:nowrap;gap:8px;text-align:left!important;min-height:0;
+ margin:0!important;padding:0 0 12px!important;border-bottom:2px solid #14191c;
+}
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhFooter)>:is(p,div),
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhFooter) :is(div,p):has(.jhLabel,.jhMore,.jhBrand){display:contents!important}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhLabel{
+ display:inline-flex!important;align-items:center;justify-content:flex-start!important;
+ flex:0 1 auto;width:auto!important;margin:0!important;padding:0!important;order:-1;
+ font-weight:700;text-align:left!important;color:#14191c!important;gap:.48em;
+}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhMore{
+ display:inline-flex!important;flex:0 0 auto;margin:0 0 0 auto!important;
+ order:2;text-align:right;align-items:center;line-height:1.45;
+}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhMore a{color:#007a7c!important;font-weight:700}
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhHeading .jhLabel,.jhHeading .jhMore,.jhFooter,.jhDigest,.jhArticles,.jhUpdates,.jhTeam,.jhCommunity)::before,
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhHeading .jhLabel,.jhHeading .jhMore,.jhFooter,.jhDigest,.jhArticles,.jhUpdates,.jhTeam,.jhCommunity)::after,
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhUpdates,.jhArticles,.jhTeam,.jhFooter,.jhIntro,.jhNotice,.jhRenew) a::before,
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhUpdates,.jhArticles,.jhTeam,.jhFooter,.jhIntro,.jhNotice,.jhRenew) a::after{
+ content:none!important;display:none!important;
+}
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhUpdates,.jhArticles,.jhTeam,.jhFooter,.jhNotice,.jhRenew) br,
+:is(body,#wikibody) .jmHome3 :is(.jhHeading,.jhUpdates,.jhArticles,.jhTeam,.jhFooter) a>img[src*="external"]{display:none!important}
+:is(body,#wikibody) .jmHome3 .jhHeading .jhLabel i{flex:none;margin:0!important}
+:is(body,#wikibody) .jmHome3 .jhNotice :is(strong,b){font-weight:700!important;color:#1a3338!important;background:none!important}
+:is(body,#wikibody) .jmHome3 .jhFooter .jhBrand{margin-inline-end:auto!important}
+:is(body,#wikibody) .jmHome3 .jhFooter a{white-space:nowrap}
+
+/* 2  更新4件と記事2件の高さを揃える。リンク全体をクリック可能なまま横組みにする */
+:is(body,#wikibody) .jmHome3 .jhDigest.digest{display:grid!important;grid-template-columns:minmax(0,1.31fr) minmax(0,1fr);align-items:stretch;row-gap:28px}
+:is(body,#wikibody) .jmHome3 .jhDigest :is(.jhNews,.jhPicks){display:flex!important;flex-flow:column!important;min-width:0}
+:is(body,#wikibody) .jmHome3 .jhDigest :is(.jhUpdates,.jhArticles){
+ display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:none;
+ grid-auto-rows:1fr;align-items:stretch;gap:0!important;flex:1 0 auto;
+ min-width:0;margin:0!important;padding:0!important;border:0!important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest :is(.jhUpdates,.jhArticles)>:is(p,div):not(.jhEntry,.jhPick){display:contents!important}
+:is(body,#wikibody) .jmHome3 .jhDigest :is(.jhUpdates,.jhArticles) a[href]{
+ display:grid!important;position:relative;float:none!important;box-sizing:border-box;
+ grid-template-columns:max-content minmax(0,1fr);align-items:center!important;
+ width:100%!important;min-width:0;max-width:none!important;min-height:clamp(54px,4.65cqw,66px);
+ gap:clamp(12px,1.25cqw,18px);padding:10px 0!important;margin:0!important;border:0!important;
+ border-bottom:1px solid #dce3e5!important;background:none!important;
+ color:#14191c!important;text-decoration:none!important;text-align:left!important;
+ line-height:1.55;white-space:normal!important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhUpdates a[href]>small{grid-area:1/1;align-self:center;white-space:nowrap;margin:0!important;padding:1px 2px}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhUpdates a[href]>span{grid-area:1/2;min-width:0;overflow-wrap:anywhere;font-weight:700}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]{
+ grid-template-columns:minmax(0,31%) minmax(0,1fr)!important;
+ min-height:0;padding:12px 0!important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]>.photo{
+ display:block!important;grid-area:1/1;position:relative;overflow:hidden;align-self:center;
+ width:100%!important;min-width:0;height:auto!important;aspect-ratio:1.95;margin:0!important;padding:0!important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhArticles .photo img{width:auto!important;max-width:none!important;height:312%!important;max-height:none!important;margin:0!important}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]>div{
+ grid-area:1/2;display:block!important;min-width:0;margin:0!important;padding:0!important;overflow-wrap:anywhere;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href] h3{
+ font-size:clamp(16px,1.37cqw,19px)!important;font-weight:700;line-height:1.45!important;
+ color:inherit!important;background:none!important;border:0!important;margin:0!important;padding:0!important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href] p{
+ font-size:clamp(14px,1.13cqw,15px)!important;line-height:1.6!important;font-weight:400;
+ margin:5px 0 0!important;padding:0!important;color:#516168!important;
+}
+:is(body,#wikibody) .jmHome3 .jhDigest .jhUpdates a[href]:hover>span,
+:is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]:hover h3{color:#007a7c!important;text-decoration:underline;text-underline-offset:4px}
+
+/* 3  標準の投票表は項目名・票数・ボタンの順に配置 */
+:is(body,#wikibody) .jmHome3 .jhCommunity.community{grid-template-columns:minmax(0,1fr) minmax(0,1.48fr);align-items:start}
+:is(body,#wikibody) .jmHome3 .jhCommunity :is(.jhPoll,.jhChat,.jhBallot,.jhThread){width:100%;min-width:0}
+:is(body,#wikibody) .jmHome3 .jhBallot :is(form,table,tbody,thead,tr){width:100%!important;max-width:100%!important;margin:0!important}
+:is(body,#wikibody) .jmHome3 .jhBallot table{display:table!important;table-layout:fixed!important;border-collapse:collapse!important;border:none!important}
+:is(body,#wikibody) .jmHome3 .jhBallot tbody{display:table-row-group!important}
+:is(body,#wikibody) .jmHome3 .jhBallot thead{display:table-header-group!important}
+:is(body,#wikibody) .jmHome3 .jhBallot tr{display:table-row!important}
+:is(body,#wikibody) .jmHome3 .jhBallot tr>:is(th,td){
+ display:table-cell!important;vertical-align:middle!important;width:auto!important;
+ padding:9px 6px!important;border:0!important;border-bottom:1px solid #dae3e3!important;
+ font-size:14px;text-align:left!important;
+}
+:is(body,#wikibody) .jmHome3 .jhBallot tr>:is(th,td):nth-child(2){width:5em!important;text-align:center!important;font-variant-numeric:tabular-nums}
+:is(body,#wikibody) .jmHome3 .jhBallot tr>:is(th,td):last-child{width:6em!important;text-align:center!important}
+:is(body,#wikibody) .jmHome3 .jhBallot tr>th{font-size:13px;color:#455b60!important;background:#f2f7f7!important}
+:is(body,#wikibody) .jmHome3 .jhBallot :is(input[type=submit],button){min-width:60px!important;width:auto!important;margin:0!important;padding:6px 12px!important}
+:is(body,#wikibody) .jmHome3 .jhThread form{padding:0!important;margin:0!important;max-width:100%!important}
+:is(body,#wikibody) .jmHome3 .jhThread form :is(input[type=text],input:not([type]),textarea){
+ display:block;box-sizing:border-box!important;max-width:100%!important;
+ height:42px!important;margin:5px 0 9px!important;padding:8px 10px!important;
+ border:1px solid #b7c8ca!important;font-size:16px!important;line-height:1.5!important;
+}
+:is(body,#wikibody) .jmHome3 .jhThread form :is(input[type=text],input:not([type])):first-of-type:not([name*="comment"]){width:min(100%,260px)!important}
+:is(body,#wikibody) .jmHome3 .jhThread form :is(input[name*="comment"],input[name*="msg"],input[name*="message"]){width:100%!important}
+:is(body,#wikibody) .jmHome3 .jhThread form textarea{width:100%!important;height:96px!important}
+:is(body,#wikibody) .jmHome3 .jhThread form :is(input[type=submit],button[type=submit]){
+ display:block!important;width:auto!important;min-width:8em!important;margin:8px 0 0 auto!important;
+ padding:8px 18px!important;
+}
+:is(body,#wikibody) .jmHome3 .jhThread form br+br{display:none}
+:is(body,#wikibody) .jmHome3 .jhThread form br:has(+input[type=submit]){display:none}
+
+/* 4  本文の幅に応じて切り替える */
+@container(max-width:990px){
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href] h3{font-size:15px!important}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href] p{font-size:13px!important;line-height:1.55!important}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]>.photo{aspect-ratio:1.55}
+}
+@container(max-width:800px){
+ :is(body,#wikibody) .jmHome3 .jhDigest.digest,:is(body,#wikibody) .jmHome3 .jhCommunity.community{grid-template-columns:minmax(0,1fr)!important}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhPicks{margin-top:0}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]{grid-template-columns:min(31%,176px) minmax(0,1fr)!important}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]>.photo{aspect-ratio:1.85}
+}
+@container(max-width:615px){
+ :is(body,#wikibody) .jmHome3 .jhHeading{padding-bottom:10px!important}
+ :is(body,#wikibody) .jmHome3 .jhHeading .jhMore a{font-size:12px!important}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhUpdates a[href]{gap:10px;min-height:49px;font-size:14px}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhUpdates a[href]>small{width:6.6em;font-size:12px;letter-spacing:0}
+ :is(body,#wikibody) .jmHome3 .jhDigest .jhArticles a[href]>.photo{aspect-ratio:1.35}
+ :is(body,#wikibody) .jmHome3 .jhBallot tr>:is(th,td){font-size:13px!important;padding:7px 3px!important}
+ :is(body,#wikibody) .jmHome3 .jhBallot tr>:is(th,td):nth-child(2){width:4em!important}
+ :is(body,#wikibody) .jmHome3 .jhBallot tr>:is(th,td):last-child{width:5.5em!important}
+ :is(body,#wikibody) .jmHome3 .jhThread form :is(input[type=text],input:not([type])):first-of-type{max-width:100%!important}
+}
