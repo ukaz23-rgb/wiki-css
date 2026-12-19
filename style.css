@@ -6607,3 +6607,90 @@ body:has(.jmHome3) .jmhDirectGuide {
     margin-right: 8px !important;
   }
 }
+
+
+
+/* ========================================
+   最近の主だった更新：分類別カラー
+======================================== */
+
+:is(body,#wikibody) .jmHome3 .updates a small[data-type] {
+    background: #edf1f4 !important;
+    color: #53656e !important;
+}
+
+/* 新規推測 */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="新規推測"] {
+    background: #e7f6f4 !important;
+    color: #006e72 !important;
+}
+
+/* 推測更新 */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="推測更新"] {
+    background: #e7f6f4 !important;
+    color: #006e72 !important;
+}
+
+/* プロフィール */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="プロフィール"] {
+    background: #edf1f4 !important;
+    color: #53656e !important;
+}
+
+/* 読みもの */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="読みもの"] {
+    background: #fff2de !important;
+    color: #985508 !important;
+}
+
+/* お知らせ */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="お知らせ"] {
+    background: #eaf2fd !important;
+    color: #35649c !important;
+}
+
+/* ========================================
+   最近の主だった更新：分類別カラー
+======================================== */
+
+:is(body,#wikibody) .jmHome3 .updates a small[data-type] {
+    background: #edf1f4 !important;
+    color: #53656e !important;
+}
+
+/* 新規推測 */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="新規推測"] {
+    background: #e7f6f4 !important;
+    color: #006e72 !important;
+}
+
+/* 推測更新 */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="推測更新"] {
+    background: #e7f6f4 !important;
+    color: #006e72 !important;
+}
+
+/* プロフィール */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="プロフィール"] {
+    background: #edf1f4 !important;
+    color: #53656e !important;
+}
+
+/* 読みもの */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="読みもの"] {
+    background: #fff2de !important;
+    color: #985508 !important;
+}
+
+/* お知らせ */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="お知らせ"] {
+    background: #eaf2fd !important;
+    color: #35649c !important;
+}
+
+/* リニューアル */
+:is(body,#wikibody) .jmHome3 .updates a small[data-type="リニューアル"] {
+    background: #f1ebfa !important;
+    color: #74519b !important;
+}
+
