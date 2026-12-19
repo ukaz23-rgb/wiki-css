@@ -5659,3 +5659,12 @@ body:has(.jmHome3) .jmhDirectGuide {
 /* 137　v1.1 ここまで */
 
 /* 137　2026年入社サウンドクリエイター　ここまで */
+
+
+
+/* 今日の一曲を一時的に非表示 */
+.jmHome3 .jhToday,
+.jmHome3 #jmh3-today {
+    display: none !important;
+}
+
