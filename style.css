@@ -5660,11 +5660,779 @@ body:has(.jmHome3) .jmhDirectGuide {
 
 /* 137　2026年入社サウンドクリエイター　ここまで */
 
+/* ===== Falcom Sound Team jdk ｜ 読み物共通デザインをこのページ内に限定 ===== */
 
-
-/* 今日の一曲を一時的に非表示 */
-.jmHome3 .jhToday,
-.jmHome3 #jmh3-today {
-    display: none !important;
+/* 01　共通設定。本文幅に合わせる */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku {
+  --sg-ink:#15191c;
+  --sg-text:#30393e;
+  --sg-teal:#007f81;
+  --sg-line:#dbe3e5;
+  container-type:inline-size;
+  width:100%;
+  max-width:1250px;
+  min-width:0;
+  margin:0 auto;
+  background:white;
+  color:var(--sg-ink);
+  font:16px/1.9 Arial,"Noto Sans JP","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;
+  text-align:left;
+  letter-spacing:normal;
+  -webkit-text-size-adjust:100%;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku * {
+  box-sizing:border-box;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgHero,.sgTop,.sgSection,.sgBack) :is(p,ul,li,h2,h3,h4,img) {
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:inherit;
+  font:inherit;
+  box-shadow:none;
+  list-style:none;
+  text-indent:0;
+  text-align:inherit;
+  min-width:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgHero,.sgSection,.sgTop) :is(h2,h3,h4,li)::before,:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgHero,.sgSection,.sgTop) :is(h2,h3,h4,li)::after {
+  content:none;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgTop,.sgBack) a:any-link {
+  color:inherit;
+  text-decoration:none;
+  background-image:none;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is([id],[name],h3) {
+  scroll-margin-top:84px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(a,button):focus-visible {
+  outline:2px solid var(--sg-teal);
+  outline-offset:2px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku>br,:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgHero,.sgIntro,.sgArticle,.sgTop,.sgSection,.sgStory,.sgTopNav,.sgInfo,.sgCover,.sgLeft,.sgRight,.sgCenter)>br,:is(body,#wikibody) .jmSoundTeam.jmSuisoku p:empty,:is(body,#wikibody) .jmSoundTeam.jmSuisoku div>p:has(>br:only-child):not(:has(img,a,span,i),.sgQuote p) {
+  display:none;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgCover,.sgLeft,.sgRight,.sgCenter) :is(p,div,span,a) {
+  margin:0;
+  padding:0;
+  border:none;
+  background:none;
+  line-height:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgCover,.sgLeft,.sgRight,.sgCenter) img:is([src*="sg-"],[alt*="聴き比べ"],[alt*="色眼鏡"],[alt*="音楽資料"],[alt*="ヘッドホン"]) {
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none;
+  margin:auto;
+  box-shadow:none;
+  border:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgCover,.sgLeft,.sgRight,.sgCenter) :is(i,svg,br) {
+  display:none;
 }
 
+/* 02　ヘッダー */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero {
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:25.6cqw;
+  padding:3.3cqw 1.2cqw;
+  border-bottom:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro {
+  position:relative;
+  z-index:1;
+  width:56%;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgKicker {
+  font:700 14px/1.4 Arial,sans-serif;
+  color:var(--sg-teal);
+  letter-spacing:.065em;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgKicker>p {
+  display:contents;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgKicker::before {
+  content:"";
+  display:inline-block;
+  width:30px;
+  height:20px;
+  margin-right:10px;
+  vertical-align:middle;
+  background:repeating-linear-gradient(90deg,#008487 0 2.5px,transparent 2.5px 4.5px);
+  clip-path:polygon(0 35%,14% 35%,14% 15%,29% 15%,29% 25%,44% 25%,44% 0,58% 0,58% 20%,73% 20%,73% 10%,87% 10%,87% 35%,100% 35%,100% 65%,87% 65%,87% 90%,73% 90%,73% 80%,58% 80%,58% 100%,44% 100%,44% 75%,29% 75%,29% 85%,14% 85%,14% 65%,0 65%);
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgType {
+  font:700 13px/1.3 sans-serif;
+  letter-spacing:.1em;
+  border-left:1px solid #a9b9ba;
+  padding-left:14px;
+  margin-left:14px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro h2 {
+  font-weight:700;
+  font-size:5.4cqw;
+  line-height:1.28;
+  margin:.16em 0 .28em;
+  letter-spacing:-.06em;
+  -webkit-text-stroke:.023em;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTag {
+  font-weight:700;
+  font-size:clamp(17px,1.79cqw,23px);
+  line-height:1.5;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgDeck {
+  margin-top:.8em;
+  color:#424f54;
+  font-size:clamp(14px,1.29cqw,16px);
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgCover {
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:54.8%;
+  line-height:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgCover img {
+  aspect-ratio:2.14;
+  object-fit:contain;
+}
+
+/* 03　上部の章リンクと記事案内。通常のページ内リンクだけで移動 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgArticle {
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:0 0 18px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTop {
+  margin:0 0 32px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul {
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
+  counter-reset:sgChapter;
+  background:#292f32;
+  color:white;
+  margin:0;
+  padding:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul>li {
+  counter-increment:sgChapter;
+  min-width:0;
+  margin:0;
+  padding:0;
+  list-style:none;
+  position:relative;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li+li::before {
+  content:"";
+  position:absolute;
+  top:33%;
+  bottom:33%;
+  left:0;
+  width:1px;
+  background:#ffffff38;
+  pointer-events:none;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:any-link {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  min-height:46px;
+  padding:6px 1px;
+  margin:0;
+  color:#fff;
+  font-size:clamp(13px,1.22cqw,15px);
+  font-weight:700;
+  white-space:nowrap;
+  line-height:1.35;
+  text-decoration:none;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a::before {
+  content:counter(sgChapter,decimal-leading-zero);
+  color:#8cdbd7;
+  font:700 .87em/1 Arial,sans-serif;
+}
+
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:is(:hover,:focus-visible) {
+  background:#006f72;
+  color:white;
+  outline-offset:-2px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:is(:hover,:focus-visible)::before {
+  color:white;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfo {
+  position:relative;
+  padding:19px 18px 19px 190px;
+  background:#f3f8f8;
+  margin:24px 0 0;
+  color:#36464b;
+  font-size:14px;
+  line-height:1.78;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoTitle {
+  position:absolute;
+  top:20px;
+  left:22px;
+  font-weight:700;
+  color:var(--sg-ink);
+  font-size:16px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgInfoTitle,.sgInfoP)>p {
+  display:inline;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoTitle::before {
+  content:"\f05a";
+  font:900 .96em/1 "Font Awesome 6 Free";
+  color:#d57b0b;
+  margin-right:7px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoP {
+  position:relative;
+  border-left:1px solid #c7dcdc;
+  padding-left:21px;
+  text-wrap:pretty;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoP+.sgInfoP {
+  padding-top:4px;
+}
+@container(max-width:950px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:any-link {
+    gap:4px;
+    font-size:13px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfo {
+    padding:16px 20px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoTitle {
+    position:static;
+    margin-bottom:6px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoP {
+    border:0;
+    padding-left:14px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoP::before {
+    content:"";
+    display:inline-block;
+    width:4px;
+    height:4px;
+    background:#458d8d;
+    vertical-align:middle;
+    margin:0 10px 3px -14px;
+  }
+}
+@container(max-width:805px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:any-link {
+    min-height:43px;
+    font-size:clamp(12px,3.7cqw,14px);
+    gap:5px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul li:nth-child(3n+1)::before {
+    display:none;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul li:nth-child(n+4) {
+    border-top:1px solid #ffffff26;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTop {
+    margin-bottom:25px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfo {
+    margin-top:18px;
+    padding:14px 16px;
+  }
+}
+@container(max-width:305px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:any-link {
+    font-size:11.5px;
+    gap:3px;
+  }
+}
+/* 04　章・本文・引用 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection {
+  display:flow-root;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection+.sgSection {
+  margin-top:44px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h3 {
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  font-weight:bold;
+  letter-spacing:-.02em;
+  font-size:clamp(22px,2.12cqw,27px);
+  line-height:1.45;
+  padding-bottom:13px;
+  border-bottom:2px solid var(--sg-ink);
+  margin-bottom:18px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgNum {
+  color:var(--sg-teal);
+  font:700 1.01em/1 Arial;
+  letter-spacing:-.04em;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgText,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgKey {
+  font-size:clamp(16px,1.32cqw,17px);
+  line-height:1.97;
+  color:var(--sg-text);
+  overflow-wrap:anywhere;
+  line-break:strict;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgText+.sgText {
+  margin-top:.9em;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgQuote {
+  position:relative;
+  margin:21px 0;
+  padding:19px 22px 19px 72px;
+  background:linear-gradient(100deg,#f0f7f7,#f8fbfb);
+  font-size:clamp(16px,1.48cqw,19px);
+  font-weight:bold;
+  line-height:1.9;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgQuote::before {
+  position:absolute;
+  left:22px;
+  top:19px;
+  content:"“";
+  font:700 64px/1 Georgia,serif;
+  color:var(--sg-teal);
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgKey {
+  border-left:3px solid var(--sg-teal);
+  padding-left:20px;
+  margin-top:20px;
+  font-weight:bold;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgNote {
+  clear:both;
+  padding:18px 0 18px 54px;
+  position:relative;
+  border-block:1px solid var(--sg-line);
+  margin-top:22px;
+  font-size:15px;
+  line-height:1.8;
+  color:#465459;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgNoteLabel {
+  position:absolute;
+  left:0;
+  color:var(--sg-teal);
+  font-weight:bold;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h4 {
+  font-size:20px;
+  font-weight:bold;
+  margin:32px 0 10px;
+  line-height:1.5;
+}
+
+/* 05　挿絵。本文と同じ白地で回り込み、次の章にはみ出さない */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgCenter,.sgLeft,.sgRight) {
+  line-height:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgCenter,.sgLeft,.sgRight) img {
+  aspect-ratio:3/2;
+  object-fit:contain;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgCenter {
+  width:min(55%,390px);
+  margin:18px auto 25px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgRight {
+  float:right;
+  width:min(36%,335px);
+  margin:3px 0 10px 3%;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgLeft {
+  float:left;
+  width:min(36%,335px);
+  margin:3px 3% 10px 0;
+}
+
+/* 06　体験談と聴き比べ */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgStory {
+  clear:both;
+  padding:23px 26px;
+  background:#f5f7f8;
+  margin:24px 0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgStoryTitle {
+  font-size:20px;
+  line-height:1.55;
+  font-weight:700;
+  margin-bottom:13px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgBadge {
+  display:inline-block;
+  vertical-align:2px;
+  color:#9f5305;
+  font-size:14px;
+  border-right:1px solid #bdc7ca;
+  padding-right:14px;
+  margin-right:14px;
+}
+/* 体験談のヘッドホンは CSS で描画。アイコンプラグインの入れ子を使わない */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgBadge::before {
+  content:"";
+  display:inline-block;
+  vertical-align:-.12em;
+  margin-right:6px;
+  width:1.08em;
+  height:1.08em;
+  background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDU3OTA4IiBzdHJva2Utd2lkdGg9IjIuNCIgZD0iTTIgMTZ2LTRhMTAgMTAgMCAwIDEgMjAgMHY0Ii8+PHBhdGggZmlsbD0iI2Q1NzkwOCIgZD0iTTEgMTNoNnY5SDRhMyAzIDAgMCAxLTMtM3ptMjIgMGgtNnY5aDNhMyAzIDAgMCAwIDMtM3oiLz48L3N2Zz4=") center/contain no-repeat;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgStory .sgText {
+  font-size:16px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTracks {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:12px;
+  align-items:center;
+  background:white;
+  margin:18px 0;
+  padding:18px 22px;
+  font:700 21px/1.25 Arial,sans-serif;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgTracks,.sgTip)>br,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTracks>p:empty,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTip>p:empty {
+  display:none;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTracks>.sgA {
+  grid-area:1/1;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTracks>.sgArrow {
+  grid-area:1/2;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTracks>.sgB {
+  grid-area:1/3;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgA,.sgB,.sgArrow,.sgTipLabel,.sgTipBody) p {
+  margin:0!important;
+  padding:0!important;
+  font:inherit!important;
+  color:inherit!important;
+  width:auto!important;
+  min-width:0;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgA,.sgB,.sgArrow,.sgTipLabel,.sgTipBody) br:last-child {
+  display:none;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgA,.sgB) {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  white-space:nowrap;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgB {
+  justify-content:flex-end;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgA::before,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgB::after {
+  content:"A";
+  font:700 14px/38px Arial;
+  color:white;
+  text-align:center;
+  width:38px;
+  background:#007879;
+  border-radius:50%;
+  box-shadow:0 0 0 2px white,0 0 0 3px #bdccce;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgB::after {
+  content:"B";
+  color:#132529;
+  background:#ccdadc;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgArrow {
+  color:#65787c;
+  font:24px/1 sans-serif;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgList,.sgChecks) ul {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 24px;
+  margin:20px 0;
+  font-size:15px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgChecks ul {
+  display:block;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgList,.sgChecks) li {
+  position:relative;
+  padding:9px 0 9px 21px;
+  border-bottom:1px solid var(--sg-line);
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgList,.sgChecks) ul li::before {
+  content:"";
+  width:6px;
+  height:6px;
+  background:var(--sg-teal);
+  position:absolute;
+  top:20px;
+  left:1px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTip {
+  position:relative;
+  display:block;
+  padding:15px 0 15px min(27%,260px);
+  border-bottom:1px solid var(--sg-line);
+  font-size:15px;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgText+.sgTip {
+  margin-top:15px;
+  border-top:1px solid var(--sg-line);
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTipBody {
+  display:block;
+  width:auto;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTipLabel {
+  position:absolute;
+  left:0;
+  top:15px;
+  width:min(24%,235px);
+  color:#006e71;
+  font-weight:700;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgBack {
+  text-align:right;
+  color:var(--sg-teal);
+  font-size:14px;
+  font-weight:700;
+  margin-top:20px;
+}
+
+/* 07　画面幅ではなくWikiの本文幅で切り替え */
+@container(max-width:1080px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSecond {
+    display:block;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgList ul {
+    display:block;
+  }
+}
+@container(max-width:850px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero {
+    border:0;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgKicker {
+    font-size:12px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgDeck {
+    font-size:13px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTag {
+    font-size:2.46cqw;
+  }
+}
+@container(max-width:615px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero {
+    padding:8px 0 22px;
+    flex-direction:column-reverse;
+    text-align:center;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgCover {
+    position:static;
+    transform:none;
+    width:100%;
+    max-width:468px;
+    margin-bottom:6px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro {
+    width:100%;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro h2 {
+    font-size:min(11cqw,50px);
+    margin:.12em 0 .2em;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTag {
+    font-size:clamp(14px,4.55cqw,20px);
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgDeck {
+    font-size:clamp(13px,4.2cqw,15px);
+    line-height:1.7;
+    margin-top:10px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h3 {
+    gap:10px;
+    font-size:clamp(17px,5.25cqw,22px);
+    padding-bottom:10px;
+    margin-bottom:14px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgText,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgKey,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgStory .sgText {
+    font-size:15.5px;
+    line-height:1.92;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgQuote {
+    padding:15px 14px 15px 42px;
+    font-size:15.5px;
+    line-height:1.85;
+    margin:17px 0;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgQuote::before {
+    font-size:40px;
+    left:13px;
+    top:15px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection+.sgSection {
+    margin-top:32px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgNote {
+    padding-left:0;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTip {
+    padding-left:0;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTip .sgTipLabel {
+    width:auto;
+    position:static;
+    display:block;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgNoteLabel,.sgTipLabel) {
+    position:static;
+    display:block;
+    margin-bottom:6px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgStory {
+    padding:17px 15px;
+    margin:18px 0;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgStoryTitle,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h4 {
+    font-size:18px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgBadge {
+    display:block;
+    border:0;
+    margin-bottom:4px;
+    font-size:13px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTracks {
+    gap:5px;
+    padding:14px 8px;
+    margin:12px 0;
+    font-size:clamp(13px,4cqw,18px);
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgA,.sgB) {
+    gap:6px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgA::before,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgB::after {
+    font-size:11px;
+    line-height:22px;
+    width:22px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgArrow {
+    font-size:17px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.sgCenter,.sgLeft,.sgRight) {
+    float:none;
+    width:min(80%,300px);
+    margin:18px auto;
+  }
+}
+@container(max-width:340px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgA::before,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgB::after {
+    width:18px;
+    line-height:18px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTag {
+    letter-spacing:-.04em;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTracks {
+    font-size:12px;
+  }
+}
+/* ヘッダーと8章の目次 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero{min-height:26.8cqw}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro{width:58%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro h2{font-size:4.55cqw;letter-spacing:-.049em;white-space:nowrap;line-height:1.2;margin:.23em 0 .38em}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgDeck{line-height:1.8}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgCover{width:46%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgCover img{aspect-ratio:auto}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul{grid-template-columns:repeat(8,minmax(0,1fr))}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfoTitle:before{content:"i";display:inline-block;text-align:center;width:16px;font:700 13px/16px Georgia;background:#d57b0b;color:#fff;border-radius:50%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection a[href]{color:#006e71;text-underline-offset:3px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip{display:grid;grid-template-columns:24% 1fr;gap:3%;padding-left:0}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip .sgTipLabel{position:static;width:auto}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTip>p{display:contents}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTip br{display:none}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip .sgTipBody{min-width:0}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .hrSpecs :is(td,th) p,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .jmSource p{margin:0;font:inherit}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .hrSpecs>br,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .jmSource>br{display:none}
+@container(max-width:805px){
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul li:nth-child(n){border-top:0}
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul li:nth-child(n+5){border-top:1px solid #ffffff26}
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul li:nth-child(n):before{display:block}
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul li:nth-child(4n+1):before{display:none}
+}
+@container(max-width:615px){
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip{display:block}
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:any-link{gap:3px;font-size:clamp(11px,3.3cqw,14px)}
+}
+@container(max-width:405px){
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav li a:any-link{flex-direction:column;gap:3px;min-height:50px}
+}
+@container(max-width:305px){
+ :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTopNav ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 記事専用の表 */
+/* 04　比較表。横に長い表の中だけをスクロール */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku :is(.hrSpecs,.hrResults,.hrGaps,.hrTime,.hrSizes) {width:100%; max-width:100%; margin:20px 0 25px; overflow-x:auto; overscroll-behavior-x:contain}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table {
+  display:table; width:100%; max-width:none; margin:0; padding:0; border-collapse:collapse;
+  font:inherit; font-size:clamp(14px,1.24cqw,16px); line-height:1.6; font-variant-numeric:tabular-nums;
+  border:0; background:white; color:#273337; table-layout:auto;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table :is(th,td) {
+  background:white; border:none; border-bottom:1px solid var(--sg-line); padding:11px 14px;
+  color:inherit; text-align:left; vertical-align:middle; font:inherit; white-space:nowrap;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr th {background:#f1f5f5; color:#26363a; font-weight:700; font-size:.94em; border-bottom-color:#bccbcd}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr:hover td {background:#f6fafa}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h3+h4{margin-top:18px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection a[href^="https"]:after{content:" ↗";font-size:.8em}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr :is(th,td){white-space:normal;overflow-wrap:anywhere;line-break:strict;vertical-align:top}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku table tbody td:first-child{color:#006e71;font-weight:bold;width:20%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .years td:first-child{width:16%;font-variant-numeric:tabular-nums}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .company td:nth-child(2){font-weight:700;width:31%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .company tr:last-child td,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .names tr:nth-child(9) td,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .names tr:nth-child(12) td{background:#edf7f6}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .names td:last-child{font-family:Consolas,monospace!important}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .halves td:first-child{width:44%;color:#26363a;font-weight:500}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .refs td:first-child{width:35%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .jmSource,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .jmFine{font-size:13px;line-height:1.8;color:#56676a;margin:14px 0}
+@container(max-width:810px){
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr :is(th,td){padding:10px 8px;font-size:14px}
+}
+@container(max-width:615px){
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgCover{width:78%;max-width:350px;margin:7px auto 16px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro{width:100%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgIntro h2{font-size:min(8.05cqw,46px)}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgTag{font-size:clamp(14px,4.25cqw,19px)}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgDeck{font-size:13px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr :is(th,td){padding:9px 6px;font-size:13px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .years td:first-child{width:25%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .three table,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .three :is(tbody,tr,td){display:block;width:100%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .three table thead{display:none}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .three table tbody tr{padding:10px 8px;border-top:1px solid var(--sg-line)}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .three table tbody tr td{display:block;width:100%;border:none;background:transparent;padding:2px 0;font-size:14px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .three table tbody tr td:before{font-size:12px;color:#5b7073;display:block}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .credits tbody td:nth-child(2):before{content:"載るもの"}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .credits tbody td:nth-child(3):before{content:"載らないもの"}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .company table tbody tr:last-child{background:#edf7f6}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .names table td:nth-child(2){font-weight:700}
+}
