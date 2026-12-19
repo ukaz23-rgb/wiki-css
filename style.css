@@ -6530,3 +6530,30 @@ body:has(.jmHome3) .jmhDirectGuide {
   :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgText{line-height:1.85}
 }
 /* jdk 記事 v1.1 ここまで */
+/* jdkManiacs v1.2｜第6章の一覧。本文幅に合わせて切り替え */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgList ul {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 24px;
+  width:100%;
+  margin:16px 0!important;
+  padding:0!important;
+  list-style:none!important;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgList ul>li {
+  display:block!important;
+  width:auto!important;
+  margin:0!important;
+  padding:10px 0 10px 19px!important;
+  border-bottom:1px solid #dbe3e5;
+  list-style:none!important;
+  line-height:1.75;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgList ul>li::before {
+  content:"";position:absolute;left:1px;top:1.35em;
+  width:6px;height:6px;background:#007f81
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgList ul>br {display:none}
+@container(max-width:740px){
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgList ul {grid-template-columns:1fr}
+}
