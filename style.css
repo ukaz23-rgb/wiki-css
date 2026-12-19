@@ -7247,3 +7247,85 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 
 
 
+/* jdkManiacs ｜ 界の軌跡（126）専用
+   共通の kx5page を使用。作品固有の見出しと、編曲の表示だけを補う。 */
+
+/* ジャケットを背景と表紙に共用。人物のいる上半分を中央に薄く重ねる。 */
+:is(body,#wikibody) .kx5page .kx5hero:has(.kai126sub) {
+  background: var(--jdkm-paper,#fff);
+}
+:is(body,#wikibody) .kx5page .kx5hero:has(.kai126sub) .kx5wave {
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  opacity: .24;
+  mask-image: linear-gradient(90deg,transparent 39%,#000 56%,#000 63%,transparent 69%);
+}
+:is(body,#wikibody) .kx5page .kx5hero:has(.kai126sub) .kx5wave img {
+  position: absolute;
+  left: 31%;
+  top: -11cqw;
+  width: 65cqw !important;
+  height: 65cqw !important;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  filter: saturate(.75);
+  mask-image: linear-gradient(168deg,transparent 21%,#000 33%,#000 45%,transparent 56%);
+}
+
+/* 英題は途中で切らず、狭い画面では独立した行へ。 */
+:is(body,#wikibody) .kx5page .kx5intro h2 .kai126sub {
+  display: inline-block;
+  font-size: .5em;
+  letter-spacing: .005em;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: .09em;
+  -webkit-text-stroke: 0;
+}
+@container (max-width:855px) {
+  :is(body,#wikibody) .kx5page .kx5hero:has(.kai126sub) .kx5wave {
+    display: none;
+  }
+}
+@container (max-width:620px) {
+  :is(body,#wikibody) .kx5page .kx5intro h2 .kai126sub {
+    display: block;
+    font-size: .58em;
+    margin: .16em 0 .45em;
+  }
+  :is(body,#wikibody) .kx5page .kx5intro h2 .kai126sub + br {
+    display: none;
+  }
+  :is(body,#wikibody) .kx5page:has(.kai126sub) .kx5nav li a {
+    font-size: clamp(10px,3.28cqw,14px);
+    white-space: nowrap;
+  }
+}
+
+/* No.45　集計対象の「園田」と担当区分を分ける。並べ替え後も曲に追従。 */
+:is(body,#wikibody) .kx5page .kx5disc td .kai126arr {
+  display: block;
+  margin-top: 2px;
+  color: #526066;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .06em;
+}
+
+/* 2曲をまとめた解説でも、各曲の番号と題名を別の行に配置。 */
+:is(body,#wikibody) .kx5page:has(.kai126sub) .kx5group .kx5title .kx5song {
+  display: block;
+  font-size: .88em;
+  line-height: 1.45;
+  margin: 3px 0 9px;
+}
+:is(body,#wikibody) .kx5page:has(.kai126sub) .kx5group .kx5title .kx5song + br {
+  display: none;
+}
+:is(body,#wikibody) .kx5page:has(.kai126sub) .kx5group .kx5trackno {
+  margin-top: 8px;
+}
+/* 界の軌跡（126）ここまで */
