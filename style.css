@@ -6588,3 +6588,22 @@ body:has(.jmHome3) .jmhDirectGuide {
     justify-content:center !important;
   }
 }
+
+/* jdk解説ページ｜章番号と見出しの間隔を調整 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h3 {
+  gap: 0 !important;
+  text-spacing-trim: trim-start;
+}
+
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h3 .sgNum {
+  margin-right: 12px !important;
+  padding-right: 0 !important;
+  flex-shrink: 0;
+}
+
+/* スマホではさらに詰める */
+@container(max-width:615px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h3 .sgNum {
+    margin-right: 8px !important;
+  }
+}
