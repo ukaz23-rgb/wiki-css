@@ -6557,3 +6557,34 @@ body:has(.jmHome3) .jmhDirectGuide {
 @container(max-width:740px){
   :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgList ul {grid-template-columns:1fr}
 }
+
+/* jdk解説ページ｜アイコンと文字の位置修正 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku
+:is(.sgInfoTitle,.sgKicker) {
+  display:flex !important;
+  align-items:center !important;
+  flex-wrap:nowrap !important;
+  white-space:nowrap !important;
+}
+
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku
+:is(.sgInfoTitle,.sgKicker)::before {
+  flex-shrink:0 !important;
+}
+
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku
+:is(.sgInfoTitle,.sgKicker) > div {
+  display:contents !important;
+}
+
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku
+:is(.sgInfoTitle,.sgKicker) br {
+  display:none !important;
+}
+
+@container(max-width:615px) {
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku
+  .sgKicker {
+    justify-content:center !important;
+  }
+}
