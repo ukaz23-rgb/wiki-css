@@ -6436,3 +6436,97 @@ body:has(.jmHome3) .jmhDirectGuide {
 :is(body,#wikibody) .jmSoundTeam.jmSuisoku .company table tbody tr:last-child{background:#edf7f6}
 :is(body,#wikibody) .jmSoundTeam.jmSuisoku .names table td:nth-child(2){font-weight:700}
 }
+/* jdkManiacs｜Falcom Sound Team jdk　表示調整 v1.1
+   記事用CSSの末尾に追記。本文・画像は変更不要。 */
+/* アットウィキが追加する段落やラッパーを含めて幅を確保 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip{
+  display:block!important;position:relative;width:100%;min-width:0;
+  margin:0;padding:15px 0;border:0;border-bottom:1px solid #d8e3e4;
+  line-height:1.76;font-size:15px;overflow-wrap:anywhere
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip :is(.sgTipLabel,.sgTipBody){
+  display:block!important;position:static!important;float:none!important;
+  width:100%!important;max-width:none!important;margin:0;padding:0
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip .sgTipLabel{
+  font-weight:700;font-size:16px;color:#006d70;line-height:1.55;margin-bottom:5px
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip .sgTipBody{color:#30393e;line-height:1.8}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip>p{display:block;width:100%;margin:0}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip>p:empty{display:none}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgText+.sgTip{margin-top:17px;border-top:1px solid #d8e3e4}
+/* 概要と三原則。列の中ではラベルと説明を縦に並べる */
+@container(min-width:760px){
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(> .sgTip):not(:has(.hrSpecs)){
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(> .sgTip):not(:has(.hrSpecs))> :not(.sgTip){grid-column:1/-1;min-width:0}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(> .sgTip):not(:has(.hrSpecs))>.sgTip{
+    margin:0;border-top:none;padding:16px 0
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(> .sgTip):not(:has(.hrSpecs))>.sgText:has(~.sgTip){
+    margin-bottom:6px
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(> .sgTip):not(:has(.hrSpecs))>.sgTip:nth-child(-n+2 of .sgTip){
+    border-top:2px solid #91bebb
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(> .sgTip):has(h4):not(:has(.hrSpecs)){
+    grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(> .sgTip):has(h4):not(:has(.hrSpecs))>.sgTip{
+    padding:19px 22px;background:#f1f7f7;border-top:2px solid #007f81;
+    border-bottom:0;margin-top:12px
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(h4):not(:has(.hrSpecs))>.sgTip~.sgTip{border-left:1px solid #cfdfdf}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(h4):not(:has(.hrSpecs))>.sgTip .sgTipLabel{font-size:18px}
+}
+/* FAQは質問と回答を全幅で表示 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(.hrSpecs) .sgTip{padding:16px 0 16px 36px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(.hrSpecs) .sgTip:before{
+  content:"Q";position:absolute;left:1px;top:16px;font:bold 19px/1.3 Arial;color:#007f81
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(.hrSpecs) .sgTip .sgTipLabel{color:#182326}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(.hrSpecs) h4:has(~ .sgTip):not(:has(~ h4)){margin-bottom:0}
+/* 見出し・本文・資料表 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection h4{
+  font-size:clamp(18px,1.65cqw,21px);line-height:1.5;
+  padding:0 0 0 12px;border-left:3px solid #007f81;margin:30px 0 13px
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgText{line-height:1.89}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .hrSpecs{margin:14px 0 21px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr :is(th,td){padding:10px 14px;line-height:1.68}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr th{color:#274043;background:#eaf2f2;border-bottom-color:#b6cecf}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tbody tr:nth-child(even) td{background:#f8fafa}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tbody tr:hover td{background:#eff8f7}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .years tbody tr td:first-child{width:clamp(150px,16%,195px);white-space:nowrap}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection :is(.names,.company) tbody tr td:first-child{width:17%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .names tbody tr:is(:nth-child(9),:nth-child(12)) td,
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .company tbody tr:last-child td{background:#e6f5f3}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .refs tbody tr td:first-child{width:32%}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .jmSource{margin:12px 0 18px;line-height:1.8}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgStory{padding:21px 24px;background:#f4f7f8}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgStoryTitle{margin-bottom:9px}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero .sgKicker>p,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfo .sgInfoTitle>p{display:inline!important}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero .sgKicker br,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgInfo .sgInfoTitle br{display:none}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero .sgIntro h2{margin:.24em 0 .29em}
+@container(max-width:759px){
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip{padding:13px 0}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(.hrSpecs) .sgTip{padding:14px 0 14px 26px}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection:has(.hrSpecs) .sgTip:before{top:14px;font-size:17px}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgTip .sgTipLabel{font-size:15.5px}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection table tr :is(th,td){padding:9px 7px;line-height:1.68}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .years tbody tr td:first-child{width:25%;white-space:normal}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgStory{padding:16px}
+}
+@container(max-width:615px){
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .three table tbody tr td{width:100%!important;background:transparent!important;padding:2px 0}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .three table tbody tr:nth-child(even){background:#f8fafa}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .three.company table tbody tr:last-child,
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .three.names table tbody tr:is(:nth-child(9),:nth-child(12)){background:#e6f5f3}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .refs table,:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .refs :is(tbody,tr,td){display:block;width:100%}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .refs table thead{display:none}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .refs table tbody tr{border-top:1px solid #d8e3e4;padding:10px 2px}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .refs table tbody tr td{width:100%!important;padding:2px 0;background:white;border:none;font-size:14px}
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgText{line-height:1.85}
+}
+/* jdk 記事 v1.1 ここまで */
