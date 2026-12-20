@@ -7614,4 +7614,46 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
   :is(body,#wikibody) .kx5page .jmu25 .juList .juNew {border-top:1px solid #b5c5cc}
   :is(body,#wikibody) .kx5page .jmu25 .juList:not([data-ready]) tr:has(th) {display:none}
 }
+/* 宇仁菅孝宏｜関連資料とコメントを分離。v1.1 の後に追記 */
+:is(body,#wikibody) .kx5page .jmu25 .juNav li:has(a[href$="#jmulinks"])::before,
+:is(body,#wikibody) .kx5page .jmu25 h3:has(#jmulinks)::before {
+  content: "\f02d";
+}
+:is(body,#wikibody) .kx5page .jmu25 h3:has(#jmucomments)::before {
+  content: "\f086";
+}
+:is(body,#wikibody) .kx5page .jmu25 h3:has(#jmucomments) {
+  margin-top: clamp(30px, 3.2cqw, 40px);
+}
+
+/* 投稿ごとに細い区切り線を入れる */
+:is(body,#wikibody) .kx5page .jmu25 .kx5comments {
+  margin-top: 0;
+}
+:is(body,#wikibody) .kx5page .jmu25 .kx5comments ul > li {
+  margin: 0;
+  padding: 12px 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .kx5page .jmu25 .kx5comments ul > li + li {
+  border-top: var(--rule);
+}
+:is(body,#wikibody) .kx5page .jmu25 .kx5comments form.plugin_comment_num2_form {
+  background: transparent;
+  padding: 16px 0 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--rule);
+  box-shadow: none;
+}
+:is(body,#wikibody) .kx5page .jmu25 .kx5comments form.plugin_comment_num2_form > table:has(textarea) {
+  margin-top: 0;
+}
+:is(body,#wikibody) .kx5page .jmu25 .juFoot {
+  text-align: right;
+  margin: 18px 0 0;
+  border-top: var(--rule);
+  padding: 12px 0;
+}
 
