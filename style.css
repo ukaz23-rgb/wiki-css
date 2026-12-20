@@ -7427,8 +7427,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 }
 
 
-
-/* jdkManiacs｜宇仁菅孝宏 / pages/25.html
+/* jdkManiacs 1.1｜宇仁菅孝宏 / pages/25.html
    共通 style.css の末尾に追加。人物ページ専用の .jmu25 配下だけに適用。 */
 :is(body,#wikibody) .kx5page .jmu25 {
   --blue:var(--jdkm-unisuga-mark,#438ee4);
@@ -7460,16 +7459,16 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody) .kx5page .jmu25 :is(.juJob,.juYear) {display:inline-block;margin-top:17px;line-height:1.4;font-weight:600;font-size:clamp(12px,1.16cqw,15px)}
 :is(body,#wikibody) .kx5page .jmu25 .juName .juYear {margin-left:14px;padding-left:14px;border-left:1px solid #b3c4cd}
 :is(body,#wikibody) .kx5page .jmu25 .juArt {position:relative;height:21.5cqw;isolation:isolate}
-:is(body,#wikibody) .kx5page .jmu25 .juArt [class^="juPic"] {position:absolute;top:50%;transform:translateY(-50%);aspect-ratio:1;width:17%;box-shadow:0 3px 13px #122d4e21;opacity:.76}
+:is(body,#wikibody) .kx5page .jmu25 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) {position:absolute;top:50%;transform:translateY(-50%);aspect-ratio:1;width:17%;box-shadow:0 3px 13px #122d4e21;opacity:.76}
 :is(body,#wikibody) .kx5page .jmu25 .juPic0 {left:3%}
 :is(body,#wikibody) .kx5page .jmu25 .juPic4 {right:3%}
 :is(body,#wikibody) .kx5page .jmu25 .juArt :is(.juPic1,.juPic3) {width:25%;z-index:2;opacity:1;box-shadow:0 4px 16px #102d4d2b}
 :is(body,#wikibody) .kx5page .jmu25 .juPic1 {left:13%}
 :is(body,#wikibody) .kx5page .jmu25 .juPic3 {right:13%}
 :is(body,#wikibody) .kx5page .jmu25 .juArt .juPic2 {left:32%;width:36%;z-index:3;opacity:1;box-shadow:0 6px 22px #142c4e38,0 1px 4px #142c4e1a}
-:is(body,#wikibody) .kx5page .jmu25 .juArt [class^="juPic"] :is(p,a,button,img) {display:block;width:100%!important;height:100%!important;max-width:none;max-height:none;line-height:0;margin:0;padding:0}
-:is(body,#wikibody) .kx5page .jmu25 .juArt [class^="juPic"]:hover {opacity:1;filter:brightness(1.07)}
-:is(body,#wikibody) .kx5page .jmu25 .juArt [class^="juPic"]:has(:focus-visible) {z-index:4;opacity:1}
+:is(body,#wikibody) .kx5page .jmu25 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(div,p,a,button,img) {display:block;width:100%!important;height:100%!important;max-width:none;max-height:none;line-height:0;margin:0;padding:0}
+:is(body,#wikibody) .kx5page .jmu25 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4):hover {opacity:1;filter:brightness(1.07)}
+:is(body,#wikibody) .kx5page .jmu25 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4):has(:focus-visible) {z-index:4;opacity:1}
 :is(body,#wikibody) .kx5page .jmu25 .juCopy {position:absolute;bottom:-2.1cqw;left:0;width:100%;text-align:center;font:11px/1.4 Arial,sans-serif;color:#526578}
 :is(body,#wikibody) .kx5page .jmu25 .juNav ul {display:grid;grid-template-columns:repeat(4,1fr);background:#2b3033;color:white}
 :is(body,#wikibody) .kx5page .jmu25 .juNav li {position:relative;display:flex;gap:9px;align-items:center;justify-content:center;min-height:41px;font-size:14px;font-weight:600}
@@ -7507,6 +7506,32 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody) .kx5page .jmu25 .juLinks a:after {content:"\f08e";font:900 12px "Font Awesome 6 Free";color:#cb6c00;float:right;margin-top:5px}
 :is(body,#wikibody) .kx5page .jmu25 .juFoot {font-size:14px;margin:16px 0}
 :is(body,#wikibody) .kx5page .jmu25 .kx5comments {margin-top:16px}
+
+
+/* アットウィキの自動改行と空のアンカーによる余白を取り除く */
+:is(body,#wikibody) .kx5page .jmu25 :is(.juName,.juInfo) br {
+  display: none !important;
+}
+:is(body,#wikibody) .kx5page .jmu25 .juInfo .juModel:not(:first-of-type) {
+  margin-top: 11px;
+}
+:is(body,#wikibody) .kx5page .jmu25 :is(h3,.juBrand) {
+  position: relative;
+}
+:is(body,#wikibody) .kx5page .jmu25 :is(h3,.juBrand) > a[name^="jmu"]:empty {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* PCの表は親幅全体を使う。740px以下の2段表示は維持 */
+@container (width > 740px) {
+  :is(body,#wikibody) .kx5page .jmu25 .juList table {
+    display: table !important;
+    width: 100% !important;
+    table-layout: fixed;
+  }
+}
 
 /* ディスコグラフィー｜元の表はJSなしでも閲覧可能 */
 :is(body,#wikibody) .kx5page .jmu25 .juTotal {margin-left:auto;font-size:13px;color:var(--sub);font-weight:500;letter-spacing:0}
