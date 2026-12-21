@@ -7427,7 +7427,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 }
 
 
-/* jdkManiacs 作曲家共通 2.3｜宇仁菅孝宏・園田隼人・古口駿太郎 */
+/* jdkManiacs 作曲家共通 2.4｜宇仁菅孝宏・園田隼人・古口駿太郎 */
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) {
   --blue:var(--jdkm-unisuga-mark,#438ee4);
   --deep:var(--jdkm-unisuga-text,#155597);
@@ -7785,4 +7785,14 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button):focus-visible {
   outline: 3px solid var(--deep) !important;
   outline-offset: -3px;
+}
+
+/* 古口駿太郎｜関連資料の外部リンクアイコンを末尾の文字に添える */
+:is(body,#wikibody) .kx5page .jmk78 .juLinks a[href]::after {
+  content: "\2060\00a0\00a0\f08e";
+  float: none;
+  display: inline;
+  margin: 0;
+  white-space: nowrap;
+  vertical-align: baseline;
 }
