@@ -7796,3 +7796,50 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
   white-space: nowrap;
   vertical-align: baseline;
 }
+
+
+
+
+
+/* サイドメニュー ｜ 最新の推測とアクセスカウンター */
+:is(body,#wikibody,#menu) .jmMenu .jmLatest::before {
+  background: #116044;
+  border-radius: 0;
+  flex: 0 0 6px;
+}
+
+:is(body,#wikibody,#menu) .jmMenu .jmStats.jmCounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--jm-rule);
+  line-height: 1.6;
+  color: #52636a;
+}
+:is(body,#wikibody,#menu) .jmMenu .jmCounts > p {
+  display: contents;
+}
+:is(body,#wikibody,#menu) .jmMenu .jmCounts br {
+  display: none;
+}
+:is(body,#wikibody,#menu) .jmMenu .jmCounts .jmCount {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  white-space: nowrap;
+}
+:is(body,#wikibody,#menu) .jmMenu .jmCounts .jmValue {
+  font: 600 15px/1.5 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #20282c;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+:is(body,#wikibody,#menu) .jmMenu .jmCounts .jmNow {
+  color: #006d60;
+}
+
+
