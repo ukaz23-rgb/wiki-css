@@ -7841,5 +7841,52 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody,#menu) .jmMenu .jmCounts .jmNow {
   color: #006d60;
 }
+/* サイドメニュー｜アクセスカウンター修正版 */
+:is(body,#wikibody,#menu) .jmMenu .jmAccess {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  align-items: center;
+  gap: 7px 12px;
+  padding: 13px 0;
+  border-top: 1px solid #dde5e6;
+  border-bottom: 1px solid #dde5e6;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+}
 
+:is(body,#wikibody,#menu) .jmMenu .jmAccess > br,
+:is(body,#wikibody,#menu) .jmMenu .jmAccess > p {
+  display: none;
+}
+
+:is(body,#wikibody,#menu) .jmMenu .jmAccessLabel {
+  color: #637279;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+:is(body,#wikibody,#menu) .jmMenu .jmAccessNum,
+:is(body,#wikibody,#menu) .jmMenu .jmAccessNow {
+  color: #20282c;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:is(body,#wikibody,#menu) .jmMenu .jmAccessNow {
+  color: #007870;
+}
+
+:is(body,#wikibody,#menu) .jmMenu .jmAccess * {
+  font-weight: 400 !important;
+}
+
+:is(body,#wikibody,#menu) .jmMenu .jmAccess div p {
+  margin: 0;
+  padding: 0;
+  text-align: inherit;
+}
 
