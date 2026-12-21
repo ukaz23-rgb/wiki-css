@@ -7427,7 +7427,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 }
 
 
-/* jdkManiacs 作曲家共通 2.1｜宇仁菅孝宏・園田隼人・古口駿太郎 */
+/* jdkManiacs 作曲家共通 2.3｜宇仁菅孝宏・園田隼人・古口駿太郎 */
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) {
   --blue:var(--jdkm-unisuga-mark,#438ee4);
   --deep:var(--jdkm-unisuga-text,#155597);
@@ -7465,7 +7465,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juPic1 {left:13%}
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juPic3 {right:13%}
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juArt .juPic2 {left:32%;width:36%;z-index:3;opacity:1;box-shadow:0 6px 22px #142c4e38,0 1px 4px #142c4e1a}
-:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(div,p,a,button,img) {display:block;width:100%!important;height:100%!important;max-width:none;max-height:none;line-height:0;margin:0;padding:0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(div,p,a,button,img) {display:block;width:100%!important;height:100%!important;max-width:none;max-height:none;line-height:0;margin:0;padding:0}
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4):hover {opacity:1;filter:brightness(1.07)}
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4):has(:focus-visible) {z-index:4;opacity:1}
 :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juCopy {position:absolute;bottom:-2.1cqw;left:0;width:100%;text-align:center;font:11px/1.4 Arial,sans-serif;color:#526578}
@@ -7688,7 +7688,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
-:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juCounts :is(th,tr:first-child td) {
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juCounts th {
   background: var(--tint);
   color: var(--deep);
   font-weight: bold;
@@ -7725,3 +7725,64 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody) .kx5page .jmk78 .juLinks ul { grid-template-columns: 1fr; }
 :is(body,#wikibody) .kx5page .jmk78 .juLinks a { display: block; }
 :is(body,#wikibody) .kx5page .jmk78 .juArt a:focus-visible { outline: 3px solid var(--deep); }
+
+/* 上端と右端で背景色・波模様を白になじませる。文字と画像の背面に配置 */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmk78) .juHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --juFade: #fff 0%, #fffffff5 12%, #ffffff80 50%, #ffffff0a 88%, #fff0 100%;
+  background:
+    linear-gradient(to bottom, var(--juFade)) top / 100% clamp(38px, 6cqw, 86px) no-repeat,
+    linear-gradient(to left, var(--juFade)) right / clamp(32px, 10cqw, 144px) 100% no-repeat;
+}
+
+/* 古口駿太郎｜画像を含む要素だけをジャケットの大きさに合わせる */
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(div,p,span,a,button):has(img),
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  line-height: 0;
+}
+
+/* リンクの背景と装飾を消し、画像とクリック領域を残す */
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button)::before,
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button)::after {
+  content: none !important;
+}
+
+/* 画像と別に出力されるリンクは透明な状態で画像に重ねる */
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) a[href]:not(:has(img)) {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  cursor: pointer;
+}
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) a[href]:not(:has(img)) > *,
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) button:not(:has(img)) {
+  display: none !important;
+}
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button):focus-visible {
+  outline: 3px solid var(--deep) !important;
+  outline-offset: -3px;
+}
