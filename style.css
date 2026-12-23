@@ -1238,7 +1238,6 @@
 :is(body,#wikibody,#menu) .jmMenu .jmFold.jmOst { --jm-inset: 6px; }
 :is(body,#wikibody,#menu) .jmMenu .jmFold.jmHistory { --jm-inset: 11px; --jm-n: ""; }
 :is(body,#wikibody,#menu) .jmMenu .jmFold.jmTags { --jm-n: ""; }
-:is(body,#wikibody,#menu) .jmMenu .jmFold.jmPopular { --jm-n: "10"; }
 
 :is(body,#wikibody,#menu) .jmMenu .jmFold:is(.jmHistory,.jmPopular,.jmTags) {
   --jm-h: max(39px,var(--jm-row,35px));
@@ -1289,53 +1288,8 @@
 }
 :is(body,#wikibody,#menu) .jmMenu .jmFold li { min-height: 33px; line-height: 1.55; }
 :is(body,#wikibody,#menu) .jmMenu .jmOst li { min-height: 37px; }
-:where(.jmMenu .jmOst) { --jm-n: "24"; }
-:where(.jmMenu .jmArr,.jmMenu .jmNo) { --jm-n: "3"; }
-:where(.jmMenu .jmIndex) { --jm-n: "2"; }
-:where(.jmMenu .jmRead) { --jm-n: "4"; }
-:where(.jmMenu .jmOld) { --jm-n: "18"; }
-
-/* 折りたたみ｜項目数の表示（1〜40件） */
-.jmMenu .jmFold:has(li:nth-child(1):last-child) { --jm-n: "1"; }
-.jmMenu .jmFold:has(li:nth-child(2):last-child) { --jm-n: "2"; }
-.jmMenu .jmFold:has(li:nth-child(3):last-child) { --jm-n: "3"; }
-.jmMenu .jmFold:has(li:nth-child(4):last-child) { --jm-n: "4"; }
-.jmMenu .jmFold:has(li:nth-child(5):last-child) { --jm-n: "5"; }
-.jmMenu .jmFold:has(li:nth-child(6):last-child) { --jm-n: "6"; }
-.jmMenu .jmFold:has(li:nth-child(7):last-child) { --jm-n: "7"; }
-.jmMenu .jmFold:has(li:nth-child(8):last-child) { --jm-n: "8"; }
-.jmMenu .jmFold:has(li:nth-child(9):last-child) { --jm-n: "9"; }
-.jmMenu .jmFold:has(li:nth-child(10):last-child) { --jm-n: "10"; }
-.jmMenu .jmFold:has(li:nth-child(11):last-child) { --jm-n: "11"; }
-.jmMenu .jmFold:has(li:nth-child(12):last-child) { --jm-n: "12"; }
-.jmMenu .jmFold:has(li:nth-child(13):last-child) { --jm-n: "13"; }
-.jmMenu .jmFold:has(li:nth-child(14):last-child) { --jm-n: "14"; }
-.jmMenu .jmFold:has(li:nth-child(15):last-child) { --jm-n: "15"; }
-.jmMenu .jmFold:has(li:nth-child(16):last-child) { --jm-n: "16"; }
-.jmMenu .jmFold:has(li:nth-child(17):last-child) { --jm-n: "17"; }
-.jmMenu .jmFold:has(li:nth-child(18):last-child) { --jm-n: "18"; }
-.jmMenu .jmFold:has(li:nth-child(19):last-child) { --jm-n: "19"; }
-.jmMenu .jmFold:has(li:nth-child(20):last-child) { --jm-n: "20"; }
-.jmMenu .jmFold:has(li:nth-child(21):last-child) { --jm-n: "21"; }
-.jmMenu .jmFold:has(li:nth-child(22):last-child) { --jm-n: "22"; }
-.jmMenu .jmFold:has(li:nth-child(23):last-child) { --jm-n: "23"; }
-.jmMenu .jmFold:has(li:nth-child(24):last-child) { --jm-n: "24"; }
-.jmMenu .jmFold:has(li:nth-child(25):last-child) { --jm-n: "25"; }
-.jmMenu .jmFold:has(li:nth-child(26):last-child) { --jm-n: "26"; }
-.jmMenu .jmFold:has(li:nth-child(27):last-child) { --jm-n: "27"; }
-.jmMenu .jmFold:has(li:nth-child(28):last-child) { --jm-n: "28"; }
-.jmMenu .jmFold:has(li:nth-child(29):last-child) { --jm-n: "29"; }
-.jmMenu .jmFold:has(li:nth-child(30):last-child) { --jm-n: "30"; }
-.jmMenu .jmFold:has(li:nth-child(31):last-child) { --jm-n: "31"; }
-.jmMenu .jmFold:has(li:nth-child(32):last-child) { --jm-n: "32"; }
-.jmMenu .jmFold:has(li:nth-child(33):last-child) { --jm-n: "33"; }
-.jmMenu .jmFold:has(li:nth-child(34):last-child) { --jm-n: "34"; }
-.jmMenu .jmFold:has(li:nth-child(35):last-child) { --jm-n: "35"; }
-.jmMenu .jmFold:has(li:nth-child(36):last-child) { --jm-n: "36"; }
-.jmMenu .jmFold:has(li:nth-child(37):last-child) { --jm-n: "37"; }
-.jmMenu .jmFold:has(li:nth-child(38):last-child) { --jm-n: "38"; }
-.jmMenu .jmFold:has(li:nth-child(39):last-child) { --jm-n: "39"; }
-.jmMenu .jmFold:has(li:nth-child(40):last-child) { --jm-n: "40"; }
+/* 折りたたみ項目数はサイドメニュー機能 v1.3 で設定 */
+.jmMenu .jmFold { --jm-n: ""; }
 
 /* 折りたたみ｜件数と開閉矢印の配置・向き */
 :is(body,#wikibody,#menu) .jmMenu .jmFold::after,
