@@ -7538,6 +7538,31 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody) .kx5page .kx5pointlead .ys10para:first-of-type {
   margin-bottom: 1em;
 }
+/* イースX（118）専用。背景の二人をタイトルとジャケットの間に配置 */
+:is(body,#wikibody) .kx5page .kx5hero .kx5wave:has(img[src*="Ys-X-OST" i]) {
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  opacity: .31;
+  mask-image: linear-gradient(90deg, transparent 32%, #000 41%, #000 58%, transparent 65%);
+}
+:is(body,#wikibody) .kx5page .kx5hero .kx5wave img[src*="Ys-X-OST" i] {
+  position: absolute;
+  left: 23%;
+  top: 0;
+  width: 54cqw !important;
+  height: 54cqw !important;
+  object-fit: contain;
+  filter: saturate(.8);
+  mask-image: linear-gradient(transparent, #000 4%, #000 29%, transparent 47%);
+}
+/* 狭い画面では手前のジャケットだけを表示 */
+@container (max-width: 855px) {
+  :is(body,#wikibody) .kx5page .kx5hero .kx5wave:has(img[src*="Ys-X-OST" i]) {
+    display: none;
+  }
+}
+
 
 
 
