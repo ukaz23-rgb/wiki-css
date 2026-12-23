@@ -7538,13 +7538,19 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 :is(body,#wikibody) .kx5page .kx5pointlead .ys10para:first-of-type {
   margin-bottom: 1em;
 }
+/* イースXのみ、背景を周囲の白地に合わせる */
+:is(body,#wikibody) .kx5page .kx5hero:has(.kx5wave img[src*="Ys-X-OST" i]) {
+  background: #fff;
+}
 /* イースX（118）専用。背景の二人をタイトルとジャケットの間に配置 */
 :is(body,#wikibody) .kx5page .kx5hero .kx5wave:has(img[src*="Ys-X-OST" i]) {
   inset: 0;
   height: 100%;
   overflow: hidden;
-  opacity: .32;
-  mask-image: linear-gradient(101deg, transparent 29%, #000 41%, #000 61%, transparent 76%);
+  opacity: .27;
+  mask-image: radial-gradient(ellipse 21% 51% at 51% 51%,
+    #000 28%, rgba(0,0,0,.93) 47%, rgba(0,0,0,.54) 70%,
+    rgba(0,0,0,.12) 89%, transparent 100%);
 }
 :is(body,#wikibody) .kx5page .kx5hero .kx5wave img[src*="Ys-X-OST" i] {
   position: absolute;
@@ -7554,7 +7560,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
   height: 61cqw !important;
   object-fit: contain;
   filter: saturate(.82);
-  mask-image: linear-gradient(#000 19%, rgba(0,0,0,.14) 44%, transparent 54%);
+  mask-image: linear-gradient(90deg, transparent 21%, #000 36%, #000 70%, transparent 87%);
 }
 /* 狭い画面では手前のジャケットだけを表示 */
 @container (max-width: 855px) {
@@ -7562,6 +7568,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
     display: none;
   }
 }
+
 
 
 
