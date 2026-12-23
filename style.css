@@ -7516,6 +7516,28 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
   text-align: inherit;
 }
 
+/* イースX　追加曲の注記 */
+:is(body,#wikibody) .kx5page .kx5disc td .ys10extra {
+  display: block;
+  margin-top: 3px;
+  color: #58666a;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+/* ポイント冒頭の段落間隔 */
+:is(body,#wikibody) .kx5page .kx5pointlead .ys10para {
+  display: block;
+}
+:is(body,#wikibody) .kx5page .kx5pointlead .ys10para + br {
+  display: none;
+}
+:is(body,#wikibody) .kx5page .kx5pointlead .ys10para:first-of-type {
+  margin-bottom: 1em;
+}
 
 
 
