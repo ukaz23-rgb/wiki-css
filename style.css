@@ -7543,18 +7543,18 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
   inset: 0;
   height: 100%;
   overflow: hidden;
-  opacity: .31;
-  mask-image: linear-gradient(90deg, transparent 32%, #000 41%, #000 58%, transparent 65%);
+  opacity: .32;
+  mask-image: linear-gradient(101deg, transparent 29%, #000 41%, #000 61%, transparent 76%);
 }
 :is(body,#wikibody) .kx5page .kx5hero .kx5wave img[src*="Ys-X-OST" i] {
   position: absolute;
-  left: 23%;
+  left: 19%;
   top: 0;
-  width: 54cqw !important;
-  height: 54cqw !important;
+  width: 61cqw !important;
+  height: 61cqw !important;
   object-fit: contain;
-  filter: saturate(.8);
-  mask-image: linear-gradient(transparent, #000 4%, #000 29%, transparent 47%);
+  filter: saturate(.82);
+  mask-image: linear-gradient(#000 19%, rgba(0,0,0,.14) 44%, transparent 54%);
 }
 /* 狭い画面では手前のジャケットだけを表示 */
 @container (max-width: 855px) {
@@ -7562,6 +7562,7 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
     display: none;
   }
 }
+
 
 
 
