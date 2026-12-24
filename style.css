@@ -7927,3 +7927,11 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 
 :is(body,#wikibody) .kx5page .jmi65 .juList tbody td:last-child {white-space:normal;overflow-wrap:anywhere}
 
+
+
+
+
+
+/* ファルコム音楽診断メーカー  */
+.jmt4Art{display:none!important}
+.jmt4Root{display:block;min-width:0;scroll-margin-top:68px}
