@@ -1,0 +1,396 @@
+/* jdkManiacs 作曲家共通 2.9.1｜真我光生・神藤由東大・宇仁菅孝宏・園田隼人・古口駿太郎 */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) {
+  --blue:var(--jdkm-unisuga-mark,#438ee4);
+  --deep:var(--jdkm-unisuga-text,#155597);
+  --tint:var(--jdkm-unisuga-bg,#e7f2ff);
+  --rule:1px solid var(--line,#dbe3ea);
+  --link:#006f72;
+  --sub:#526269;
+  max-width:1216px;
+  margin:auto;
+  font-size:15px;
+  container-type:inline-size;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) [hidden], :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) > br, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juHero,.juArt,.juName,.juChapter,.juGear,.juInfo,.juBody,.juList) > br, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) p:has(> br:only-child):not(:has(span,a,img)) {display:none!important}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juText,.juList,.juLinks,.juFoot) a[href] {color:var(--link)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) a[href]:hover {text-decoration:underline;text-underline-offset:3px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juList,.juArt) :is(button,select,input) {font:inherit;color:inherit;cursor:pointer;border:0;border-radius:0;background:transparent;padding:0;margin:0;min-width:0;box-shadow:none}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(button,input,select,a):focus-visible {outline:2px solid var(--deep);outline-offset:2px}
+
+/* ヘッダー｜中央・内側・外側の幅を変えて重ねる */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juHero {display:grid;grid-template-columns:33% 67%;align-items:center;isolation:isolate;position:relative;overflow:hidden;padding:2.1cqw 6cqw 2.6cqw;background:linear-gradient(106deg,#fff 23%,var(--tint) 88%,var(--juEnd,#f5faff))}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juHero:before {content:"";position:absolute;inset:-10% 0;z-index:-1;background:repeating-radial-gradient(circle at 58% -38%,transparent 0 4px,var(--blue) 4.5px 5px,transparent 5.5px 7px);mask-image:linear-gradient(100deg,transparent 19%,black 46%,transparent 92%);opacity:.14}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juName {position:relative;z-index:2}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juBrand a {color:inherit}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juBrand {display:flex;gap:9px;align-items:center;color:var(--deep);font:700 clamp(12px,1.23cqw,16px)/1.3 Arial,sans-serif;letter-spacing:.055em}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juBrand:before {content:"";width:2.5cqw;height:3px;background:var(--blue)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juName :is(h1,h2) {margin:12px 0 4px;padding:0;background:none;border:0;color:var(--ink);font-size:4.4cqw;letter-spacing:.06em;line-height:1.25;font-weight:700}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLatin {display:block;color:var(--juLatin,#425267);font:normal clamp(15px,1.6cqw,21px)/1.4 Arial,sans-serif;letter-spacing:.09em}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juJob,.juYear) {display:inline-block;margin-top:17px;line-height:1.4;font-weight:600;font-size:clamp(12px,1.16cqw,15px)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juName .juYear {margin-left:14px;padding-left:14px;border-left:1px solid #b3c4cd}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juArt {position:relative;height:21.5cqw;isolation:isolate}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) {position:absolute;top:50%;transform:translateY(-50%);aspect-ratio:1;width:17%;box-shadow:0 3px 13px #122d4e21;opacity:.76}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juPic0 {left:3%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juPic4 {right:3%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juArt :is(.juPic1,.juPic3) {width:25%;z-index:2;opacity:1;box-shadow:0 4px 16px #102d4d2b}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juPic1 {left:13%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juPic3 {right:13%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juArt .juPic2 {left:32%;width:36%;z-index:3;opacity:1;box-shadow:0 6px 22px #142c4e38,0 1px 4px #142c4e1a}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(div,p,a,button,img) {display:block;width:100%!important;height:100%!important;max-width:none;max-height:none;line-height:0;margin:0;padding:0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4):hover {opacity:1;filter:brightness(1.07)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4):has(:focus-visible) {z-index:4;opacity:1}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCopy {position:absolute;bottom:-2.1cqw;left:0;width:100%;text-align:center;font:11px/1.4 Arial,sans-serif;color:#526578}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav ul {display:grid;grid-template-columns:repeat(4,1fr);background:#2b3033;color:white}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li {position:relative;display:flex;gap:9px;align-items:center;justify-content:center;min-height:41px;font-size:14px;font-weight:600}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li+li {border-left:1px solid #ffffff24}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li:hover {background:#126c70}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav a[href] {color:white;text-decoration:none}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav a:after {content:"";position:absolute;inset:0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li:before, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:before {font:900 1em/1 "Font Awesome 6 Free";color:#9edbd6}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li:nth-child(1):before, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:nth-of-type(1):before {content:"\f007";color:var(--juIcon,#9ecbff)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li:nth-child(2):before, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:nth-of-type(2):before {content:"\f51f"}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li:nth-child(3):before, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:nth-of-type(3):before {content:"\f1de"}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li:nth-child(4):before, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:nth-of-type(4):before {content:"\f086"}
+
+/* プロフィールと機材 */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3 {display:flex;align-items:center;gap:9px;margin:clamp(26px,2.7cqw,36px) 0 0;padding-bottom:12px;font-size:clamp(20px,1.8cqw,24px);border-bottom:2px solid var(--ink)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:nth-of-type(n):before {font-size:.85em;color:var(--teal)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:first-of-type:before {color:var(--deep)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juChapter,.juGear) {display:grid;grid-template-columns:17% minmax(0,1fr);gap:2%;padding:19px .6cqw}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juChapter+.juChapter {border-top:var(--rule)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juChapter:has(+h3) {padding-bottom:0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLabel {font-size:16px;line-height:1.85;font-weight:700}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juChapter .juLabel {display:flex;align-items:baseline;gap:10px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juChapter .juLabel:before {content:"";background:var(--blue);width:17px;height:2px;flex:none;transform:translateY(-.3em)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juText {font-size:clamp(15px,1.33cqw,16px);line-height:1.94;color:#222b30;overflow-wrap:anywhere;line-break:strict}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juText+.juText {margin-top:12px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juGear {grid-template-columns:24% minmax(0,1fr);border-bottom:var(--rule);padding:13px 1cqw}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juGear .juLabel {font-size:14px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juSoft {padding:16px 1cqw 12px;font-weight:bold;border-bottom:var(--rule)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFine {font-size:13px;font-weight:400;color:var(--sub)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juModel, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juInfo .juFine {display:block}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juModel {font-weight:700}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFine+.juModel {margin-top:11px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLinks ul {display:grid;grid-template-columns:1fr 1fr;column-gap:4%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLinks li {font-size:14px;border-bottom:var(--rule);padding:13px 0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLinks a:after {content:"\f08e";font:900 12px "Font Awesome 6 Free";color:#cb6c00;float:right;margin-top:5px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFoot {font-size:14px;margin:16px 0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .kx5comments {margin-top:16px}
+
+
+/* アットウィキの自動改行と空のアンカーによる余白を取り除く */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juName,.juInfo) br {
+  display: none !important;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juInfo .juModel:not(:first-of-type) {
+  margin-top: 11px;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(h3,.juBrand) {
+  position: relative;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(h3,.juBrand) > a[name^="jmu"]:empty {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* PCの表は親幅全体を使う。740px以下の2段表示は維持 */
+@container (width > 740px) {
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList table {
+    display: table !important;
+    width: 100% !important;
+    table-layout: fixed;
+  }
+}
+
+/* ディスコグラフィー｜元の表はJSなしでも閲覧可能 */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTotal {margin-left:auto;font-size:13px;color:var(--sub);font-weight:500;letter-spacing:0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juGuide {font-size:14px;color:var(--sub);margin:15px 0 18px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList {scroll-margin-top:105px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juBar,.juTabs,.juFields,.juLine,.juPages) {display:flex;align-items:center;gap:10px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juLine,.juBar) {justify-content:space-between}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juBar {border-bottom:var(--rule);flex-wrap:wrap;align-items:stretch}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTabs {gap:20px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTabs button {font-weight:700;color:var(--sub);min-height:40px;padding:0 4px 7px;height:100%;border-bottom:3px solid transparent}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTabs button[aria-pressed=true] {color:var(--link);border-color:var(--teal)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTabs b {font:700 14px Arial}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields {margin-bottom:8px;gap:8px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields :is(button,input,select) {padding:0 9px;font-size:14px;border:1px solid #bcc9ce;height:38px;background:white}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields input {width:19cqw;cursor:text}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields button, :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juPages button {font:22px/1 Arial;color:var(--link);border:var(--rule);width:38px;height:38px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juPages button:disabled {color:#abbac4;cursor:default}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLine {font-size:13px;color:var(--sub);padding:10px 0}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLine select {color:var(--link);font-weight:700}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.45}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList :is(td,th) {padding:9px 1.1cqw;text-align:left;vertical-align:middle;border:0;border-bottom:var(--rule);overflow-wrap:anywhere}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th {background:#f0f5f6;font-size:13px;font-weight:bold;color:#394c53}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th:first-child {width:15%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th:nth-child(2) {width:23%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th:nth-child(4) {width:20%}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th button {width:100%;text-align:left}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th button:after {content:"\f0dc";font:900 11px "Font Awesome 6 Free";margin-left:7px;color:#738b93}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th[aria-sort=ascending] button:after {content:"\f062";color:var(--link)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList th[aria-sort=descending] button:after {content:"\f063";color:var(--link)}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList td:not(:nth-child(3)) {font-size:14px;color:#41515a}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList td:nth-child(4) {font-weight:bold;font-size:13px}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juOther {display:inline-block;margin-left:9px;font-size:12px;color:var(--sub);font-weight:400}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNew td {border-top:2px solid #bccbd2}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList tbody tr:hover {background:#f6fafb}
+@container (max-width:960px) {
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields {width:100%;display:grid;grid-template-columns:1fr auto auto}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields input {width:100%}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTabs {border-bottom:var(--rule);width:100%}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li {font-size:13px;gap:5px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juChapter {grid-template-columns:150px minmax(0,1fr)}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juOther {display:block;margin:0}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCopy {font-size:10px}
+}
+@container (max-width:740px) {
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juHero {grid-template-columns:1fr;gap:14px;padding:19px 1cqw 9px;background:linear-gradient(160deg,#fff 28%,var(--tint))}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juHero:before {mask-image:linear-gradient(135deg,transparent 19%,black 78%);opacity:.12}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juName :is(h1,h2) {font-size:clamp(30px,8.4cqw,39px);margin:8px 0 2px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juBrand:before {width:24px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juName :is(.juJob,.juYear) {position:absolute;bottom:2px;right:0;margin:0;padding:0;border:0}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juName .juJob {bottom:25px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juArt {width:min(100%,470px);height:min(36cqw,172px);margin:0 auto 16px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCopy {bottom:-17px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav ul {grid-template-columns:1fr 1fr;gap:1px;background:#455055}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li {background:#2b3033;border:0!important;font-size:clamp(11px,3.47cqw,14px)}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3 {font-size:19px;padding-bottom:10px;flex-wrap:wrap}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTotal {font-size:12px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) :is(.juChapter,.juGear,.juLinks ul) {display:block}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juChapter {padding:15px 0 17px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLabel {margin-bottom:5px;font-size:15px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juText {line-height:1.88}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juSoft .juFine {display:block}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juGear {font-size:14px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juGear .juLabel {color:var(--link)}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields {grid-template-columns:minmax(0,1fr) 38px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFields input {grid-column:1/-1}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTabs {gap:11px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juTabs button {font-size:14px;padding:0 2px 5px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juLine {flex-wrap:wrap}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juPages {margin-left:auto}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList :is(table,thead,tbody) {display:block;width:100%}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList tr {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;align-items:center;border-bottom:var(--rule);padding:10px 0}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList :is(td,th):nth-child(n) {width:auto;background:none;border:none;padding:0}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList[data-ready] thead tr {display:flex;justify-content:space-between;padding:8px 5px;background:#f0f5f6}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList[data-ready] th:last-child {display:none}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList tbody td:nth-child(1) {grid-area:2/2;text-align:right;font-size:12px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList tbody td:nth-child(2) {grid-area:2/1;font-size:12px;color:var(--link)}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList tbody td:nth-child(3) {grid-area:1/1;font-size:14px;font-weight:600}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList tbody td:nth-child(4) {grid-area:1/2;text-align:right;max-width:92px;font-size:12px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juOther {font-size:11px}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList .juNew {border-top:1px solid #b5c5cc}
+  :is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juList:not([data-ready]) tr:has(th) {display:none}
+}
+
+/* 共通｜関連資料とコメントを分離。v1.1 の後に追記 */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juNav li:has(a[href$="#jmulinks"])::before,
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:has(#jmulinks)::before {
+  content: "\f02d";
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:has(#jmucomments)::before {
+  content: "\f086";
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) h3:has(#jmucomments) {
+  margin-top: clamp(30px, 3.2cqw, 40px);
+}
+
+/* 投稿ごとに細い区切り線を入れる */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .kx5comments {
+  margin-top: 0;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .kx5comments ul > li {
+  margin: 0;
+  padding: 12px 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .kx5comments ul > li + li {
+  border-top: var(--rule);
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .kx5comments form.plugin_comment_num2_form {
+  background: transparent;
+  padding: 16px 0 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--rule);
+  box-shadow: none;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .kx5comments form.plugin_comment_num2_form > table:has(textarea) {
+  margin-top: 0;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juFoot {
+  text-align: right;
+  margin: 18px 0 0;
+  border-top: var(--rule);
+  padding: 12px 0;
+}
+
+/* 園田隼人の配色 */
+:is(body,#wikibody) .kx5page .jms24 {
+  --blue: var(--jdkm-sonoda-mark,#3eb179);
+  --deep: var(--jdkm-sonoda-text,#196344);
+  --tint: var(--jdkm-sonoda-bg,#e3f5e9);
+  --juIcon: #95e4b0;
+  --juLatin: #42564c;
+  --juEnd: #f6fcf8;
+}
+/* 担当曲数の一覧 */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCounts table {
+  display: table;
+  width: 100%;
+  max-width: 700px;
+  border-collapse: collapse;
+  margin: 14px 0 6px;
+  table-layout: fixed;
+  font-size: clamp(12px, 2.9cqw, 15px);
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCounts :is(th,td) {
+  border: 0;
+  border-bottom: var(--rule);
+  text-align: left;
+  padding: 8px clamp(4px,1cqw,12px);
+  background: white;
+  color: inherit;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCounts th {
+  background: var(--tint);
+  color: var(--deep);
+  font-weight: bold;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCounts :is(th,td):nth-child(2) {
+  width: 5em;
+  text-align: center;
+}
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juCounts :is(th,td):last-child {
+  width: 7em;
+  text-align: right;
+  font-weight: bold;
+}
+:is(body,#wikibody) .kx5page .jms24 .juCounts + .juText {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 0 0 14px;
+}
+:is(body,#wikibody) .kx5page .jms24 .juModel + .juModel { margin-top: 10px; }
+
+/* 古口駿太郎｜配色と本文内ナビゲーション */
+:is(body,#wikibody) .kx5page .jmk78 {
+  --blue: var(--jdkm-koguchi-mark,#946aca);
+  --deep: var(--jdkm-koguchi-text,#624096);
+  --tint: var(--jdkm-koguchi-bg,#f2ecfc);
+  --juIcon: #d5b9ff;
+  --juLatin: #514863;
+  --juEnd: #fbf9ff;
+}
+:is(body,#wikibody) .kx5page .jmk78 .juNav li:nth-child(2)::before { content: "\f001"; }
+:is(body,#wikibody) .kx5page .jmk78 .juNav li:nth-child(3)::before { content: "\f025"; }
+:is(body,#wikibody) .kx5page .jmk78 .juNav li:last-child::before { content: "\f02d"; }
+:is(body,#wikibody) .kx5page .jmk78 .juLabel a { color: inherit; scroll-margin-top: 85px; }
+:is(body,#wikibody) .kx5page .jmk78 .juLinks ul { grid-template-columns: 1fr; }
+:is(body,#wikibody) .kx5page .jmk78 .juLinks a { display: block; }
+:is(body,#wikibody) .kx5page .jmk78 .juArt a:focus-visible { outline: 3px solid var(--deep); }
+
+/* 上端と右端で背景色・波模様を白になじませる。文字と画像の背面に配置 */
+:is(body,#wikibody) .kx5page :is(.jmu25,.jms24,.jmj64,.jmi65,.jmk78) .juHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --juFade: #fff 0%, #fffffff5 12%, #ffffff80 50%, #ffffff0a 88%, #fff0 100%;
+  background:
+    linear-gradient(to bottom, var(--juFade)) top / 100% clamp(38px, 6cqw, 86px) no-repeat,
+    linear-gradient(to left, var(--juFade)) right / clamp(32px, 10cqw, 144px) 100% no-repeat;
+}
+
+/* 古口駿太郎｜画像を含む要素だけをジャケットの大きさに合わせる */
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(div,p,span,a,button):has(img),
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  line-height: 0;
+}
+
+/* リンクの背景と装飾を消し、画像とクリック領域を残す */
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button)::before,
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button)::after {
+  content: none !important;
+}
+
+/* 画像と別に出力されるリンクは透明な状態で画像に重ねる */
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) a[href]:not(:has(img)) {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  cursor: pointer;
+}
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) a[href]:not(:has(img)) > *,
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) button:not(:has(img)) {
+  display: none !important;
+}
+:is(body,#wikibody) .kx5page .jmk78 .juArt :is(.juPic0,.juPic1,.juPic2,.juPic3,.juPic4) :is(a,button):focus-visible {
+  outline: 3px solid var(--deep) !important;
+  outline-offset: -3px;
+}
+
+/* 古口駿太郎｜関連資料の外部リンクアイコンを末尾の文字に添える */
+:is(body,#wikibody) .kx5page .jmk78 .juLinks a[href]::after {
+  content: "\2060\00a0\00a0\f08e";
+  float: none;
+  display: inline;
+  margin: 0;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* 神藤由東大｜社外スタッフ・赤 */
+:is(body,#wikibody) .kx5page .jmj64 {
+  --blue:#d94d55;
+  --deep:#a32c38;
+  --tint:#fce6e7;
+  --juIcon:#ffaaaa;
+  --juEnd:#fff7f7;
+  --juLatin:#624348;
+}
+:is(body,#wikibody) .kx5page .jmj64 .juPic2 img {object-fit:cover}
+:is(body,#wikibody) .kx5page .jmj64 .juNav li:nth-child(3)::before,
+:is(body,#wikibody) .kx5page .jmj64 h3:nth-of-type(3)::before {content:"\f02d"}
+:is(body,#wikibody) .kx5page .jmj64 .juNav li:nth-child(4)::before {content:"\f086"}
+:is(body,#wikibody) .kx5page .jmj64 .juList .juOther {white-space:normal;overflow-wrap:anywhere}
+:is(body,#wikibody) .kx5page .jmj64 .juList {scroll-margin-top:65px}
+
+/* 真我光生 */
+:is(body,#wikibody) .kx5page .jmi65 {
+ --blue:#e3ad13;--deep:#856000;--tint:#fff1b9;--juIcon:#ffda62;--juEnd:#fffbeb;--juLatin:#61563b
+}
+.jmi65 .juList{scroll-margin-top:60px}
+.jmi65 .juList td:last-child{overflow-wrap:anywhere}
+.jmi65 .juList td:last-child strong{color:#855c00}
+.jmi65 .juPic4 img{object-fit:cover}
+
+:is(body,#wikibody) .kx5page .jmi65 .juList tbody td:last-child {white-space:normal;overflow-wrap:anywhere}
