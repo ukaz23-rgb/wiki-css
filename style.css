@@ -6249,3 +6249,24 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 
 
 
+
+/* ==================================================
+   アットウィキ標準サイドメニューの整理
+   Wiki内のスレッド・人気記事・更新ページのみ非表示
+   広告・外部ランキング・独自メニューは対象外
+   ================================================== */
+
+.atwiki-left-column > .atwiki-contents-shadow:is(
+  :has(> .atwiki-forum-more-button),
+  #page-ranking-list,
+  #update-page-list
+):not(:has(
+  iframe,
+  ins,
+  .atwiki-side-ads,
+  .atwiki-sp-box-banner,
+  [data-ad-slot]
+)) {
+  display: none !important;
+}
+
