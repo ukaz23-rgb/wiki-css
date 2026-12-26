@@ -6214,3 +6214,38 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 /* ファルコム音楽診断メーカー  */
 .jmt4Art{display:none!important}
 .jmt4Root{display:block;min-width:0;scroll-margin-top:68px}
+
+
+/* トップページ・音楽スタッフ */
+@container (max-width: 615px) {
+  .jmHome3 #jmh3-staff .team { gap: 12px; padding: 14px 0; }
+  .jmHome3 #jmh3-staff .team > div + div { padding: 12px 0 0; }
+  .jmHome3 #jmh3-staff .team h3 { margin: 0 0 5px; font-size: 14px; }
+  .jmHome3 #jmh3-staff .team > div > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 4cqw;
+    align-items: stretch;
+  }
+  .jmHome3 #jmh3-staff .person {
+    min-height: 42px;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .jmHome3 #jmh3-staff .person::before { flex: 0 0 8px; height: 8px; }
+  .jmHome3 #jmh3-staff .person a { display: flex; align-items: center; min-height: 42px; flex: 1; }
+  .jmHome3 #jmh3-staff .person button {
+    flex: 0 0 36px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+  }
+  .jmHome3 #jmh3-staff .person button:active { background: #e0eeef; }
+}
+@container (max-width: 274px) {
+  .jmHome3 #jmh3-staff .team > div > div { grid-template-columns: 1fr; }
+}
+
+
+
