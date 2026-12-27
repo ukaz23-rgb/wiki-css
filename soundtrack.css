@@ -1314,3 +1314,38 @@
     display: none;
   }
 }
+
+
+
+
+/* 創の軌跡（84）｜ジャケット右側の人物を中央に配置 */
+:is(body,#wikibody) .kx5page .kx5hero:has(.hj84bg) { background: #fff; }
+:is(body,#wikibody) .kx5page .kx5hero .hj84bg .kx5wave {
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  opacity: .29;
+  mask-image: linear-gradient(90deg,transparent 40%,#000 50%,#000 59%,transparent 69%);
+}
+:is(body,#wikibody) .kx5page .kx5hero .hj84bg .kx5wave img {
+  position: absolute;
+  left: 6%;
+  top: 50%;
+  transform: translateY(-24%);
+  width: 65cqw !important;
+  height: 65cqw !important;
+  object-fit: contain;
+  filter: saturate(.82);
+  mask-image: linear-gradient(180deg,transparent 5%,#000 13%,#000 32%,transparent 44%);
+}
+:is(body,#wikibody) .kx5page .hj84bg { display: contents; }
+:is(body,#wikibody) .kx5page .kx5disc td .hj84orig {
+  display: inline-block;
+  font-size: 12px;
+  color: #53656b;
+  white-space: nowrap;
+  margin-left: .6em;
+}
+@container (max-width:855px) {
+  :is(body,#wikibody) .kx5page .kx5hero .hj84bg .kx5wave { display: none; }
+}
