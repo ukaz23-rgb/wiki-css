@@ -6270,3 +6270,234 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
   display: none !important;
 }
 
+
+
+
+
+
+/* jdkManiacs | 120 ダイナミックレンジ | style.css の読みもの共通設定と soundtrack.css を併用 */
+:is(body,#wikibody) .jmDR { width:100%; max-width:1120px; margin:0 auto; }
+:is(body,#wikibody) .jmDR * { box-sizing:border-box }
+:is(body,#wikibody) .jmDR .sgHero { padding:1.2cqw 0 0 1cqw;min-height:0;justify-content:space-between }
+:is(body,#wikibody) .jmDR .sgIntro { width:54%;padding-bottom:2cqw }
+:is(body,#wikibody) .jmDR .sgIntro h2 { font-size:4.41cqw;line-height:1.33;letter-spacing:-.057em;margin:.35em 0 .42em;white-space:nowrap }
+:is(body,#wikibody) .jmDR .sgCover { position:static;transform:none;width:46%;margin:0 }
+:is(body,#wikibody) .jmDR .sgCover img { aspect-ratio:auto }
+:is(body,#wikibody) .jmDR .question { font-weight:bold;line-height:1.6;letter-spacing:.045em;font-size:clamp(15px,1.69cqw,20px);color:#006f71 }
+:is(body,#wikibody) .jmDR .question:before { content:"";display:inline-block;background:#f58818;vertical-align:middle;width:1.65em;height:3px;margin-right:.65em;transform:translateY(-.1em) }
+:is(body,#wikibody) .jmDR .sgTopNav ul { grid-template-columns:repeat(5,1fr) 1.22fr;background:#20272a }
+:is(body,#wikibody) .jmDR .sgTopNav a { font-size:14px;min-height:45px }
+:is(body,#wikibody) .jmDR .sgTopNav a:hover { background:#007f81 }
+:is(body,#wikibody) .jmDR a[href*="#dr120vote"]:before { display:none }
+:is(body,#wikibody) .jmDR .sgTop { margin:0 0 36px }
+/* 導入と中央値 */
+:is(body,#wikibody) .jmDR .lead { margin:26px 0 23px }
+:is(body,#wikibody) .jmDR .sgTop .sgText+.sgText { margin-top:.48em }
+:is(body,#wikibody) .jmDR :is(strong,b) { color:var(--jdkm-ink) }
+:is(body,#wikibody) .jmDR .sgText :is(strong,b) { background:linear-gradient(transparent 75%,#ccefed 75%) }
+:is(body,#wikibody) .jmDR .pair { display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw }
+:is(body,#wikibody) .jmDR :is(.duoout,.out) { --t:#c6560c;--fill:#ec791d;--bg:#fff6ed }
+:is(body,#wikibody) .jmDR :is(.duoin,.in) { --t:#007677;--fill:#008988;--bg:#eef8f7 }
+:is(body,#wikibody) .jmDR :is(.duoout,.duoin) { padding:1.5cqw 2.1cqw 1.4cqw;background:var(--bg);border-top:3px solid var(--fill) }
+:is(body,#wikibody) .jmDR .pairlabel { display:flex;align-items:center;font-weight:700;gap:.95em;font-size:clamp(13px,1.36cqw,16px);line-height:1.4 }
+:is(body,#wikibody) .jmDR .pairlabel :is(strong,b) { color:var(--t);font-size:1.14em }
+:is(body,#wikibody) .jmDR .pairlabel .names { border-left:1px solid #132b2c38;padding-left:.95em }
+:is(body,#wikibody) .jmDR .meter { display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;margin:.94cqw 0 }
+:is(body,#wikibody) .jmDR .meter .median { display:block;font:bold 12px/1.2 var(--jdkm-font-article);color:#506063;margin-bottom:2px }
+:is(body,#wikibody) .jmDR .meter .unit { font:bold 2.3cqw/1 Arial;letter-spacing:-.06em;margin-right:.22em;color:var(--t) }
+:is(body,#wikibody) .jmDR .meter .value { font:700 5cqw/.92 Arial;letter-spacing:-.07em;color:var(--t) }
+:is(body,#wikibody) .jmDR .caption { font-size:clamp(14px,1.42cqw,16px);line-height:1.5;font-weight:bold }
+:is(body,#wikibody) .jmDR .fine { font-size:13px;line-height:1.8;color:#536366 }
+:is(body,#wikibody) .jmDR .under { text-align:right;margin-top:7px }
+/* 本文と計測方法 */
+:is(body,#wikibody) .jmDR .story { display:grid;grid-template-columns:1fr 20%;gap:4.2%;align-items:center }
+:is(body,#wikibody) .jmDR .fold { margin-top:20px;border-block:1px solid #d4dfe0 }
+:is(body,#wikibody) .jmDR .fold .plugin_openclose_b { padding:13px 36px 13px 16px;font-weight:700;font-size:15px;line-height:1.6;position:relative;list-style:none;cursor:pointer;color:#006b6e;background:#f5f9f9 }
+:is(body,#wikibody) .jmDR .fold .plugin_openclose_b:hover { background:#eaf5f5 }
+:is(body,#wikibody) .jmDR .fold .plugin_openclose_b:after { content:'＋';font-size:18px;position:absolute;right:14px;top:50%;transform:translateY(-50%) }
+:is(body,#wikibody) .jmDR .fold:has([aria-expanded=true]) .plugin_openclose_b:after { content:'－' }
+:is(body,#wikibody) .jmDR .inside { padding:18px 15px }
+:is(body,#wikibody) .jmDR .inside a,
+:is(body,#wikibody) .jmDR .related a { color:#006d6f;text-decoration-line:underline;text-underline-offset:4px;text-decoration-color:#78bcb9 }
+:is(body,#wikibody) .jmDR a:hover { text-decoration-color:currentColor }
+:is(body,#wikibody) .jmDR .fine a { display:inline-block;margin-top:12px }
+/* DR分布 */
+:is(body,#wikibody) .jmDR .figure { margin:20px 0 8px;padding:20px 3% 13px;border:1px solid var(--sg-line);font-variant-numeric:tabular-nums }
+:is(body,#wikibody) .jmDR .figure .charttitle,
+:is(body,#wikibody) .jmDR .legend,
+:is(body,#wikibody) .jmDR .legend span { display:flex;align-items:center }
+:is(body,#wikibody) .jmDR .figure .charttitle { justify-content:space-between;gap:8px;flex-wrap:wrap }
+:is(body,#wikibody) .jmDR .legend { gap:18px;font-size:14px;font-weight:700 }
+:is(body,#wikibody) .jmDR .legend span:before { content:'';width:11px;height:11px;background:var(--fill);margin-right:7px }
+:is(body,#wikibody) .jmDR .graph { position:relative;padding-left:38px;margin:18px 0 28px }
+:is(body,#wikibody) .jmDR .axis { position:absolute;left:0;top:6.25%;bottom:0;width:30px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;line-height:0;color:#5e696d;font-size:12px }
+:is(body,#wikibody) .jmDR .plot { position:relative;display:flex;height:clamp(154px,19cqw,215px);border-bottom:1px solid #a2b3b4;background:repeating-linear-gradient(to top,transparent 0 calc(31.25% - 1px),#dbe4e5 calc(31.25% - 1px) 31.25%) }
+:is(body,#wikibody) .jmDR .bins { position:relative;display:flex;justify-content:center;align-items:end;width:10%;gap:4% }
+:is(body,#wikibody) .jmDR .bins :is(.in,.out) { background:var(--fill);width:32%;max-width:34px;position:relative }
+:is(body,#wikibody) .jmDR .tick { position:absolute;top:100%;font-weight:bold;font-size:14px;line-height:2 }
+:is(body,#wikibody) .jmDR .xaxis { text-align:center;font-size:13px;font-weight:700;color:#4f5c60 }
+/* 比較表 */
+:is(body,#wikibody) .jmDR :is(.people,.songs) table { border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;text-align:left;font-variant-numeric:tabular-nums }
+:is(body,#wikibody) .jmDR :is(.people,.songs) table :is(th,td) { padding:10px 17px;border-bottom:1px solid #dde6e6 }
+:is(body,#wikibody) .jmDR :is(.people,.songs) table th { background:#f1f5f5;font-size:14px;color:#364448 }
+:is(body,#wikibody) .jmDR :is(.people,.songs) table tr:hover { background:#f9fbfb }
+:is(body,#wikibody) .jmDR :is(.people,.songs) table :is(td,th):nth-child(2) { text-align:center }
+:is(body,#wikibody) .jmDR .songs :is(td,th):first-child { width:39% }
+:is(body,#wikibody) .jmDR .songs :is(td,th):nth-child(2) { width:24% }
+:is(body,#wikibody) .jmDR :is(.people,.songs) td span:is(.sonoda,.shindo,.maga,.koguchi,.unisuga) { display:inline-block;white-space:nowrap;font-weight:700;line-height:1.65;padding:2px 8px;min-width:7em;text-align:center;font-size:14px }
+:is(body,#wikibody) .jmDR .people table { margin:0 0 14px;text-align:center }
+:is(body,#wikibody) .jmDR .related a { display:inline-block;margin-top:17px;font-size:15px;font-weight:700 }
+:is(body,#wikibody) .jmDR .kx5page { margin-top:15px }
+/* タブレットとスマートフォン */
+@container (max-width:805px){
+:is(body,#wikibody) .jmDR .sgTopNav ul { grid-template-columns:repeat(3,1fr) }
+:is(body,#wikibody) .jmDR .sgTopNav a { font-size:clamp(11px,3.55cqw,14px);min-height:40px }
+:is(body,#wikibody) .jmDR .sgTopNav li:nth-child(4):before { display:none }
+:is(body,#wikibody) .jmDR .pairlabel { gap:8px }
+:is(body,#wikibody) .jmDR .pairlabel .names { padding-left:8px;font-size:12px }
+:is(body,#wikibody) .jmDR :is(.duoout,.duoin) { padding:14px }
+:is(body,#wikibody) .jmDR .meter { margin:12px 0 }
+:is(body,#wikibody) .jmDR .meter .value { font-size:36px }
+:is(body,#wikibody) .jmDR .meter .unit { font-size:17px }
+:is(body,#wikibody) .jmDR .caption { font-size:13px }
+:is(body,#wikibody) .jmDR .bins :is(.in,.out) { font-size:11px }
+:is(body,#wikibody) .jmDR .graph { padding-left:28px }
+:is(body,#wikibody) .jmDR .axis { width:22px }
+}
+@container (max-width:615px){
+:is(body,#wikibody) .jmDR .sgHero { padding:0;flex-direction:column-reverse }
+:is(body,#wikibody) .jmDR .sgIntro { width:100%;padding:16px 0 20px }
+:is(body,#wikibody) .jmDR .sgIntro h2 { font-size:min(8.25cqw,40px);margin:.26em 0 }
+:is(body,#wikibody) .jmDR .sgCover { width:75%;max-width:315px }
+:is(body,#wikibody) .jmDR .question { font-size:clamp(13px,4cqw,17px) }
+:is(body,#wikibody) .jmDR .lead { margin:18px 0 }
+:is(body,#wikibody) .jmDR .pair { grid-template-columns:1fr;gap:12px }
+:is(body,#wikibody) .jmDR .pairlabel .names { font-size:13px }
+:is(body,#wikibody) .jmDR :is(.duoout,.duoin) { padding:14px 18px }
+:is(body,#wikibody) .jmDR .meter { gap:0 }
+:is(body,#wikibody) .jmDR .meter .value { font-size:40px }
+:is(body,#wikibody) .jmDR .caption { font-size:14px }
+:is(body,#wikibody) .jmDR .under { text-align:left }
+:is(body,#wikibody) .jmDR .fine { font-size:12px }
+:is(body,#wikibody) .jmDR .sgSection+.sgSection { margin-top:32px }
+:is(body,#wikibody) .jmDR .sgTop { margin-bottom:26px }
+:is(body,#wikibody) .jmDR .story { display:flow-root }
+:is(body,#wikibody) .jmDR .instruments { float:right;width:30%;margin:0 0 6px 14px }
+:is(body,#wikibody) .jmDR .story .copy { display:contents }
+:is(body,#wikibody) .jmDR .fold { clear:both }
+:is(body,#wikibody) .jmDR .fold .plugin_openclose_b { padding:12px 32px 12px 10px;font-size:14px }
+:is(body,#wikibody) .jmDR .inside { padding:12px 5px }
+:is(body,#wikibody) .jmDR .figure { padding:12px 6px 8px;border-inline:0 }
+:is(body,#wikibody) .jmDR .figure .charttitle { font-size:14px }
+:is(body,#wikibody) .jmDR .legend { font-size:12px;gap:9px }
+:is(body,#wikibody) .jmDR .legend span:before { width:8px;height:8px;margin-right:4px }
+:is(body,#wikibody) .jmDR .figure .bins :is(.in,.out) { font-size:10px }
+:is(body,#wikibody) .jmDR .bins :is(.in,.out) { width:36% }
+:is(body,#wikibody) .jmDR .bins { gap:6% }
+:is(body,#wikibody) .jmDR .tick { font-size:13px }
+:is(body,#wikibody) .jmDR .graph { margin:14px 0 23px;padding-left:24px }
+:is(body,#wikibody) .jmDR .axis { width:19px;font-size:10px }
+:is(body,#wikibody) .jmDR :is(.people,.songs) table :is(td,th) { padding:10px 4px;font-size:13px }
+:is(body,#wikibody) .jmDR :is(.people,.songs) table th { font-size:12px }
+:is(body,#wikibody) .jmDR .songs :is(td,th):first-child { width:46% }
+:is(body,#wikibody) .jmDR .songs :is(td,th):nth-child(2) { width:30% }
+:is(body,#wikibody) .jmDR :is(.people,.songs) td span:is(.sonoda,.shindo,.maga,.koguchi,.unisuga) { font-size:12px;padding:3px 5px;min-width:6em }
+:is(body,#wikibody) .jmDR .related a { font-size:14px }
+}
+:is(body,#wikibody) .jmDR .sgHero { margin-bottom:7px }
+:is(body,#wikibody) .jmDR .sgText { text-wrap:pretty }
+/* atwikiの段落と画像 */
+:is(body,#wikibody) .jmDR .jmSuisoku div > br,
+:is(body,#wikibody) .jmDR .jmSuisoku p:has(>br:only-child):not(:has(span,img,a)) { display:none; }
+:is(body,#wikibody) .jmDR .jmSuisoku div > p { margin:0; padding:0; color:inherit; font:inherit; }
+:is(body,#wikibody) .jmDR :is(.pairlabel,.meter,.axis,.bins,.charttitle,.sgKicker) > p { display:contents; }
+:is(body,#wikibody) .jmDR :is(.sgCover,.instruments) img { display:block; width:100%; max-width:100%; height:auto; }
+:is(body,#wikibody) .jmDR .instruments { grid-column:2; grid-row:1; }
+:is(body,#wikibody) .jmDR .sgNum a,
+:is(body,#wikibody) .jmDR .sgKicker a { font:inherit; color:inherit; text-decoration:none; }
+:is(body,#wikibody) .jmDR .sgSection h3,
+:is(body,#wikibody) .jmDR .kx5poll { scroll-margin-top:60px; }
+:is(body,#wikibody) .jmDR .subheading { font-size:1.05em; font-weight:700; margin:26px 0 10px; }
+:is(body,#wikibody) .jmDR .under { font-size:13px; line-height:1.8; color:#536366; }
+:is(body,#wikibody) .jmDR .fold .plugin_openclose { border:0 !important; padding:0 !important; }
+:is(body,#wikibody) .jmDR .fold .plugin_openclose_b { display:block; width:100%; border:0; text-align:left; }
+:is(body,#wikibody) .jmDR .fold .plugin_openclose_b :is(span,a) { color:inherit; font:inherit; text-decoration:none; }
+:is(body,#wikibody) .jmDR .fold:has(.inside):not(:has([hidden],[style*="display: none" i],[style*="display:none" i],[aria-expanded=false])) .plugin_openclose_b:after { content:"－"; }
+:is(body,#wikibody) .jmDR .meter .median { grid-column:1/3; grid-row:1; }
+:is(body,#wikibody) .jmDR .meter .unit { grid-row:2; grid-column:1; }
+:is(body,#wikibody) .jmDR .meter .value { grid-row:2; grid-column:2; }
+:is(body,#wikibody) .jmDR .meter::after { content:""; grid-area:1/3/3/4; height:6cqw; margin-left:3cqw; background:center/100% 100% no-repeat; align-self:center; }
+:is(body,#wikibody) .jmDR .bins :is(.in,.out) { display:flex; justify-content:center; color:var(--t); font-family:Arial,sans-serif; font-weight:bold; line-height:1.25; white-space:nowrap; font-size:13px; background:transparent; }
+:is(body,#wikibody) .jmDR .bins :is(.in,.out)::before { content:""; position:absolute; inset:0; background:var(--fill); }
+:is(body,#wikibody) .jmDR .bins :is(.in,.out) { align-items:start; text-indent:0; line-height:0; transform:translateY(-9px); }
+:is(body,#wikibody) .jmDR .bins :is(.in,.out)::before { transform:translateY(9px); }
+:is(body,#wikibody) .jmDR .tick { left:50%; transform:translateX(-50%); }
+:is(body,#wikibody) .jmDR :is(.people,.songs) table { table-layout:auto; border:0; max-width:100%; background:white; }
+:is(body,#wikibody) .jmDR :is(.people,.songs) :is(th,td) { border:0; border-bottom:1px solid #dde6e6; vertical-align:middle; line-height:1.8; }
+:is(body,#wikibody) .jmDR .people :is(th,td) { text-align:center; }
+:is(body,#wikibody) .jmDR .songs :is(th,td):not(:nth-child(2)) { text-align:left; }
+:is(body,#wikibody) .jmDR .songs td:last-child span { display:flex; align-items:center; gap:12px; font:bold 19px/1 Arial; color:var(--t); }
+:is(body,#wikibody) .jmDR .songs td:last-child span::after { content:""; flex:1; height:9px; background:linear-gradient(to right,var(--fill) var(--len),#f0f3f4 var(--len)); }
+:is(body,#wikibody) .jmDR .songs :is(.dr5,.dr6,.dr7) { --t:#c6560c; --fill:#ec791d; }
+:is(body,#wikibody) .jmDR .songs :is(.dr10,.dr11) { --t:#007677; --fill:#008988; }
+@container (max-width:805px) {
+:is(body,#wikibody) .jmDR .bins :is(.in,.out) { font-size:11px; }
+:is(body,#wikibody) .jmDR .meter::after { height:46px; }
+}
+@container (max-width:615px) {
+:is(body,#wikibody) .jmDR .under { font-size:12px; text-align:left; }
+:is(body,#wikibody) .jmDR .figure .bins :is(.in,.out) { font-size:10px; }
+:is(body,#wikibody) .jmDR .songs td:last-child span { font-size:15px; gap:4px; }
+:is(body,#wikibody) .jmDR .songs td:last-child span::after { height:6px; }
+}
+@container (max-width:400px) {
+:is(body,#wikibody) .jmDR .bins:nth-of-type(3) .out { left:-3px; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(6) .in,
+:is(body,#wikibody) .jmDR .bins:nth-of-type(7) .in { left:3px; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(9) .in { top:-7px; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(9) .in::before { top:7px; bottom:-7px; }
+}
+:is(body,#wikibody) .jmDR :is(.people,.songs) .sonoda { color:var(--jdkm-sonoda-text); background:var(--jdkm-sonoda-bg); }
+:is(body,#wikibody) .jmDR :is(.people,.songs) .shindo { color:var(--jdkm-shindo-text); background:var(--jdkm-shindo-bg); }
+:is(body,#wikibody) .jmDR :is(.people,.songs) .maga { color:var(--jdkm-maga-text); background:var(--jdkm-maga-bg); }
+:is(body,#wikibody) .jmDR :is(.people,.songs) .koguchi { color:var(--jdkm-koguchi-text); background:var(--jdkm-koguchi-bg); }
+:is(body,#wikibody) .jmDR :is(.people,.songs) .unisuga { color:var(--jdkm-unisuga-text); background:var(--jdkm-unisuga-bg); }
+:is(body,#wikibody) .jmDR .songs .dr5 { --len:35.71%; }
+:is(body,#wikibody) .jmDR .songs .dr6 { --len:42.86%; }
+:is(body,#wikibody) .jmDR .songs .dr7 { --len:50.00%; }
+:is(body,#wikibody) .jmDR .songs .dr10 { --len:71.43%; }
+:is(body,#wikibody) .jmDR .songs .dr11 { --len:78.57%; }
+/* 横軸はDR 5～14。高さは曲数÷160 */
+:is(body,#wikibody) .jmDR .bins:nth-of-type(1) .out { height:11.25%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(1) .in { height:0.0%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(2) .out { height:31.25%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(2) .in { height:0.0%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(3) .out { height:86.875%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(3) .in { height:0.625%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(4) .out { height:34.375%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(4) .in { height:5.625%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(5) .out { height:11.875%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(5) .in { height:22.5%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(6) .out { height:8.125%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(6) .in { height:76.875%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(7) .out { height:1.25%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(7) .in { height:81.25%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(8) .out { height:0.0%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(8) .in { height:30.625%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(9) .out { height:1.25%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(9) .in { height:3.125%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(10) .out { height:0.0%; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(10) .in { height:0.625%; }
+/* v3の波形模式図を埋め込み */
+:is(body,#wikibody) .jmDR .duoout .meter::after { background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgNjgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBzdHJva2U9IiNlYzc5MWQiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMC4wIDIuMFY2NS42TTEuNSA2LjBWNTkuM00zLjAgNy4yVjU0LjFNNC41IDIuMFY1Ny43TTYuMCAyLjlWNTkuNU03LjUgNC45VjU4LjNNOS4wIDcuN1Y1OC44TTEwLjUgOS4xVjUyLjZNMTIuMCAxMC4xVjUyLjFNMTMuNSA2LjZWNjAuNU0xNS4wIDcuNFY1Mi44TTE2LjUgOS4wVjU4LjlNMTguMCAxMS42VjUzLjZNMTkuNSA5LjVWNTUuOE0yMS4wIDEwLjhWNTQuOE0yMi41IDEwLjZWNTQuN00yNC4wIDkuMlY1NS40TTI1LjUgMTUuMlY0Ny4wTTI3LjAgMTEuMVY1My4wTTI4LjUgMTYuMlY1MS41TTMwLjAgMTQuMlY1Mi4wTTMxLjUgMTIuNlY1MC40TTMzLjAgMTUuM1Y1MS45TTM0LjUgMTYuNFY1MC4yTTM2LjAgMTYuMlY1MC4wTTM3LjUgMTEuNlY1Ni4wTTM5LjAgMTAuMlY1My45TTQwLjUgMTQuMFY0OC40TTQyLjAgMTEuM1Y1My4wTTQzLjUgMTQuN1Y1Mi43TTQ1LjAgMTEuNVY1NC4zTTQ2LjUgMTMuOFY0OS4yTTQ4LjAgMTYuMFY0OC4xTTQ5LjUgMTQuNlY0OS43TTUxLjAgMTQuN1Y1Mi4yTTUyLjUgMTIuOFY0OS40TTU0LjAgMTYuNFY0Ni44TTU1LjUgMTUuOVY1MS45TTU3LjAgMTkuMFY0Ny44TTU4LjUgMTguN1Y0NC4zTTYwLjAgMTYuNVY0Ny43TTYxLjUgMTkuMVY0Ni4xTTYzLjAgMTguMVY0Ni44TTY0LjUgMTYuMVY0OC41TTY2LjAgMi4wVjU4LjVNNjcuNSA1LjFWNTQuMk02OS4wIDUuNVY1OC4wTTcwLjUgMy4yVjYyLjhNNzIuMCAyLjRWNjIuNk03My41IDIuMFY1Ni4xTTc1LjAgOC45VjUyLjBNNzYuNSA1LjhWNTguMk03OC4wIDMuOFY1Ny43TTc5LjUgMy40VjU0LjVNODEuMCA1LjVWNTUuMU04Mi41IDYuNVY1Mi43TTg0LjAgNy4yVjU4LjdNODUuNSA4LjJWNTYuMk04Ny4wIDE0LjRWNTMuNE04OC41IDEzLjBWNDguNk05MC4wIDEyLjNWNTIuMU05MS41IDEzLjFWNDkuMU05My4wIDE1LjRWNTAuME05NC41IDEyLjdWNDkuMk05Ni4wIDEyLjRWNTMuNk05Ny41IDEwLjFWNTMuN005OS4wIDExLjlWNTEuNE0xMDAuNSAxMi45VjQ5LjVNMTAyLjAgMTEuMlY1MC4xTTEwMy41IDkuNFY1Ni4yTTEwNS4wIDEwLjVWNDkuOU0xMDYuNSAxMi43VjUxLjNNMTA4LjAgMTUuNFY1Mi40TTEwOS41IDExLjhWNTIuNk0xMTEuMCAxMy4wVjQ5LjVNMTEyLjUgMTYuOFY0OC41TTExNC4wIDE0LjhWNTEuME0xMTUuNSAxOS44VjQ2LjRNMTE3LjAgMTUuNFY1MS4wTTExOC41IDE1LjVWNTIuNE0xMjAuMCAxOC42VjQ1LjhNMTIxLjUgMTYuM1Y1MS42TTEyMy4wIDE2LjVWNTEuMk0xMjQuNSAxMy4xVjUxLjZNMTI2LjAgMTMuNFY1NC4zTTEyNy41IDExLjdWNTEuMU0xMjkuMCAxMC43VjUxLjFNMTMwLjUgMTMuMlY1NC41TTEzMi4wIDIuMFY1OC43TTEzMy41IDIuMFY2MS45TTEzNS4wIDIuMFY2Mi43TTEzNi41IDIuMFY2My4xTTEzOC4wIDIuMFY2MS44TTEzOS41IDUuN1Y1Ny4wTTE0MS4wIDUuN1Y1Ny45TTE0Mi41IDQuM1Y1Ni41TTE0NC4wIDExLjhWNTQuMk0xNDUuNSAxMC44VjUyLjhNMTQ3LjAgMTIuOVY1My45TTE0OC41IDEyLjFWNTAuOE0xNTAuMCA4LjdWNTUuMk0xNTEuNSAxMi40VjU0LjhNMTUzLjAgMTEuM1Y1MS45TTE1NC41IDcuNVY1OC43TTE1Ni4wIDguNVY1My4yTTE1Ny41IDcuOVY1Ni42TTE1OS4wIDcuNlY1NC45TTE2MC41IDcuOVY1OC4zTTE2Mi4wIDEwLjhWNTQuNk0xNjMuNSA4LjRWNTkuNU0xNjUuMCA4LjFWNTguMU0xNjYuNSAxNC4yVjUxLjNNMTY4LjAgMTEuMlY0OS45TTE2OS41IDEzLjVWNTMuNk0xNzEuMCAxMi4xVjU1LjRNMTcyLjUgMTcuOFY0OC4xTTE3NC4wIDE0LjJWNTEuNU0xNzUuNSAxNy42VjQ1LjJNMTc3LjAgMTQuOVY1Mi4yTTE3OC41IDE2LjBWNDguMk0xODAuMCAxNC43VjUyLjFNMTgxLjUgMTQuNVY1MC45TTE4My4wIDE2LjBWNDcuOE0xODQuNSAxNC45VjQ4LjlNMTg2LjAgMTMuMlY0OC43TTE4Ny41IDExLjRWNTEuN00xODkuMCAxNC43VjQ4LjZNMTkwLjUgMTIuOFY1MS4yTTE5Mi4wIDEwLjNWNTAuN00xOTMuNSAxNC4yVjQ5LjJNMTk1LjAgMTUuMFY1MS40TTE5Ni41IDE2LjFWNDYuM00xOTguMCAyLjBWNjMuMk0xOTkuNSAyLjBWNjEuM00yMDEuMCA0LjJWNjIuNk0yMDIuNSAyLjBWNjAuNU0yMDQuMCA0LjRWNjMuME0yMDUuNSAyLjJWNjUuMU0yMDcuMCAxMC4xVjUyLjZNMjA4LjUgOC4yVjUyLjdNMjEwLjAgNS45VjUzLjRNMjExLjUgNS4zVjU4LjhNMjEzLjAgNy4zVjU1LjVNMjE0LjUgNS4xVjU4LjlNMjE2LjAgNS4zVjYyLjBNMjE3LjUgNi43VjYxLjJNMjE5LjAgOC40VjU0LjJNMjIwLjUgNi4xVjU3LjZNMjIyLjAgMTAuNFY1NS4xTTIyMy41IDkuNlY1MS40TTIyNS4wIDcuOVY1NS44TTIyNi41IDguMVY1NS45TTIyOC4wIDkuM1Y1Mi45TTIyOS41IDE0LjlWNTAuMU0yMzEuMCAxMi41VjU0LjNNMjMyLjUgMTQuMVY0OC4xTTIzNC4wIDE2LjJWNDYuMU0yMzUuNSAxNi43VjUxLjBNMjM3LjAgMTYuOVY0OS40TTIzOC41IDE1LjJWNDcuNU0yNDAuMCAxNC4zVjQ3LjdNMjQxLjUgMTYuNlY0OS4wTTI0My4wIDE2LjRWNTEuNE0yNDQuNSAxMy42VjUxLjlNMjQ2LjAgOS45VjUxLjBNMjQ3LjUgOS4yVjUwLjlNMjQ5LjAgMTEuMlY1NC4yTTI1MC41IDguOVY1My44TTI1Mi4wIDkuNFY1NS44TTI1My41IDEyLjZWNDkuNU0yNTUuMCAxNC44VjQ5LjJNMjU2LjUgMTQuOFY0OS4yTTI1OC4wIDEzLjFWNTAuNk0yNTkuNSAxNS4wVjQ3LjBNMjYxLjAgMTguN1Y0Ny44TTI2Mi41IDE1LjZWNDguMk0yNjQuMCAyLjBWNTcuOU0yNjUuNSAzLjVWNTguMU0yNjcuMCAyLjVWNTguMk0yNjguNSAyLjVWNjMuM00yNzAuMCAyLjBWNjMuM00yNzEuNSA0LjFWNTYuNk0yNzMuMCAyLjRWNTguMk0yNzQuNSAyLjVWNTkuOE0yNzYuMCA0LjZWNTguNU0yNzcuNSA0LjdWNTYuOU0yNzkuMCA1LjdWNTkuOE0yODAuNSA4LjBWNTYuNk0yODIuMCA3LjhWNTUuNk0yODMuNSA5LjJWNTUuMU0yODUuMCA3LjdWNTMuMU0yODYuNSAxMi45VjUzLjlNMjg4LjAgMTQuM1Y1Mi40TTI4OS41IDEwLjZWNTEuNE0yOTEuMCAxMi40VjUwLjNNMjkyLjUgMTEuOVY1MC4yTTI5NC4wIDE3LjFWNDUuNU0yOTUuNSAxMy43VjQ5LjBNMjk3LjAgMTYuMFY1MS45TTI5OC41IDEzLjJWNTMuME0zMDAuMCAxMy42VjUyLjBNMzAxLjUgMTYuOVY1MC4wTTMwMy4wIDEzLjlWNTMuMU0zMDQuNSAxMi44VjU0LjZNMzA2LjAgMTUuNlY1Mi4zTTMwNy41IDE0LjZWNTAuM00zMDkuMCAxMS42VjU2LjNNMzEwLjUgMTAuM1Y1Ny42TTMxMi4wIDkuNlY1My44TTMxMy41IDE1LjFWNDcuNk0zMTUuMCAxMi4xVjU1LjVNMzE2LjUgMTMuM1Y1MC4yTTMxOC4wIDE0LjdWNTEuMU0zMTkuNSAxNy42VjQ4LjdNMzIxLjAgMTguNlY0NC41TTMyMi41IDIwLjBWNDUuNk0zMjQuMCAxNi45VjQ2LjdNMzI1LjUgMTguMlY0OC4yTTMyNy4wIDE4LjRWNDcuMU0zMjguNSAxNS45VjQ4LjYiLz48cGF0aCBkPSJNMCAzNEgzMzAiIHN0cm9rZT0iI2VjNzkxZCIvPjwvc3ZnPg=="); }
+:is(body,#wikibody) .jmDR .duoin .meter::after { background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAgNjgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBzdHJva2U9IiMwMDg5ODgiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMC4wIDIuMFY2NS42TTEuNSAxOS40VjQ3LjJNMy4wIDIxLjFWNDMuN000LjUgOC43VjUyLjdNNi4wIDE0LjdWNDkuOU03LjUgMTcuOVY0Ny40TTkuMCAyMS43VjQ1LjZNMTAuNSAyMy4zVjQyLjBNMTIuMCAyNC40VjQxLjNNMTMuNSAyMC4zVjQ3LjNNMTUuMCAyMS4yVjQzLjFNMTYuNSAyMy4yVjQ0LjhNMTguMCAyNS45VjQxLjFNMTkuNSAyMy44VjQzLjFNMjEuMCAyNS4xVjQyLjBNMjIuNSAyNC45VjQyLjBNMjQuMCAyMy40VjQzLjFNMjUuNSAyOC45VjM3LjVNMjcuMCAyNS40VjQxLjFNMjguNSAyOS42VjM4LjNNMzAuMCAyOC4xVjM5LjRNMzEuNSAyNi45VjM5LjRNMzMuMCAyOS4wVjM4LjhNMzQuNSAyOS43VjM4LjBNMzYuMCAyOS42VjM4LjBNMzcuNSAyNS45VjQyLjBNMzkuMCAyNC41VjQxLjlNNDAuNSAyOC4wVjM4LjNNNDIuMCAyNS42VjQxLjBNNDMuNSAyOC41VjM5LjNNNDUuMCAyNS44VjQxLjRNNDYuNSAyNy45VjM4LjZNNDguMCAyOS40VjM3LjZNNDkuNSAyOC41VjM4LjVNNTEuMCAyOC41VjM5LjJNNTIuNSAyNy4wVjM5LjFNNTQuMCAyOS43VjM3LjFNNTUuNSAyOS40VjM4LjZNNTcuMCAzMS4yVjM2LjZNNTguNSAzMS4xVjM2LjBNNjAuMCAyOS44VjM3LjNNNjEuNSAzMS4yVjM2LjNNNjMuMCAzMC43VjM2LjdNNjQuNSAyOS41VjM3LjZNNjYuMCAyLjBWNTguNU02Ny41IDE4LjJWNDUuME02OS4wIDE4LjhWNDYuOE03MC41IDE1LjNWNTEuNU03Mi4wIDE0LjBWNTIuMU03My41IDguMVY1MS45TTc1LjAgMjMuMVY0MS44TTc2LjUgMTkuMlY0Ni43TTc4LjAgMTYuM1Y0Ny45TTc5LjUgMTUuNlY0Ni4zTTgxLjAgMTguOFY0NS4yTTgyLjUgMjAuMlY0My40TTg0LjAgMjEuMFY0Ni4wTTg1LjUgMjIuM1Y0NC4xTTg3LjAgMjguM1YzOS42TTg4LjUgMjcuMlYzOC43TTkwLjAgMjYuNVY0MC4zTTkxLjUgMjcuM1YzOC44TTkzLjAgMjkuMVYzOC4yTTk0LjUgMjYuOVYzOS4xTTk2LjAgMjYuNlY0MC43TTk3LjUgMjQuNFY0MS45TTk5LjAgMjYuMlY0MC4yTTEwMC41IDI3LjFWMzkuMU0xMDIuMCAyNS41VjQwLjBNMTAzLjUgMjMuN1Y0My4zTTEwNS4wIDI0LjhWNDAuMk0xMDYuNSAyNi45VjM5LjhNMTA4LjAgMjkuMFYzOC45TTEwOS41IDI2LjBWNDAuN00xMTEuMCAyNy4yVjM5LjBNMTEyLjUgMzAuMFYzNy40TTExNC4wIDI4LjZWMzguOE0xMTUuNSAzMS41VjM2LjJNMTE3LjAgMjkuMVYzOC41TTExOC41IDI5LjFWMzguOU0xMjAuMCAzMS4wVjM2LjNNMTIxLjUgMjkuN1YzOC4zTTEyMy4wIDI5LjhWMzguMU0xMjQuNSAyNy4yVjM5LjdNMTI2LjAgMjcuNVY0MC40TTEyNy41IDI2LjBWNDAuMU0xMjkuMCAyNS4wVjQwLjZNMTMwLjUgMjcuNFY0MC41TTEzMi4wIDIuMFY1OC43TTEzMy41IDEzLjRWNTIuME0xMzUuMCA1LjFWNTkuOU0xMzYuNSA2LjFWNTkuNE0xMzguMCAxMC41VjU0LjRNMTM5LjUgMTkuMFY0Ni4yTTE0MS4wIDE5LjFWNDYuNk0xNDIuNSAxNy4wVjQ2LjlNMTQ0LjAgMjYuMVY0MS4yTTE0NS41IDI1LjFWNDEuMk0xNDcuMCAyNy4xVjQwLjVNMTQ4LjUgMjYuM1YzOS45TTE1MC4wIDIyLjlWNDMuM00xNTEuNSAyNi43VjQxLjBNMTUzLjAgMjUuNlY0MC42TTE1NC41IDIxLjRWNDUuN00xNTYuMCAyMi43VjQyLjVNMTU3LjUgMjEuOVY0NC41TTE1OS4wIDIxLjVWNDMuOU0xNjAuNSAyMS45VjQ1LjNNMTYyLjAgMjUuMVY0MS45TTE2My41IDIyLjVWNDUuNU0xNjUuMCAyMi4yVjQ1LjBNMTY2LjUgMjguMVYzOS4xTTE2OC4wIDI1LjVWMzkuOU0xNjkuNSAyNy42VjQwLjFNMTcxLjAgMjYuM1Y0MS41TTE3Mi41IDMwLjVWMzcuME0xNzQuMCAyOC4yVjM5LjFNMTc1LjUgMzAuNFYzNi41TTE3Ny4wIDI4LjdWMzkuMU0xNzguNSAyOS40VjM3LjZNMTgwLjAgMjguNVYzOS4yTTE4MS41IDI4LjRWMzguOU0xODMuMCAyOS40VjM3LjVNMTg0LjUgMjguN1YzOC4xTTE4Ni4wIDI3LjNWMzguN00xODcuNSAyNS43VjQwLjVNMTg5LjAgMjguNVYzOC4xTTE5MC41IDI3LjBWMzkuN00xOTIuMCAyNC42VjQwLjZNMTkzLjUgMjguMlYzOC40TTE5NS4wIDI4LjdWMzguOU0xOTYuNSAyOS41VjM3LjFNMTk4LjAgMi4wVjYzLjJNMTk5LjUgNi4wVjU3LjlNMjAxLjAgMTYuOFY1MC41TTIwMi41IDEyLjhWNTEuNk0yMDQuMCAxNy4yVjUwLjRNMjA1LjUgMTMuN1Y1My44TTIwNy4wIDI0LjRWNDEuNU0yMDguNSAyMi4zVjQyLjVNMjEwLjAgMTkuM1Y0NC4xTTIxMS41IDE4LjVWNDcuNE0yMTMuMCAyMS4yVjQ0LjNNMjE0LjUgMTguMlY0Ny42TTIxNi4wIDE4LjVWNDkuMU0yMTcuNSAyMC40VjQ3LjVNMjE5LjAgMjIuNFY0My4yTTIyMC41IDE5LjVWNDYuMk0yMjIuMCAyNC43VjQyLjNNMjIzLjUgMjMuOVY0MS4yTTIyNS4wIDIxLjlWNDQuMU0yMjYuNSAyMi4xVjQ0LjFNMjI4LjAgMjMuNlY0Mi4wTTIyOS41IDI4LjdWMzguNU0yMzEuMCAyNi43VjQwLjlNMjMyLjUgMjguMFYzOC4zTTIzNC4wIDI5LjZWMzcuME0yMzUuNSAyOS45VjM4LjBNMjM3LjAgMzAuMFYzNy42TTIzOC41IDI4LjlWMzcuN00yNDAuMCAyOC4yVjM4LjBNMjQxLjUgMjkuOFYzNy42TTI0My4wIDI5LjdWMzguMk0yNDQuNSAyNy43VjM5LjVNMjQ2LjAgMjQuMVY0MS4wTTI0Ny41IDIzLjRWNDEuMk0yNDkuMCAyNS41VjQxLjVNMjUwLjUgMjMuMVY0Mi42TTI1Mi4wIDIzLjZWNDMuMk0yNTMuNSAyNi44VjM5LjJNMjU1LjAgMjguNlYzOC4zTTI1Ni41IDI4LjZWMzguM00yNTguMCAyNy4yVjM5LjRNMjU5LjUgMjguOFYzNy42TTI2MS4wIDMxLjBWMzYuN00yNjIuNSAyOS4yVjM3LjdNMjY0LjAgMi4wVjU3LjlNMjY1LjUgMTUuN1Y0OC41TTI2Ny4wIDE0LjFWNDkuM00yNjguNSAxNC4yVjUyLjRNMjcwLjAgMTMuM1Y1Mi45TTI3MS41IDE2LjdWNDcuMU0yNzMuMCAxNC4wVjQ5LjNNMjc0LjUgMTQuMlY1MC4yTTI3Ni4wIDE3LjRWNDcuOU0yNzcuNSAxNy42VjQ2LjhNMjc5LjAgMTkuMFY0Ny43TTI4MC41IDIyLjBWNDQuNE0yODIuMCAyMS44VjQ0LjFNMjgzLjUgMjMuNFY0My4wTTI4NS4wIDIxLjZWNDMuME0yODYuNSAyNy4xVjQwLjVNMjg4LjAgMjguM1YzOS4zTTI4OS41IDI1LjBWNDAuN00yOTEuMCAyNi42VjM5LjZNMjkyLjUgMjYuMlYzOS43TTI5NC4wIDMwLjFWMzYuN00yOTUuNSAyNy43VjM4LjdNMjk3LjAgMjkuNFYzOC42TTI5OC41IDI3LjRWNDAuME0zMDAuMCAyNy42VjM5LjZNMzAxLjUgMzAuMFYzNy44TTMwMy4wIDI3LjlWMzkuOE0zMDQuNSAyNy4wVjQwLjhNMzA2LjAgMjkuMlYzOC44TTMwNy41IDI4LjRWMzguN00zMDkuMCAyNS45VjQyLjFNMzEwLjUgMjQuNlY0My4zTTMxMi4wIDIzLjhWNDIuM00zMTMuNSAyOC44VjM3LjdNMzE1LjAgMjYuNFY0MS41TTMxNi41IDI3LjRWMzkuMk0zMTguMCAyOC41VjM4LjlNMzE5LjUgMzAuNFYzNy4yTTMyMS4wIDMxLjBWMzYuME0zMjIuNSAzMS42VjM2LjBNMzI0LjAgMzAuMFYzNy4wTTMyNS41IDMwLjdWMzcuME0zMjcuMCAzMC45VjM2LjZNMzI4LjUgMjkuNFYzNy43Ii8+PHBhdGggZD0iTTAgMzRIMzMwIiBzdHJva2U9IiMwMDg5ODgiLz48L3N2Zz4="); }
+
+/* サブタイトルの短い線と本文を同じ行に置く */
+:is(body,#wikibody) .jmDR .question > p { display:inline; }
+:is(body,#wikibody) .jmDR .bins:nth-of-type(-n+2) .in,
+:is(body,#wikibody) .jmDR .bins:nth-of-type(8) .out,
+:is(body,#wikibody) .jmDR .bins:nth-of-type(10) .out { visibility:hidden; }
+:is(body,#wikibody) .jmDR .kx5pollquestion::before { content:"?"; color:#d56900; font:bold 20px Arial; margin-right:7px; }
+
+
+
