@@ -6501,3 +6501,60 @@ body:has(.jmHome3) .jmhDirectGuide { display: none !important; }
 
 
 
+
+
+
+/* 読み物の共通調整｜style.css の末尾に追記 */
+
+/* sgArticle の有無にかかわらず本文に適用。Q&Aの既存の重要指定にも対応 */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgText,
+:is(body,#wikibody) .jmabout :is(.goals .goal,.bio,.contactBox,.qa .answer),
+:is(body,#wikibody) .jmabout :is(.goals,.bio,.contactBox) .para {
+  font-size: 16px !important;
+  line-height: 1.97 !important;
+}
+
+/* jdkの概要｜カテゴリ名を一行にまとめる */
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero .sgKicker > :is(p,div) {
+  display: contents !important;
+}
+:is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgHero .sgKicker br {
+  display: none !important;
+}
+
+/* このWikiについて｜アイコンと章番号なしの構成を維持 */
+:is(body,#wikibody) .jmabout h3 {
+  font-size: clamp(22px,2.12cqw,27px);
+  line-height: 1.45;
+  padding-bottom: 13px;
+  letter-spacing: -.02em;
+}
+:is(body,#wikibody) .jmabout .kx5nav ul > li {
+  min-height: 46px;
+}
+
+/* 本文幅で切り替え */
+@container (max-width: 805px) {
+  :is(body,#wikibody) .jmabout .kx5nav ul > li {
+    min-height: 43px;
+  }
+}
+@container (max-width: 615px) {
+  :is(body,#wikibody) .jmabout h3 {
+    font-size: clamp(17px,5.25cqw,22px);
+    padding-bottom: 10px;
+  }
+  :is(body,#wikibody) .jmSoundTeam.jmSuisoku .sgSection .sgText,
+  :is(body,#wikibody) .jmabout :is(.goals .goal,.bio,.contactBox,.qa .answer),
+  :is(body,#wikibody) .jmabout :is(.goals,.bio,.contactBox) .para {
+    font-size: 15.5px !important;
+    line-height: 1.92 !important;
+  }
+}
+
+/* 重複するページ上部リンクのみ非表示。固定TOPとクレジット本文を維持 */
+:is(body,#wikibody) .jmSuisoku .sgBack:has(a:is([href="#hrtop"],[href="#jsttop"])),
+:is(body,#wikibody) .jmSuisoku a:is([href="#hrtop"],[href="#jsttop"]),
+:is(body,#wikibody) .jmabout a[href="#jmatop"] {
+  display: none !important;
+}
